@@ -1,0 +1,122 @@
+# Project status: personal website
+
+Runtian (Rexy) Miao's academic and quantitative research site: Jekyll + al-folio in
+`Rexmiao/rexmiao.github.io` (source `master`, output `gh-pages`), served at
+<https://rexy.levyquant.ai/>. Full rules live in [WEBSITE_SPEC.md](WEBSITE_SPEC.md),
+[WEBSITE_SPEC.zh-CN.md](WEBSITE_SPEC.zh-CN.md), and the workspace `../SPEC.md`.
+
+Last updated: 2026-11-28 (New York), written after commit `11771e4`. This file is
+tracked but excluded from the Jekyll build in `_config.yml`, so it is never published
+on the site. Update it when a task finishes. The Lévy Quant main site
+(`levyquant.ai`, `levyquant-site/`) belongs to another session and is not covered here.
+
+## Done on 2026-11-28 (all deployed and verified live)
+
+Each commit below passed Deploy site, Prettier, both link checks, and
+pages-build-deployment, and its pages were fetched live afterwards. The portrait and
+its 480/800/1400 WebP files returned 200 after every deploy.
+
+- **Domain.** The site moved to `rexy.levyquant.ai` (`d757944`). Old
+  `rexmiao.github.io` URLs, including project pages such as `/pcr-market-watch/`,
+  return 301 to the new host. HTTPS is enforced.
+- **Demo links on `levyquant.ai` subdomains** (`631bc91`, `9e34bcb`, `44fe753`):
+  - volatility.levyquant.ai
+  - alphalab.levyquant.ai
+  - option-chain-watcher.levyquant.ai (PCR live dashboard)
+  - trading.levyquant.ai (order desk and terminal demo)
+- **New project pages.**
+  - Lévy Quant Daily Briefing (`d497d8d`, `af28fc5`, `b83c5f3`, `68debf1`, `96b2768`):
+    a Pilot project, with an animated SVG pipeline diagram and wording that it is
+    LLM-edited from selected public sources and sent automatically.
+  - Lévy Quant Trading System (`38e7712`, `157485c`, `44fe753`): category Trading,
+    with the verbatim paper-only status line, a linked order-desk screenshot, and
+    real offline demo output. It also appears as a fourth homepage card in a 2 × 2
+    grid.
+- **UI.**
+  - Every project with a live product uses the same launch panel below its status
+    line (`69169e4`). An interim header-button version (`5d13522`) was reverted.
+  - Every page links back to `levyquant.ai`: a header pill, a footer line, and the
+    lab breadcrumbs (`f261b64`).
+  - The brand is written "Lévy Quant" as two words in display text.
+- **News.** Four short inline entries dated 2026-11-28 (`157485c`). The interim
+  separate progress page (`6f24981`) was removed and now returns 404.
+- **Trading Reflections.** Two bilingual entries: the GEX and Max Pain framework, and
+  the November 27 QQQ/SPY 0DTE review (`f5c7339`). Long formulas no longer overflow
+  on phones (`7dea4a4`).
+- **Release tooling.**
+  - A reusable approved-release worker (`883bd02`, `ef4d02a`).
+  - X announcements (`c8e232d`). The OAuth connection succeeded and identity checks
+    passed. No posts have been sent; see WEBSITE_SPEC "X announcements".
+- **Footer.**
+  - `©` had been garbled into `漏`. It was restored, along with a garbled emoji
+    comment in `_config.yml` (`7762b99`).
+  - The name now appears once (`9f70110`).
+- **Alpha Lab Training Guide.** It now lives inside the Research Lab at
+  `alphalab.levyquant.ai/?view=guide`. The project page links it from the Launch
+  Research Lab panel and the "Training Guide" section, and the old separate guide site
+  is no longer linked (`11771e4`).
+- **Hugging Face Lévy lab Space.** Republished by manual dispatch (latest run
+  `46143437809`, source `f261b64`). The live Space has the new breadcrumb and footer.
+
+## Not done or not verified
+
+- **Production build locally.** It is not reproducible: the local uglifier rejects
+  `catch {}`. Local checks use `JEKYLL_ENV=development`. Production minification and
+  PurgeCSS run only in CI, so check production-only behaviour on the live site.
+- **Trading Reflections X posting.** Configured, but no real post has been made.
+
+## Next steps
+
+1. After any edit under `labs/levy-volatility/`, dispatch
+   `publish-huggingface.yml`. It does not run on content pushes.
+2. Keep both WEBSITE_SPEC files in sync with each content or UI change.
+
+## Key files
+
+- **Projects:** `_projects/runtian-*.md`; the homepage cards are the
+  `quantitative_projects` list in `_pages/about.md`.
+- **News:** `_news/*.md`, written as short `inline: true` entries.
+- **Shared UI and styles:**
+  - `_sass/_quant-site.scss` (launch panel, nav pill, terminal block, pipeline
+    diagram)
+  - `_sass/_quant-home.scss`
+  - `_includes/header.liquid`
+  - `_includes/briefing-flow.liquid`
+  - `_layouts/page.liquid`
+- **Domain and footer:** `CNAME`, plus `url` and `footer_text` in `_config.yml`.
+- **Labs:** `labs/levy-volatility/`. They are also staged to the Space by
+  `.github/scripts/stage_huggingface_lab.py`.
+
+## How to publish
+
+1. Build locally outside Dropbox, at low priority:
+   `JEKYLL_NO_BUNDLER_REQUIRE=true`, `JEKYLL_ENV=development`,
+   `jekyll build --lsi --disable-disk-cache --destination %TEMP%\rexy-site-preview`.
+   Serve that folder with `python -m http.server` to check desktop, 375 px, and both
+   themes.
+2. Run the lockfile Prettier: `node_modules\.bin\prettier.cmd --check <files>`.
+3. Stage only your own changes. Other sessions (Codex, release tooling) edit this
+   checkout and the specs concurrently; when a shared file has someone else's hunks,
+   stage `HEAD` plus your edits rather than the whole file.
+4. Use GitHub Desktop's git with `-c core.autocrlf=false` and the GitHub CLI
+   credential helper. The fine-grained token is scoped to this repository: Contents
+   read/write, Actions read.
+5. Wait for all workflows and Pages, then fetch the live pages before reporting.
+6. Two things the token cannot do (HTTP 403): dispatching workflows and changing
+   Pages settings. Do both on the signed-in GitHub web page.
+
+## Pitfalls
+
+- **GBK writes.** Windows PowerShell 5.1 `Get-Content`/`Set-Content` use the GBK
+  code page. That is how `©` became `漏`. Write repository text only with explicit
+  UTF-8 and LF, and scan for GBK-misread text after scripted edits.
+- **Native-argument quoting.** PowerShell 5.1 mangles quotes and newlines in native
+  arguments. Put multi-line Python and JSON in files, and pass commit messages with
+  `-F <file>`.
+- **Compressed Sass and `calc()`.** It drops the spaces around `+`/`-` inside
+  `calc()`, so avoid arithmetic in `calc()`.
+- **Deploy path filter.** `deploy.yml` skips commits that touch only `_sass/`.
+- **CPU.** Keep it under 95%. Never build or serve into Dropbox, and stop servers and
+  close browser tabs after checks.
+- **Not live trading.** Never claim returns, live trading, or hosted trading for the
+  Trading System. Keep its status line verbatim.

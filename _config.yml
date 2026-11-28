@@ -254,6 +254,7 @@ exclude:
   - WEBSITE_SPEC.md
   - WEBSITE_SPEC.zh-CN.md
   - AGENTS.md
+  - PROJECT_STATUS.md
   - readme_preview/
   - vendor
 keep_files:
