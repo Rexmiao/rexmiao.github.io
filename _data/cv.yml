@@ -95,9 +95,46 @@
         - >-
           Supported soft condensed-matter and semiconductor research by preparing materials, samples, and solutions for laboratory experiments, assisting with experimental procedures, and collaborating with faculty and graduate students in the Department of Physics on data analysis and modeling.
 
-- title: Quantitative Research
+- title: Quantitative Research and Projects
+  id: quant-projects
   type: time_table
   contents:
+    - title: Lévy Quant Trading System
+      institution: trading.levyquant.ai · open source
+      institution_url: https://trading.levyquant.ai/
+      year: "2026"
+      description:
+        - Built an open-source trading back end that turns strategy signals into risk-checked orders on a moomoo paper account, with confirm-before-send control, daily loss stops, and real-time phone alerts, so traders can automate execution while staying in control.
+    - title: Alpha Lab
+      institution: alphalab.levyquant.ai
+      institution_url: https://alphalab.levyquant.ai/
+      year: "2026"
+      description:
+        - Built a research platform that captures trading signals, records manual decisions, and simulates execution, helping traders test and refine human-in-the-loop strategies; a built-in Training Guide teaches the workflow step by step.
+    - title: PCR Market Watch
+      institution: option-chain-watcher.levyquant.ai
+      institution_url: https://option-chain-watcher.levyquant.ai/
+      year: "2026"
+      description:
+        - Built a live dashboard of U.S. options put/call ratios with history and cross-ticker comparisons, helping traders read market sentiment and positioning at a glance.
+    - title: Lévy Volatility Lab
+      institution: volatility.levyquant.ai
+      institution_url: https://volatility.levyquant.ai/
+      year: "2026"
+      description:
+        - Turned Lévy-jump and Gamma–OU volatility research into interactive forecasts for USD/JPY and U.S. equities, benchmarked against standard models with a transparent data methodology.
+    - title: Research Desk · Investment Research
+      institution: research.levyquant.ai
+      institution_url: https://research.levyquant.ai/
+      year: "2026"
+      description:
+        - Launched a research site of cited notes, quarterly earnings analyses, and sector overviews built from company filings, giving readers sourced fundamentals in one place.
+    - title: Lévy Quant Daily Briefing
+      institution: daily.levyquant.ai
+      institution_url: https://daily.levyquant.ai/
+      year: "2026"
+      description:
+        - Launched a bilingual morning briefing that distills frontier quantitative research and U.S. macro and market news from selected sources every day, helping readers stay current and trade better informed.
     - title: Volatility Modeling with Lévy and Ornstein–Uhlenbeck Processes
       institution: Case Western Reserve University
       maindescription: Master's research, advised by Prof. Wojbor A. Woyczynski.
@@ -185,6 +222,9 @@
       year: "2025"
       description:
         - Selected as one of 16 fellows from 1,081 applicants for a leading fellowship for next-generation entrepreneurs and scientists, recognized for work in AI for Science and computational neuroscience.
+    - title: Speaker, TEDxSinanRoad
+      institution: Shanghai, China
+      year: "2024"
     - title: InnoPioneers U35
       year: "2024"
     - title: World Elite Leaders Alliance
@@ -216,9 +256,6 @@
       institution: NSF Research Experiences for Undergraduates, Case Western Reserve University
       institution_url: https://www.nsf.gov/funding/initiatives/reu
       year: "2018"
-    - title: Speaker, TEDxSinanRoad
-      institution: Shanghai, China
-      year: Talk
 
 - title: Entrepreneurship and Ventures
   id: ventures

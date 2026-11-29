@@ -1136,22 +1136,46 @@ html[data-theme="light"] .reflection-intuition {
   }
 }
 
+// CV section list: a card like the CV sections, with a mono label and a mint
+// marker on the current section.
 #toc-sidebar {
   top: 5rem;
+  padding: 0.85rem 0.5rem 0.75rem;
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.6rem;
 
+  &::before {
+    content: "On this page";
+    display: block;
+    margin: 0 0 0.45rem 0.75rem;
+    color: var(--global-text-color-light);
+    font-family: var(--global-mono-font);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nav > li > a.nav-link,
   .nav-link {
+    padding: 0.32rem 0.75rem;
     color: var(--global-text-color-light);
     border-left: 2px solid transparent;
     border-radius: 0;
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.35;
 
     &:hover {
       color: var(--global-theme-color);
+      border-left-color: var(--global-divider-color);
     }
 
     &.active {
       color: var(--global-theme-color);
       background-color: transparent;
       border-left-color: var(--global-theme-color);
+      font-weight: 600;
     }
   }
 }

@@ -168,7 +168,16 @@ Ventures (`#ventures`: Aethorion AI, Sep 2024–Jan 2026, partners unnamed but t
 listed partner's RMB 5 billion market capitalization stated; Satori, Jun 2024–Dec
 2025, one line), and Leadership and University Service (`#leadership`) carry the
 full entries. WRDS work starts Jun 2026. General Information lists the academic and
-personal emails. Time-table rows show no building icon before the institution. The
+personal emails. Time-table rows show no building icon before the institution. "Quantitative Research and
+Projects" (`#quant-projects`) lists the Trading System, Alpha Lab, PCR Market Watch,
+Lévy Volatility Lab, Research Desk, and Daily Briefing (year 2026 until the user
+gives start dates), then the master's research. The CV is the user's
+self-presentation (user, 2026-11-29): each project gets one sentence on the value it
+brings to traders and readers, linked to its live site, without disclaimers such as
+"not original research" or "not investment advice"; those stay on the project
+pages. Never imply live trading or returns (the Trading System line says it runs
+on a moomoo paper account). The CV section list is a card with an "On this page"
+label and a mint marker on the current section. The
 Publications page heading for posters is "Conference Presentations".
 
 The navy and mint quantitative theme uses the shared Jekyll palette, grid,
@@ -269,6 +278,11 @@ with only month-level precision. The date in their front matter sorts the
 entry by month. The American Journal of Artificial Intelligence reviewer
 appointment is listed on November 24, 2026, with a term through November 24,
 2029, and a link to the publisher's public reviewer roster.
+
+Past honors also appear as News (user, 2026-11-29), one inline entry each, with
+`date_label` set to the year only, because only years are known; `date` only sorts
+them. Within a year their order is approximate. TEDxSinanRoad (Dec 2024) is shown as
+2024 to match the other honors. Files: `_news/honor-*.md`.
 
 The 2026-11-27 quantitative project update covers the verified daily market-news
 email test, the local options-positioning prototype and research plan, and Alpha

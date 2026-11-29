@@ -93,6 +93,7 @@ JIF values are the 2025 Journal Impact Factors from the [2026 Journal Citation R
 ## Selected Honors
 
 - **[MiraclePlus](https://www.miracleplus.com/) Fellow** (formerly [YC](https://www.ycombinator.com/) China) · 16 of 1,081 applicants · 2025
+- **Speaker**, TEDxSinanRoad, Shanghai · 2024
 - **InnoPioneers U35** · 2024
 - **World Elite Leaders Alliance**, backed by [Shenzhen Capital Group](https://www.szvc.com.cn/) · 2024
 - **[AACYF](https://aacyf.org/) Top 30 Under 30** · 2023
@@ -101,7 +102,6 @@ JIF values are the 2025 Journal Impact Factors from the [2026 Journal Citation R
 - **Penn Research Fellowship**, University of Pennsylvania · 2021–2026
 - **[NSF REU](https://www.nsf.gov/funding/initiatives/reu) Fellowship**, Case Western Reserve University · 2018
 - **[Summer Undergraduate Research in Energy and Sustainability (SURES)](https://case.edu/sustainability/what-you-can-do/students/student-research) Scholarship**, Case Western Reserve University · 2018
-- **Speaker**, TEDxSinanRoad, Shanghai
 
 See my [CV]({{ '/cv/' | relative_url }}#honors) for all honors and awards.
 
