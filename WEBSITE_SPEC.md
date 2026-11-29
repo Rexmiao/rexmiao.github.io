@@ -282,7 +282,8 @@ appointment is listed on November 24, 2026, with a term through November 24,
 Past honors also appear as News (user, 2026-11-29), one inline entry each, with
 `date_label` set to the year only, because only years are known; `date` only sorts
 them. Within a year their order is approximate. TEDxSinanRoad (Dec 2024) is shown as
-2024 to match the other honors. Files: `_news/honor-*.md`.
+2024 to match the other honors. The NSF REU and SURES entry shows May 2018, the
+month the user gave. Files: `_news/honor-*.md`.
 
 The 2026-11-27 quantitative project update covers the verified daily market-news
 email test, the local options-positioning prototype and research plan, and Alpha
