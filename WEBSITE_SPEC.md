@@ -720,3 +720,7 @@ The 2026-11-25 content baseline passed a production Jekyll build. Deployment
 results remain available in the repository's Actions history:
 <https://github.com/Rexmiao/rexmiao.github.io/actions/workflows/deploy.yml>.
 Consult the matching deployment and live site when checking publication status.
+
+### Explicit long X packets
+
+Private reviewed X packets may explicitly set `post_format: long` for an X Premium account. Standard posts retain the conservative weighted 280-character cap; explicit long packets use 25,000. Chinese numbering is part of the exact approved copy. Preview approval covers that text and the ordered image bytes, without automatic truncation or conversion into threads. Verification requires complete note_tweet/note_post text and URL entities; missing full text leaves the send unverified and recovery must not duplicate a known post ID. The [November 29 numbered Chinese Newton post](https://x.com/Rexy69492164/status/2127093434800324971) and two photos were sent and fully verified using existing authorization and saved website evidence. After full-preview approval, call the image-packet publisher directly; do not regenerate unchanged previews, repeat website QA or restart OAuth. Confirmed receipts return their existing link without another X request. Private packets, images and receipts remain outside the checkout.

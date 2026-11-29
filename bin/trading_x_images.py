@@ -69,8 +69,10 @@ def load_packet(path, approved_sha256=None):
     route, language = value.get("route"), value.get("language")
     if not isinstance(route, str) or not re.fullmatch(r"/projects/trading-reflections/[a-z0-9-]+/", route):
         raise ValueError("Use a canonical Trading Reflections article route")
-    social.validate({"schema_version": 1, "account": ACCOUNT,
-                     "posts": [{"route": route, "language": language, "text": value.get("text")}]}, [{"route": route}])
+    post = {"route": route, "language": language, "text": value.get("text")}
+    if "post_format" in value:
+        post["post_format"] = value["post_format"]
+    social.validate({"schema_version": 1, "account": ACCOUNT, "posts": [post]}, [{"route": route}])
     images = value.get("images")
     if not isinstance(images, list) or not 1 <= len(images) <= 4:
         raise ValueError("Every X packet must contain one to four reviewed PNG images")
@@ -180,14 +182,29 @@ def sync_manifest(path, value, state):
 
 
 def readback(client, state, packet):
-    query = "?tweet.fields=author_id,entities,attachments&expansions=attachments.media_keys&media.fields=media_key,type,url"
+    fields = "author_id,entities,attachments" + (",note_tweet" if packet.get("post_format") == "long" else "")
+    query = "?tweet.fields=" + fields + "&expansions=attachments.media_keys&media.fields=media_key,type,url"
     actual = client._http("GET", "/tweets/" + state["id"] + query, token=client._token())
-    data = actual.get("data", {})
-    if (data.get("id") != state["id"] or data.get("author_id") != state["author_id"]
+    data = actual.get("data", {}) if isinstance(actual, dict) else {}
+    if (not isinstance(data, dict) or data.get("id") != state["id"] or data.get("author_id") != state["author_id"]
             or not isinstance(data.get("text"), str)):
         raise ValueError("Published post author or ID differs from the send receipt")
-    text = data["text"]
-    for entity in sorted(data.get("entities", {}).get("urls", []), key=lambda item: len(item["url"]), reverse=True):
+    content = data
+    if packet.get("post_format") == "long":
+        # X's data dictionary uses note_tweet; the newer lookup schema names
+        # the same full-text object note_post. Neither may fall back to text.
+        content = data.get("note_tweet", data.get("note_post"))
+        if not isinstance(content, dict) or not isinstance(content.get("text"), str):
+            raise ValueError("X did not return note_tweet/note_post full text for the long post; cannot confirm a truncated or different response model")
+        if "note_tweet" in data and "note_post" in data and data["note_tweet"] != data["note_post"]:
+            raise ValueError("X returned conflicting long-post full text; the approved copy could not be verified")
+    text = content["text"]
+    entities = content.get("entities", {})
+    urls = entities.get("urls", []) if isinstance(entities, dict) else None
+    if (not isinstance(urls, list) or any(not isinstance(item, dict) or not isinstance(item.get("url"), str)
+            or not item["url"] or not isinstance(item.get("expanded_url"), str) for item in urls)):
+        raise ValueError("X returned malformed post URL entities; the complete approved link could not be verified")
+    for entity in sorted(urls, key=lambda item: len(item["url"]), reverse=True):
         expanded = entity.get("expanded_url", "")
         if expanded == social.SITE + packet["route"]:
             text = text.replace(entity["url"], expanded)
@@ -337,7 +354,8 @@ def main(argv=None):
         if args.command == "inspect":
             _, value, _, digest = load_packet(args.manifest)
             output = {"status": "review_packet_valid", "account": value["account"], "text": value["text"],
-                      "images": value["images"], "weighted_length": social.weight(value["text"]), "review_sha256": digest}
+                      "images": value["images"], "weighted_length": social.weight(value["text"]),
+                      "post_format": value.get("post_format", "standard"), "review_sha256": digest}
         elif args.command == "publish":
             output = publish(args.manifest, args.approved_sha256, args.verified_release, args.state)
         else:

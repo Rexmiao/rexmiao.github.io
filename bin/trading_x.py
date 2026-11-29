@@ -12,6 +12,7 @@ import unicodedata
 DEFAULT_ACCOUNT = "Rexy69492164"
 SITE = "https://rexy.levyquant.ai"
 ARTICLE_URL = re.compile(re.escape(SITE) + r"/projects/trading-reflections/[a-z0-9-]+/(?=\s|$)")
+POST_LIMITS = {"standard": 280, "long": 25000}
 
 
 def weight(text):
@@ -35,8 +36,11 @@ def validate(value, articles):
     if not isinstance(posts, list) or not 1 <= len(posts) <= 2 * len(routes):
         raise ValueError("Use one reviewed X post per article/language")
     for post in posts:
-        if not isinstance(post, dict) or set(post) != {"route", "language", "text"}:
+        if not isinstance(post, dict) or set(post) not in ({"route", "language", "text"}, {"route", "language", "text", "post_format"}):
             raise ValueError("Invalid X post fields")
+        post_format = post.get("post_format", "standard")
+        if not isinstance(post_format, str) or post_format not in POST_LIMITS:
+            raise ValueError("X post_format must be standard or explicitly long")
         if post["route"] not in routes or post["language"] not in {"en", "zh"}:
             raise ValueError("X post must reference an article/language in this release")
         key = (post["route"], post["language"])
@@ -51,8 +55,9 @@ def validate(value, articles):
         url = SITE + post["route"]
         if text.count(url) != 1 or re.findall(r"https?://\S+", text) != [url] or not text.endswith(url):
             raise ValueError("End each X debrief with its single canonical article URL on " + SITE)
-        if weight(text) > 280:
-            raise ValueError("X debrief exceeds the conservative 280-character budget")
+        limit = POST_LIMITS[post_format]
+        if weight(text) > limit:
+            raise ValueError(f"X debrief exceeds the conservative {limit}-character {post_format} budget")
     return value
 
 

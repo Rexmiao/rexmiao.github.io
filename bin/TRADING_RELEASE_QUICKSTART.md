@@ -42,6 +42,8 @@ Minimal manifest before preview preparation:
 
 Replace the example route with the actual lowercase article route. Optional `source_html` on an image points to a local card HTML file with a `.sheet` element. `--render-cards` renders missing PNGs with the installed browser; existing PNGs are never overwritten. Image and HTML paths must remain inside the private packet directory. The preview helper refuses approved/posted packets, records byte counts and SHA-256 hashes, and creates `x-preview.html` and `x-preview.png`. A revised preview goes in a new unapproved packet directory. Neither helper calls X during preview.
 
+Standard posts retain the conservative weighted 280-character limit. For a longer reviewed post on an account with X Premium, set `"post_format": "long"` explicitly; the helper uses a conservative weighted 25,000 limit and labels the preview as a long post. Chinese summaries can use 一、二、三、四、五 numbering as part of the exact reviewed text. The helper never silently truncates copy or splits it into a thread. Long-post read-back requires the complete `note_tweet`/`note_post` text and URL entities; a missing or truncated full-text response leaves verification pending. Retry only read-back for a known post ID, rather than POST again. The [November 29 numbered Chinese post](https://x.com/Rexy69492164/status/2127093434800324971) was sent with two photos and confirmed against the complete text, author, canonical link and image order, using the stored authorization and prior website evidence. See the [official create-post documentation](https://docs.x.com/x-api/posts/create-post).
+
 ```powershell
 node bin/trading_x_preview.mjs --manifest '<private review-manifest.json>'
 # Add --render-cards only to render missing PNGs from local source_html.
@@ -52,6 +54,8 @@ python -X utf8 -B bin/trading_x_images.py publish --manifest '<private review-ma
 ```
 
 For an existing article, reuse its completed verified website-release state directly; do not publish the article or run website checks again. `inspect` returns the exact text, ordered image metadata and approval hash offline. `publish` validates the approved bytes again, requires existing `media.write` authorization, and uses the refreshed credential. It never substitutes a text-only post or starts authorization. Normal operation needs no separate `status` or `check` calls.
+
+After the user confirms the complete preview, run the single `publish` command above with that saved hash and verified release state. Do not regenerate the preview, run another `inspect`, call separate identity diagnostics, or repeat website HTTP/browser checks for an unchanged packet. The command performs its own necessary byte validation and X read-back. Reconnect only if the stored grant actually fails. Keep completed website evidence and confirmed send receipts so later invocations reuse them; approval of a new packet never authorizes reposting an older one.
 
 The private `send-state.json` stores uploads and the final post ID. A global packet-hash index and publication lock prevent duplicate sends across alternative state paths. Completed confirmed receipts, including the earlier QQQ/GEX receipts, return the original link without an API call. Partial uploads are reused while valid. If POST is uncertain (`sending` or `unknown`), stop and reconcile the candidate post rather than retry POST:
 

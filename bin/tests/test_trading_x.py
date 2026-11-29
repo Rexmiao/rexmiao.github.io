@@ -112,6 +112,36 @@ class DebriefTests(unittest.TestCase):
         self.client.create_post.assert_not_called()
         self.assertEqual(self.saved, [])
 
+    def test_only_explicit_long_format_accepts_full_copy_without_rewriting(self):
+        spec = copy.deepcopy(self.spec)
+        post = spec["posts"][0]
+        post["text"] = "中" * 200 + "\n" + x.SITE + self.articles[0]["route"]
+        for value in [None, "standard"]:
+            candidate = copy.deepcopy(spec)
+            if value is not None:
+                candidate["posts"][0]["post_format"] = value
+            with self.assertRaisesRegex(ValueError, "280-character"):
+                x.validate(candidate, self.articles)
+        post["post_format"] = "long"
+        original = copy.deepcopy(spec)
+        self.assertEqual(x.validate(spec, self.articles), original)
+        self.assertEqual(spec, original)
+        self.client.assert_not_called()
+
+    def test_long_budget_boundary_and_invalid_formats_are_rejected(self):
+        spec = copy.deepcopy(self.spec)
+        post = spec["posts"][0]
+        post.update(post_format="long", text="a" * 24976 + "\n" + x.SITE + self.articles[0]["route"])
+        self.assertEqual(x.weight(post["text"]), 25000)
+        x.validate(spec, self.articles)
+        post["text"] = "a" + post["text"]
+        with self.assertRaisesRegex(ValueError, "25000-character"):
+            x.validate(spec, self.articles)
+        for value in [None, "Long", "thread", True, []]:
+            post["post_format"] = value
+            with self.assertRaisesRegex(ValueError, "post_format"):
+                x.validate(spec, self.articles)
+
     def test_long_copy_is_shortened_without_another_url_or_claim(self):
         for language in ["en", "zh"]:
             article = dict(self.articles[0], description="words " * 300, description_zh="入场时机" * 200)

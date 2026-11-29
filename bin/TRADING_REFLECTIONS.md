@@ -8,6 +8,8 @@ Future Trading Reflections default to one English summary, reviewed images and t
 
 Future newly generated Trading Reflections/X images use only `levyquant.ai` as their brand, credit or watermark, without personal names. This image branding does not change canonical article links under `https://rexy.levyquant.ai/`. Previously approved and published image packets remain historical; do not edit, delete or repost them for this future-only rule.
 
+For a Chinese long summary, numbered points such as 一、二、三、四、五 belong to the exact approved copy. Set `post_format: long` explicitly for the X Premium account; standard packets keep their 280-character guard. Long-post delivery verifies the complete returned text and ordered photos, not a shortened excerpt. Once the user confirms the full preview, call `trading_x_images.py publish` directly with its saved hash and existing verified website state. Do not regenerate or re-inspect unchanged previews, repeat website QA, or restart authorization. A confirmed receipt returns the existing post link; an uncertain send must be reconciled before any retry.
+
 1. Accept informal Chinese notes, trade records, and screenshots. Preserve the user's voice. Distinguish information available at the time from hindsight. Never invent prices, dates, returns, or motives. The article date does not establish the trading date.
 2. Use `TRADING_REFLECTION_TEMPLATE.md`. Reuse its five sections as appropriate; short reflections can have fewer sections. Prepare English and Chinese versions for review using the existing language switch.
 3. Keep raw notes and unapproved drafts **outside the source checkout** in `../.work/trading-reflections/`. `published: false` does not hide a file in a public GitHub repository.

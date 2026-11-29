@@ -24,6 +24,7 @@ class Client:
         self.readback_author = "7"
         self.media_ids = []
         self.reverse_images = False
+        self.note_mode = "full"
 
     def status(self):
         return {"media_write": self.media_write}
@@ -55,11 +56,36 @@ class Client:
         keys = ["3_" + value for value in ids]
         url = x.social.SITE + self.packet["route"]
         text = self.packet["text"].replace(url, "https://t.co/article") + " https://t.co/photo"
-        return {"data": {"id": "1234567", "author_id": self.readback_author, "text": text,
+        actual = {"data": {"id": "1234567", "author_id": self.readback_author, "text": text,
                          "entities": {"urls": [{"url": "https://t.co/article", "expanded_url": url},
                                                 {"url": "https://t.co/photo", "expanded_url": f"https://x.com/{x.ACCOUNT}/status/1234567/photo/1"}]},
                          "attachments": {"media_keys": keys}},
                 "includes": {"media": [{"media_key": key, "type": "photo"} for key in keys]}}
+        if self.packet.get("post_format") == "long":
+            self.assert_note_requested(path)
+            data = actual["data"]
+            note = {"text": text, "entities": copy.deepcopy(data["entities"])}
+            data["text"] = text[:80] + "…"
+            data["entities"] = {"urls": []}  # Full text must use its own entities.
+            if self.note_mode == "full":
+                data["note_tweet"] = note
+            elif self.note_mode == "renamed":
+                data["note_post"] = note
+            elif self.note_mode == "changed":
+                data["note_tweet"] = dict(note, text="Changed " + text)
+            elif self.note_mode == "malformed":
+                data["note_tweet"] = dict(note, entities={"urls": [None]})
+            elif self.note_mode == "conflicting":
+                data["note_tweet"] = note
+                data["note_post"] = dict(note, text="Changed " + text)
+            elif self.note_mode != "missing":
+                raise AssertionError("Unknown fake readback mode")
+        return actual
+
+    @staticmethod
+    def assert_note_requested(path):
+        if "tweet.fields=author_id,entities,attachments,note_tweet&" not in path:
+            raise AssertionError("Long post readback must request note_tweet")
 
 
 class ImagePublicationTests(unittest.TestCase):
@@ -124,6 +150,80 @@ class ImagePublicationTests(unittest.TestCase):
 
     def state(self):
         return json.loads(self.receipt.read_text(encoding="utf-8"))
+
+    def make_long_packet(self):
+        self.packet.update(post_format="long", text="底部需要确认，历史规律只是背景。\n" * 30 + x.social.SITE + self.packet["route"])
+        self.digest = x.fingerprint(self.packet)
+        self.packet["review_sha256"] = self.digest
+        self.write(self.manifest, self.packet)
+        self.client = Client(self.packet)
+
+    def test_explicit_long_format_is_validated_without_changing_packet_hash_fields(self):
+        baseline = self.digest
+        self.packet["post_format"] = "long"
+        self.assertEqual(x.fingerprint(self.packet), baseline)
+        self.make_long_packet()
+        original = copy.deepcopy(self.packet)
+        self.assertEqual(x.load_packet(self.manifest)[1], original)
+        self.packet.pop("post_format")
+        self.write(self.manifest, self.packet)
+        with self.assertRaisesRegex(ValueError, "280-character"):
+            x.load_packet(self.manifest)
+        self.assertEqual(self.client.posts, [])
+
+    def test_long_readback_verifies_complete_note_text_link_and_order(self):
+        self.make_long_packet()
+        self.assertEqual(self.publish()["verification"], "confirmed")
+        self.assertEqual(self.client.posts[0]["text"], self.packet["text"])
+        self.assertEqual(self.state()["verified_media_keys"], ["3_1001", "3_1002"])
+        self.assertEqual(len(self.client.posts), 1)
+
+    def test_long_readback_accepts_new_documented_note_post_name(self):
+        self.make_long_packet()
+        self.client.note_mode = "renamed"
+        self.assertEqual(self.publish()["verification"], "confirmed")
+
+    def test_long_readback_missing_full_text_retries_only_read_and_reuses_receipt(self):
+        self.make_long_packet()
+        self.client.note_mode = "missing"
+        with self.assertRaisesRegex(ValueError, "full text"):
+            self.publish()
+        self.assertEqual(self.state()["status"], "posted")
+        with self.assertRaisesRegex(ValueError, "full text"):
+            self.publish()
+        self.assertEqual(len(self.client.posts), 1)
+        self.client.note_mode = "full"
+        self.assertEqual(self.publish()["verification"], "confirmed")
+        with mock.patch.object(x, "XClient", side_effect=AssertionError("No network client expected")), \
+                mock.patch.object(x, "verified_release", side_effect=AssertionError("No repeated website check")):
+            self.assertTrue(x.publish(self.manifest, self.digest, self.base / "absent.json", self.receipt)["reused_receipt"])
+        self.assertEqual(len(self.client.posts), 1)
+
+    def test_long_readback_rejects_changed_copy_malformed_entities_and_conflict(self):
+        self.make_long_packet()
+        for mode, message in [("changed", "Published text"), ("malformed", "malformed"), ("conflicting", "conflicting")]:
+            with self.subTest(mode=mode):
+                self.client.note_mode = mode
+                with self.assertRaisesRegex(ValueError, message):
+                    self.publish()
+                self.assertNotEqual(self.state().get("verification"), "confirmed")
+        self.assertEqual(len(self.client.posts), 1)
+
+    def test_long_unknown_send_needs_full_readback_to_reconcile_without_resending(self):
+        self.make_long_packet()
+        self.client.create_error = XClientError("Unknown outcome", ambiguous=True)
+        with self.assertRaisesRegex(RuntimeError, "uncertain"):
+            self.publish()
+        with self.assertRaisesRegex(RuntimeError, "reconcile"):
+            self.publish()
+        self.client.note_mode = "missing"
+        with self.assertRaisesRegex(ValueError, "full text"):
+            x.reconcile(self.manifest, self.digest, self.evidence, "1234567", self.receipt, client=self.client)
+        self.assertEqual(self.state()["status"], "unknown")
+        self.client.note_mode = "full"
+        result = x.reconcile(self.manifest, self.digest, self.evidence, "1234567", self.receipt, client=self.client)
+        self.assertEqual(result["verification"], "confirmed")
+        self.assertEqual(len(self.client.posts), 1)
 
     def test_two_images_exact_text_community_link_and_order_are_published_and_read_back(self):
         result = self.publish()

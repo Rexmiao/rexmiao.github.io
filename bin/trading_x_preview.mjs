@@ -99,7 +99,10 @@ function validateManifest(value) {
   const urls = text.match(/https?:\/\/\S+/g) || [];
   ensure(urls.length === 1 && urls[0] === url && text.endsWith(url), "End exact text with its single canonical article URL");
   const weightedLength = [...text.replace(url, "a".repeat(23))].reduce((sum, char) => sum + (char.codePointAt(0) < 128 ? 1 : 2), 0);
-  ensure(weightedLength <= 280, "Text exceeds the conservative 280-character budget");
+  const postFormat = value.post_format === undefined ? "standard" : value.post_format;
+  ensure(["standard", "long"].includes(postFormat), "post_format must be standard or explicitly long");
+  const limit = postFormat === "long" ? 25000 : 280;
+  ensure(weightedLength <= limit, `Text exceeds the conservative ${limit}-character ${postFormat} budget`);
   ensure(Array.isArray(value.images) && value.images.length >= 1 && value.images.length <= 4, "Include one to four reviewed PNG images");
   ensure(value.community_line == null || typeof value.community_line === "string", "community_line must be text when provided");
   ensure(
@@ -166,13 +169,15 @@ function reviewHTML(manifest, url, weightedLength) {
     .join("");
   const community = manifest.community_line ? `<p>正文社区介绍：${escapeHTML(manifest.community_line)}</p>` : "";
   const branding = manifest.brand ? `<p>配图品牌：${escapeHTML(manifest.brand)}</p>` : "";
+  const postFormat = manifest.post_format === "long" ? "长帖（需 X Premium）" : "标准帖";
+  const limit = manifest.post_format === "long" ? 25000 : 280;
   return `<!doctype html><html lang="${
     manifest.language === "zh" ? "zh-CN" : "en"
   }"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X 图文预览 · 待确认</title><style>
 *{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#162d41;font:18px/1.7 "Microsoft YaHei","Segoe UI",sans-serif;padding:32px 22px}main{max-width:950px;margin:auto}.status{color:#526f83;margin-bottom:18px}.status p{margin:3px 0}.post{background:white;border:1px solid #d6e1e8;border-radius:22px;padding:34px}.account{font-size:23px;font-weight:700;margin-bottom:24px}.account span{display:block;font-size:17px;color:#60798b;font-weight:400}.copy{white-space:pre-wrap;overflow-wrap:anywhere;font-size:27px;line-height:1.75;margin-bottom:28px}.copy a{font-size:21px;color:#07879a;text-decoration:none}.gallery{display:grid;gap:24px}.gallery img{width:100%;display:block;border-radius:14px}.caption{font-size:17px;margin:0 0 9px;color:#5b7689}.note{font-size:17px;line-height:1.75;color:#5b7689;margin-top:20px;overflow-wrap:anywhere}
 </style><body><main><div class="status"><p>待确认 · 尚未发送 · 完整图文预览</p><p>版本 ${manifest.revision} · ${
     manifest.images.length
-  } 张配图 · 保守加权 ${weightedLength} / 280</p>${branding}${community}</div><article class="post"><header class="account">@${escapeHTML(
+  } 张配图 · ${postFormat} · 保守加权 ${weightedLength} / ${limit}</p>${branding}${community}</div><article class="post"><header class="account">@${escapeHTML(
     manifest.account
   )}<span>准确正文与附件顺序如下</span></header><div class="copy">${copy}</div><div class="gallery">${images}</div></article><p class="note">原文链接：<a href="${escapeHTML(
     url

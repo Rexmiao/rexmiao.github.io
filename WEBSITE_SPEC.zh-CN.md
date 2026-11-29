@@ -193,3 +193,7 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 - 较早失败运行的邮件通知仅代表历史状态；判断当前状态时，以最新提交的 Actions 结果为准。
 
 2026-11-25 的内容基线已通过生产 Jekyll 构建。部署结果保留在仓库的 Actions 历史中：<https://github.com/Rexmiao/rexmiao.github.io/actions/workflows/deploy.yml>。检查发布状态时，核对相应部署及实际线上站点。
+
+### 显式长版 X 图文包
+
+私有审阅包可为 X Premium 账户显式设置 `post_format: long`。普通帖仍按保守加权 280 字符检查，显式长帖使用 25,000；中文编号是准确正文的一部分，不会自动截断或拆成串帖。确认覆盖该正文、图片字节和顺序。读回必须核对 note_tweet/note_post 完整正文和链接实体，缺失全文时保持未核验；已有帖子 ID 的恢复不得重复 POST。[11 月 29 日 Newton 中文编号长帖](https://x.com/Rexy69492164/status/2127093434800324971)及两图已复用现有授权和网站证据发送，并核对完整正文、作者、原文链接及图片顺序。以后完整图文确认后直接调用图文发布命令，不重做未改动的预览、不重复检查网站、不重新 OAuth 授权；已确认回执直接返回原帖子链接，无需再次请求 X。私有图文包、图片和回执仍保留在源码仓库外。
