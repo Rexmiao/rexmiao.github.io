@@ -22,7 +22,8 @@
 - 生产环境的 Sass 输出经过压缩，会删除 `calc()` 中 `+`、`-` 两侧的空格，导致浏览器丢弃该声明。`_sass/` 规则中使用固定长度，或不含加减运算的 `clamp()`／`max()`。
 - 修改仓库文本只用显式 UTF-8 读写。Windows PowerShell 5.1 的 `Get-Content`／`Set-Content` 默认使用系统代码页（本机为 GBK），曾把页脚的 `©` 变成 `漏`，并弄乱 `_config.yml` 中的一个表情符号（由 c096af6 引入，2026-11-28 修复）。脚本修改后，检查文件中是否出现 UTF-8 文本被按 GBK 误读后的乱码。
 - 页脚模板已输出 “© Copyright 年份 Runtian Miao.”，因此 `footer_text` 不再重复姓名，以 “Part of Lévy Quant.”（链接到 <https://levyquant.ai/>）开头，随后是 “Powered by …”。
-- 有线上产品的项目页统一在状态行正下方使用同一种 `.project-launch` 面板：薄荷色主按钮、等宽字体主机名和小号次要链接；页眉标题保持纯文字。当前面板：Alpha Lab “Launch Research Lab”（alphalab）、PCR “Open the Live Dashboard”（option-chain-watcher）、交易系统 “Open the Order Desk and Terminal Demo”（trading）、波动率建模 “Open the Interactive Lab”（volatility）、日报 “Read the Lévy Quant Daily Briefing”（daily），域名均为 `levyquant.ai`。没有线上产品的项目（Trading Reflections、Quick Annotator、HistoQC）不放面板。
+- 有线上产品的项目页统一在状态行正下方使用同一种 `.project-launch` 面板：薄荷色主按钮、等宽字体主机名和小号次要链接；页眉标题保持纯文字。当前面板：Alpha Lab “Launch Research Lab”（alphalab）、PCR “Open the Live Dashboard”（option-chain-watcher）、交易系统 “Open the Order Desk and Terminal Demo”（trading）、波动率建模 “Open the Interactive Lab”（volatility）、日报 “Read the Lévy Quant Daily Briefing”（daily）、研究台 “Open the Research Desk”（research），域名均为 `levyquant.ai`。没有线上产品的项目（Trading Reflections、Quick Annotator、HistoQC）不放面板。
+- 研究台 · 投研项目页（`/projects/research-desk/`，状态 Live，Quantitative Research，importance 5；2026-11-29 应用户要求新增）：主按钮链接 <https://research.levyquant.ai/>，次要链接为 `#equity` 一栏和公开仓库 `Rexmiao/equity-research`，并链接 `Rexmiao/research-desk` 源码。正文介绍两栏（AI 研究代理起草、公开前核对的定性笔记；根据公司申报写的财报与行业报告）和覆盖标的。只供阅读：不写评级、目标价、买卖指令，不说它向交易系统提供信号，保留“非投资建议”。总站有对应的“投研”栏（`levyquant.ai/#invest`）。
 - 每个页面都有返回 Lévy Quant 主站 <https://levyquant.ai/> 的入口：页眉在五个主导航之后显示带边框的 “Lévy Quant ↗” 胶囊链接（`_includes/header.liquid` 中的 `.nav-hub`），它是外部链接而非第六个页面，手机折叠菜单中位于分隔线下方。独立的 Lévy 实验室页面在面包屑最前面加 “Lévy Quant”（`.crumb-hub`），页脚也有链接；修改这些页面后需重新发布 Hugging Face Space。
 
 保留现有网址、托管方式及主题。网站完成构建与验证后，才能声称改动已发布。每次源码更新后，同时核查部署结果和实际线上页面。

@@ -451,6 +451,17 @@ particle waits at the SVG origin, the SVG clips to its box, and the inline scrip
 pauses it off-screen, in hidden tabs, and under reduced motion (still frame at 1.1 s).
 The SVG `title` is a short label; the figcaption is its description.
 
+Research Desk · Investment Research (`/projects/research-desk/`, status Live,
+Quantitative Research, importance 5; added 2026-11-29 at the user's request) links to
+<https://research.levyquant.ai/> (its launch panel button **Open the Research Desk**,
+with secondary links to `#equity` and the public `Rexmiao/equity-research`
+repository) and to the public `Rexmiao/research-desk` source. It describes the two
+sections (qualitative notes drafted by AI research agents and checked before
+publication; earnings and sector reports from company filings) and the coverage list.
+Keep it reading only: no ratings, price targets, trade instructions, or claims that it
+feeds the Trading System, and keep the "not investment advice" note. The Lévy Quant hub
+has a matching Investment Research section (`levyquant.ai/#invest`).
+
 PCR Market Watch's primary link is the live dashboard at
 <https://option-chain-watcher.levyquant.ai/> (Space `Rexymiao/pcr-market-watch`, domain
 READY since 2026-11-28; keep the hostname exactly `option-chain-watcher`). The
