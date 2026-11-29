@@ -5,7 +5,7 @@ Runtian (Rexy) Miao's academic and quantitative research site: Jekyll + al-folio
 <https://rexy.levyquant.ai/>. Full rules live in [WEBSITE_SPEC.md](WEBSITE_SPEC.md),
 [WEBSITE_SPEC.zh-CN.md](WEBSITE_SPEC.zh-CN.md), and the workspace `../SPEC.md`.
 
-Last updated: 2026-11-28 (New York), written after commit `11771e4`. This file is
+Last updated: 2026-11-29 (New York), written after commit `d52dd8f`. This file is
 tracked but excluded from the Jekyll build in `_config.yml`, so it is never published
 on the site. Update it when a task finishes. The Lévy Quant main site
 (`levyquant.ai`, `levyquant-site/`) belongs to another session and is not covered here.
@@ -58,7 +58,25 @@ its 480/800/1400 WebP files returned 200 after every deploy.
 - **Hugging Face Lévy lab Space.** Republished by manual dispatch (latest run
   `46143437809`, source `f261b64`). The live Space has the new breadcrumb and footer.
 
+## Done on 2026-11-29 (deployed and verified live)
+
+- **News.** Phone alerts in the Trading System (`b4c1785`, date fix `057f831`). The
+  site renders News dates in UTC, so give evening New York entries an earlier time.
+- **Language.** Every page opens in English. The switch is an EN | 中 slider with EN on
+  the left (`006e1fe`). A Chinese choice lasts only for the current tab, in
+  `sessionStorage`; old `localStorage` keys are removed on load (`329763b`).
+- **Homepage focus line.** It now reads: Quantitative Trading, Volatility Modeling,
+  Artificial Intelligence, Large Language Models, Neuroscience, and MRI Studies
+  (`006e1fe`).
+- **Lab favicon.** Both lab pages link the site's dark favicon, so the Hugging Face copy
+  will stop showing the Hugging Face smiley (`d52dd8f`).
+
 ## Not done or not verified
+
+- **Hugging Face Space republish.** The Space still runs source `f261b64`. It does not
+  yet have the slider, the session-only language, or the favicon. This session's
+  attempt to dispatch `publish-huggingface.yml` was blocked; the user needs to run it
+  from the GitHub Actions page.
 
 - **Production build locally.** It is not reproducible: the local uglifier rejects
   `catch {}`. Local checks use `JEKYLL_ENV=development`. Production minification and
