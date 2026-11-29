@@ -74,6 +74,18 @@ its 480/800/1400 WebP files returned 200 after every deploy.
 - **Hugging Face Space.** Published directly with the `hf` command line from `7157f60`
   (Space commit `f88889f`). volatility.levyquant.ai now has the Lévy Quant icon, the
   EN | 中 slider and the tab-only Chinese choice, checked in a browser.
+- **Homepage reorganized** (`9c0549d`): Selected Quantitative Projects, Academic
+  Research (advisors and PICSL linked), Invited Peer Review, Selected Honors,
+  Leadership ($6.6 billion Penn Connects 3.0 from Penn's PC3.0 Introduction),
+  Selected Publications, then News. Text spans the card width; the hero links CV,
+  Publications, Projects and News.
+- **CV** (`9c0549d`, `6b49520`): Honors and Awards, Entrepreneurship and Ventures,
+  expanded Leadership, degree dates without cities, personal email, and
+  "Quantitative Research and Projects" with one value-focused line per project (no
+  disclaimers in the CV, by the user's choice). The section list is a card.
+- **Past honors in News** (`6b49520`): eight year-only entries (`_news/honor-*.md`).
+- **Still to confirm with the user:** project start years in the CV (all 2026 for
+  now) and the user's role in the World Elite Leaders Alliance ("Recognized by").
 
 ## Trading Reflections X image workflow (2026-11-29)
 
