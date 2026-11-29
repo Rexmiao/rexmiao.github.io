@@ -398,6 +398,21 @@ h3 {
   }
 }
 
+// Article images never exceed the content column (the theme's `img` rule allows
+// 90vw, which pushed wide charts past the right edge). A paragraph that holds
+// only a chart spans the full column, aligned with headings and rules.
+.post > article img,
+.post > article.post-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.post > article > p:has(> img),
+.post > article > .reflection-body > p:has(> img),
+.post > article.post-content > #markdown-content > p:has(> img) {
+  max-width: none;
+}
+
 .reflection-body[lang="zh-CN"] {
   line-height: 1.85;
 }
@@ -1179,6 +1194,9 @@ html[data-theme="light"] .reflection-intuition {
 
   .nav > li > a.nav-link,
   .nav-link {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
     padding: 0.38rem 0.8rem;
     color: var(--global-text-color-light);
     border-left: 2px solid transparent;
@@ -1186,6 +1204,60 @@ html[data-theme="light"] .reflection-intuition {
     font-size: 0.97rem;
     font-weight: 500;
     line-height: 1.38;
+
+    // A small Font Awesome glyph per CV section, set by the section anchor below.
+    // Wrapped titles stay aligned with the first line's text.
+    &::before {
+      flex: none;
+      width: 1.1em;
+      font-family: "Font Awesome 6 Free";
+      font-size: 0.85em;
+      font-weight: 900;
+      text-align: center;
+      opacity: 0.75;
+    }
+
+    &:hover::before,
+    &.active::before {
+      opacity: 1;
+    }
+
+    &[href*="general-information"]::before {
+      content: "\f2c2";
+    }
+    &[href*="research-profile"]::before {
+      content: "\f14e";
+    }
+    &[href$="#education"]::before {
+      content: "\f19d";
+    }
+    &[href*="professional-experience"]::before {
+      content: "\f0c3";
+    }
+    &[href*="research-and-projects"]::before {
+      content: "\f201";
+    }
+    &[href*="technical-skills"]::before {
+      content: "\f7d9";
+    }
+    &[href*="scholarly-outputs"]::before {
+      content: "\f518";
+    }
+    &[href*="peer-review"]::before {
+      content: "\f044";
+    }
+    &[href*="honors"]::before {
+      content: "\f091";
+    }
+    &[href*="ventures"]::before {
+      content: "\f135";
+    }
+    &[href*="leadership"]::before {
+      content: "\f0c0";
+    }
+    &[href*="support-environment"]::before {
+      content: "\f19c";
+    }
 
     &:hover {
       color: var(--global-theme-color);

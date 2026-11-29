@@ -5,6 +5,11 @@ display_name: Rexy (Runtian) Miao
 permalink: /
 subtitle: Ph.D. Candidate in Applied Mathematics and Computational Science · University of Pennsylvania
 research_focus: Quantitative Trading, Volatility Modeling, Artificial Intelligence, Large Language Models, Neuroscience, and MRI Studies
+beyond_research:
+  - text: Varsity Track Runner
+  - text: Half Marathon Runner
+  - text: NASM Certified Personal Trainer
+    url: https://www.nasm.org/
 
 profile:
   image: runtian-miao.jpg
@@ -64,8 +69,6 @@ social: true # includes social icons and contact links under the portrait
 I am a Ph.D. candidate in **[Applied Mathematics and Computational Science](https://amcs.upenn.edu/)** at the [University of Pennsylvania](https://www.upenn.edu/), advised by **[James C. Gee](https://picsl.upenn.edu/members/jim-gee.html)** in the **[Penn Image Computing and Science Laboratory (PICSL)](https://picsl.upenn.edu/about/)**. My research combines medical imaging, computational neuroscience, and statistical modeling: I integrate structural and diffusion MRI, tractography, and longitudinal mixed-effects models to study gray- and white-matter degeneration in neurodegenerative disease.
 
 At Case Western Reserve University, I did undergraduate research in image segmentation with **[Weihong Guo](https://mathstats.case.edu/faculty/weihong-guo/)**, now Chair of Applied Mathematics, and master's research on volatility modeling with **Lévy and Ornstein–Uhlenbeck processes** with **[Wojbor A. Woyczynski](https://mathstats.case.edu/in-memoriam-wojbor-woyczynski-on-june-9-2023/)**. At the Center for Computational Imaging and Personalized Diagnostics (CCIPD), led by **[Anant Madabhushi](https://med.emory.edu/departments/radiology/research/research-labs/madabhushi-lab/index.html)**, I built **[Quick Annotator]({{ '/projects/quick-annotator/' | relative_url }})**, an award-winning digital pathology tool, and contributed to **[HistoQC]({{ '/projects/histoqc/' | relative_url }})**. I also work on agentic AI with the **[Wharton Research Data Services (WRDS)](https://research-it.wharton.upenn.edu/data/wrds/)** engineering team.
-
-Outside research, I ran varsity track and have completed multiple half marathons.
 
 **Research Interests**
 

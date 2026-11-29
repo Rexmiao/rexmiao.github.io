@@ -208,7 +208,13 @@ data: the homepage identity line, page layer labels, and the tagline bar use
 the light text color, and card top edges stay neutral until hover.
 The tagline bar (`research_focus` in `_pages/about.md`) reads: Quantitative
 Trading, Volatility Modeling, Artificial Intelligence, Large Language Models,
-Neuroscience, and MRI Studies (user, 2026-11-29).
+Neuroscience, and MRI Studies (user, 2026-11-29). Below it, a quieter
+"Beyond research" line (`beyond_research` front matter) lists, in Title Case:
+Varsity Track Runner · Half Marathon Runner · NASM Certified Personal Trainer
+(linked to nasm.org). Each CV "On this page" entry carries a small Font Awesome
+icon chosen by its slugified anchor in `_sass/_quant-site.scss`. Images inside
+post articles never exceed the article width (overriding the theme's `90vw`
+rule), and a paragraph that holds only an image spans the full content column.
 
 Shared UI components live in `_sass/_quant-site.scss`. Page headers can show
 a mono layer label above the title. Project overviews show `Project overview ·

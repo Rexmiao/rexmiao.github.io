@@ -18,6 +18,21 @@ layout: default
       {% if page.research_focus %}
         <p class="quant-hero-focus">{{ page.research_focus | escape }}</p>
       {% endif %}
+      {% if page.beyond_research %}
+        <p class="quant-hero-beyond">
+          <span class="quant-hero-beyond-label">Beyond research</span>
+          {% for item in page.beyond_research %}
+            {%- if item.url -%}
+              <a class="quant-hero-beyond-item" href="{{ item.url }}">{{ item.text | escape }}</a>
+            {%- else -%}
+              <span class="quant-hero-beyond-item">{{ item.text | escape }}</span>
+            {%- endif -%}
+            {%- unless forloop.last -%}
+              <span class="quant-hero-beyond-sep" aria-hidden="true">·</span>
+            {%- endunless %}
+          {% endfor %}
+        </p>
+      {% endif %}
       {% if page.quantitative_projects %}
         <div class="quant-hero-actions">
           <a class="quant-hero-link" href="#selected-quantitative-projects">Explore Quantitative Projects <span aria-hidden="true">↓</span></a>

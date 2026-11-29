@@ -53,6 +53,48 @@
     line-height: 1.55;
   }
 
+  // Beyond research: a quieter line below the research focus.
+  .quant-hero-beyond {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.55rem;
+    max-width: 52ch;
+    margin: -0.4rem 0 1.4rem;
+    color: var(--global-text-color-light);
+    font-size: 0.95rem;
+    line-height: 1.5;
+
+    a {
+      color: var(--global-text-color-light);
+      text-decoration: underline;
+      text-decoration-color: var(--global-divider-color);
+      text-underline-offset: 0.25em;
+
+      &:hover {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+
+  .quant-hero-beyond .quant-hero-beyond-item {
+    color: var(--global-text-color-light);
+    font-weight: 400;
+  }
+
+  .quant-hero-beyond-label {
+    margin-right: 0.2rem;
+    color: var(--global-text-color-light);
+    font-family: var(--global-mono-font);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .quant-hero-beyond-sep {
+    opacity: 0.6;
+  }
+
   .quant-hero-actions {
     display: flex;
     flex-wrap: wrap;
