@@ -291,6 +291,50 @@ h3 {
 .theme-button:hover {
   border-color: var(--accent);
 }
+/* Language slider: English on the left and selected by default, Chinese second. */
+.language {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-width: 4.6rem;
+  padding: 2px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.language::before {
+  content: "";
+  position: absolute;
+  inset: 2px 50% 2px 2px;
+  border-radius: 999px;
+  background: var(--accent);
+  transition:
+    left 0.18s ease,
+    right 0.18s ease;
+}
+.language[data-lang="zh"]::before {
+  inset: 2px 2px 2px 50%;
+}
+.language-option {
+  position: relative;
+  z-index: 1;
+  padding: 0 0.45rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.75;
+  transition: color 0.18s ease;
+}
+.language[data-lang="en"] [data-option="en"],
+.language[data-lang="zh"] [data-option="zh"] {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .language::before,
+  .language-option {
+    transition: none;
+  }
+}
 
 .hero {
   background-color: var(--nav);
@@ -1418,6 +1462,9 @@ canvas {
   .language,
   .theme-button {
     min-width: 2.6rem;
+  }
+  .language {
+    min-width: 4.2rem;
   }
   .hero {
     padding-block: 2.75rem 2rem;

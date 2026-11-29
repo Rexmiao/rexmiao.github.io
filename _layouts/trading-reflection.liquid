@@ -14,10 +14,11 @@ layout: page
       data-title-zh="{{ page.title_zh | escape }}"
       data-description-en="{{ page.description | escape }}"
       data-description-zh="{{ page.description_zh | default: page.description | escape }}"
+      data-lang="en"
       hidden
     >
-      <button type="button" data-set-lang="en" aria-pressed="true" lang="en">English</button>
-      <button type="button" data-set-lang="zh" aria-pressed="false" lang="zh-CN">中文</button>
+      <button type="button" data-set-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+      <button type="button" data-set-lang="zh" aria-pressed="false" lang="zh-CN" aria-label="中文">中</button>
     </div>
   {% endif %}
 </div>
@@ -43,6 +44,7 @@ layout: page
         for (var i = 0; i < bodies.length; i++) {
           bodies[i].hidden = bodies[i].getAttribute('data-lang') !== lang;
         }
+        group.setAttribute('data-lang', lang);
         for (var j = 0; j < buttons.length; j++) {
           buttons[j].setAttribute('aria-pressed', String(buttons[j].getAttribute('data-set-lang') === lang));
         }

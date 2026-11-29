@@ -52,7 +52,7 @@
 
 字体使用 IBM Plex Sans（正文）与 IBM Plex Mono（标签、日期、类型标记），在 `_includes/head.liquid` 中从 Google Fonts 加载，通过 `--global-sans-font` 和 `--global-mono-font` 设置；中文回退到系统中文字体。两个 Lévy 页面加载同一套字体。内容区宽度为 1080 像素（`_config.yml` 的 `max_width`），Projects 网格在该宽度下为三列。
 
-标题、短副标题、按钮文字和卡片链接标题使用英文标题式大写（例如 Quantitative Research and Projects），较长的描述性句子保持句首大写。薄荷青只用于可点击元素和数据：首页身份行、页头层级标签和标语竖线改用浅色文字色，卡片顶边平时为中性色，悬停时才变青。
+标题、短副标题、按钮文字和卡片链接标题使用英文标题式大写（例如 Quantitative Research and Projects），较长的描述性句子保持句首大写。薄荷青只用于可点击元素和数据：首页身份行、页头层级标签和标语竖线改用浅色文字色，卡片顶边平时为中性色，悬停时才变青。标语（`_pages/about.md` 的 `research_focus`）为：Quantitative Trading, Volatility Modeling, Artificial Intelligence, Large Language Models, Neuroscience, and MRI Studies（用户 2026-11-29 定）。
 
 共享界面组件位于 `_sass/_quant-site.scss`。页头标题上方可显示等宽字体的层级标签：项目概览显示 `Project overview · <分类>`，资料页显示 `Project resource` 或其 `layer` 设置，交易复盘文章显示 `Trading reflection · Article`。项目卡片显示 front matter 中的 `status` 状态标签和 **Overview** 入口；资料链接按 `resources[].kind`（`demo`、`data`、`article`、`code`、`site`）显示 Demo、Data & method、Article、Code、Project page 类型标签。Trading Reflections 卡片通过 `latest_entries_from: trading_reflections` 自动链接最新一篇已发布复盘。Projects 页提供标签图例，手机端隐藏。首页卡片通过 `_pages/about.md` 的 `status` 和 `resource_kind` 使用同一套标签。首页邮箱只在用户名与 `AT …` 域名之间换行；手机端头像与联系方式并排，使项目卡片进入首屏。
 
@@ -95,7 +95,9 @@ Trading Reflections 是用户的个人交易复盘栏目。归档按日期倒序
 
 首篇经用户确认的个人复盘是《一笔标普 500 Put 对冲的仓位复盘》，发布日为纽约时间 2026 年 11 月 26 日，链接为 `/projects/trading-reflections/2026-11-26-sp500-put-hedge/`。
 
-交易复盘以英文为主。双语文章的 `title` 和 `description` 写英文，另加 `title_zh` 和 `description_zh`；正文分别放进 `<div class="reflection-body" data-lang="en|zh" markdown="1">`，中文块设为 `hidden`。页面在日期旁显示 **English / 中文** 切换，同时切换正文、标题、摘要和标签页标题，并用 `reflection-lang` 记住选择。首篇文章现以英文标题 _Position Review of an S&P 500 Put Hedge_ 为主，保留用户原始中文全文。用户已于 2026-11-27 确认英文译文，按原样使用。以后的双语文章同样需要用户审阅英文后再发布。
+语言规则（用户 2026-11-29 定）：所有网页默认英文，中文是第二选项。有中英文两种语言的页面，切换一律做成滑块：左端 **EN**，默认选中；右端 **中**，滑块在两端之间移动。适用于交易复盘（`.lang-switch`，保留两个 `button[data-set-lang]` 供发布工具使用）和 Lévy 实验室及数据方法页（`.language`，带 `data-lang` 和两个 `.language-option`）。同一类页面记住用户的选择；没有保存过选择时显示英文。开启减少动态效果时滑块不做动画。
+
+交易复盘以英文为主。双语文章的 `title` 和 `description` 写英文，另加 `title_zh` 和 `description_zh`；正文分别放进 `<div class="reflection-body" data-lang="en|zh" markdown="1">`，中文块设为 `hidden`。页面在日期旁显示 **EN / 中** 语言滑块，同时切换正文、标题、摘要和标签页标题，并用 `reflection-lang` 记住选择。首篇文章现以英文标题 _Position Review of an S&P 500 Put Hedge_ 为主，保留用户原始中文全文。用户已于 2026-11-27 确认英文译文，按原样使用。以后的双语文章同样需要用户审阅英文后再发布。
 
 本聊天专门维护 Trading Reflections，固定流程见 `bin/TRADING_REFLECTIONS.md`。在源码目录运行 `ruby bin/trading_reflections.rb new|check|prepare`，仅用 Ruby 标准库复用双语模板，不安装依赖、不调用 API。脚本以 UTF-8/LF 建稿，检查元数据、文件名与日期、占位符及双语容器，简洁输出文章链接与 SHA-256。用户明确确认后，`prepare` 用已审阅版本的哈希准备本地发布文件，拒绝覆盖；哈希只标识内容版本，不能替代用户批准。脚本不提交、不推送、不部署。日常建稿采用定向读取与轻量检查；真正发布时仍执行规定的格式、构建、链接、部署、线上归档与全文、头像及三种响应式资源检查。2026-11-28 的流程配置仅在本地完成，没有发布新文章。
 

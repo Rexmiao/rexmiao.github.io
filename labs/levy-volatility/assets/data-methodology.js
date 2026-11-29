@@ -79,7 +79,7 @@ function renderLanguage() {
   const english = currentLanguage === "en";
   document.documentElement.lang = currentLanguage;
   document.title = english ? "Data sources and cleaning · Lévy Volatility Lab" : "数据来源与清洗 · Lévy 波动率实验室";
-  languageButton.textContent = english ? "中文" : "EN";
+  languageButton.dataset.lang = english ? "en" : "zh";
   languageButton.setAttribute("aria-label", english ? "切换至中文" : "Switch to English");
   for (const element of localized) element.hidden = element.lang !== currentLanguage;
   auditId("auditFrequencyGroup").setAttribute("aria-label", auditText("数据频率", "Data frequency"));

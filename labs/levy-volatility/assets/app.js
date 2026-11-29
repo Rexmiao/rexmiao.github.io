@@ -340,7 +340,7 @@ function translatePage() {
   for (const el of document.querySelectorAll("[data-aria]")) {
     el.setAttribute("aria-label", translate(el.dataset.aria));
   }
-  text("language", localText("中文", "EN"));
+  byId("language").dataset.lang = language;
   byId("language").setAttribute("aria-label", localText("切换至中文", "Switch to English"));
   if (byId("status").classList.contains("error")) text("status", translate("loadError"));
 }

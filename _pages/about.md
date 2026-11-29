@@ -4,7 +4,7 @@ title: About
 display_name: Rexy (Runtian) Miao
 permalink: /
 subtitle: Ph.D. Candidate in Applied Mathematics and Computational Science · University of Pennsylvania
-research_focus: Volatility Modeling, Market Data, and Quantitative Trading Research
+research_focus: Quantitative Trading, Volatility Modeling, Artificial Intelligence, Large Language Models, Neuroscience, and MRI Studies
 
 profile:
   image: runtian-miao.jpg

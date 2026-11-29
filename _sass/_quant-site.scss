@@ -337,36 +337,63 @@ h3 {
   }
 }
 
+// Language slider: English on the left and selected by default, Chinese second.
 .lang-switch {
-  display: inline-flex;
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
   padding: 2px;
   background-color: var(--global-nav-bg-color);
   border: 1px solid var(--global-divider-color);
-  border-radius: 0.4rem;
+  border-radius: 999px;
 
   &[hidden] {
     display: none;
   }
 
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 2px 50% 2px 2px;
+    background-color: var(--global-theme-color);
+    border-radius: 999px;
+    transition:
+      left 0.18s ease,
+      right 0.18s ease;
+  }
+
+  &[data-lang="zh"]::before {
+    inset: 2px 2px 2px 50%;
+  }
+
   button {
-    min-width: 4.5rem;
-    min-height: 2.1rem;
-    padding: 0.25rem 0.8rem;
+    position: relative;
+    z-index: 1;
+    min-width: 3rem;
+    min-height: 2rem;
+    padding: 0.2rem 0.7rem;
     color: var(--global-text-color-light);
     background: transparent;
     border: 0;
-    border-radius: 0.3rem;
+    border-radius: 999px;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
+    transition: color 0.18s ease;
 
-    &:hover {
+    &:hover:not([aria-pressed="true"]) {
       color: var(--global-theme-color);
     }
 
     &[aria-pressed="true"] {
       color: var(--global-hover-text-color);
-      background-color: var(--global-theme-color);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before,
+    button {
+      transition: none;
     }
   }
 }
