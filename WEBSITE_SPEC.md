@@ -442,6 +442,8 @@ page. Reflection display formulas now scroll inside their own bounded
 `mjx-container`. A narrowly scoped, preserved PurgeCSS comment retains that
 rule because MathJax creates its elements after static content scanning.
 
+Trading Reflections use a shared left-aligned reading column up to `60rem`: body paragraphs and lists fill the column, while images and figure captions stay within the same width. This overrides the general `76ch` paragraph cap and viewport-sized image rule only inside reflection bodies. Existing table and formula scrolling remains scoped to its own container. The dedicated `_sass/_trading-reflections.scss` is imported after `quant-site`.
+
 ### Approved reflection on November 29, 2026
 
 The user approved the bilingual entry _How I Read the Tech Pullback: A Bottoming

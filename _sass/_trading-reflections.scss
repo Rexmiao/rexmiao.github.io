@@ -1,0 +1,23 @@
+// Keep article text, charts, captions and lists in one shared reading column.
+.post > article > .reflection-body {
+  width: 100%;
+  max-width: 60rem;
+}
+
+.post > article > .reflection-body > p,
+.post > article > .reflection-body > ul:not([class]),
+.post > article > .reflection-body > ol:not([class]) {
+  max-width: none;
+}
+
+.post > article > .reflection-body img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.post > article > .reflection-body > figure {
+  max-width: 100%;
+  margin-inline: 0;
+}

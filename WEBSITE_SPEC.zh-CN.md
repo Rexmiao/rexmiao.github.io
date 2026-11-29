@@ -120,6 +120,8 @@ Trading Reflections 是用户的个人交易复盘栏目。归档按日期倒序
 
 手机线上核验发现长 MathJax 公式可能撑宽整页，交易复盘的显示公式现限制在自身 `mjx-container` 内横向滚动。由于 MathJax 元素在页面加载后才生成，使用仅包围该条样式且在压缩后保留的 PurgeCSS 注释，防止静态扫描删除必要规则。
 
+Trading Reflections 正文统一使用最大 `60rem` 的左对齐阅读列：段落和列表填满该列，图片、图注与文字保持同一宽度。仅在复盘正文中覆盖通用 `76ch` 段落上限及按视口宽度显示图片的规则；原有表格与公式仍在自身容器内滚动。独立 `_sass/_trading-reflections.scss` 在 `quant-site` 之后导入。
+
 ### 2026 年 11 月 29 日批准的新复盘
 
 用户批准《我怎么看这轮科技回调：底部判断与入场确认》的中英文版本，路由为 `/projects/trading-reflections/2026-11-29-market-bottom-confirmation/`，配四张原样 PNG（两图各中英文版），存于 `assets/img/trading-reflections/2026-11-29/`。开头注明观点起于 Mark Newton 11 月 24 日 TheStreet 访谈，随后区分作者理解、历史统计局限、入场确认与工具期限。行业图为 11 月 24 日美元 MTD 总回报截面；SPX 日收盘截至 11 月 27 日。英伟达第三季度正式 10-Q 尚未见提交的状态明确注明 11 月 29 日 09:12 ET 的 SEC 核查时点，并与已发布业绩新闻稿区分。图不画预测路径，只署名 `levyquant.ai`；研究快照和审阅素材保持私有。本次仅批准网站发布，X 仍须完整图文预览后另行确认。
