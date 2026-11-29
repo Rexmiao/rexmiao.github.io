@@ -78,9 +78,11 @@ public files and uploads to that Space. Configure a repository-scoped Trusted
 Publisher for `Rexmiao/rexmiao.github.io`, branch `master`, and workflow
 `publish-huggingface.yml`. GitHub Actions receives a short-lived credential at
 run time. The Static Space uses precomputed results.
-Both lab pages link the site's dark favicon (`labs/levy-volatility/assets/favicon.ico`,
-a byte copy of `assets/img/favicon.ico`), so the Hugging Face copy does not show
-the Hugging Face smiley. The staging script copies it unchanged (user, 2026-11-29).
+Both lab pages link the Lévy Quant icon (`labs/levy-volatility/assets/favicon.svg`,
+a byte copy of the hub's `levyquant-site/docs/assets/favicon.svg`) with
+`type="image/svg+xml"`, so the Hugging Face copy does not show the Hugging Face
+smiley. The staging script copies it unchanged. The personal site itself keeps its
+own `assets/img/favicon.ico` (user, 2026-11-29).
 
 Public demo links use the custom `levyquant.ai` domains that are attached to the
 Spaces on Hugging Face: <https://volatility.levyquant.ai/> for

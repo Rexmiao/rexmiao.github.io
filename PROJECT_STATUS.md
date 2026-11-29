@@ -68,13 +68,14 @@ its 480/800/1400 WebP files returned 200 after every deploy.
 - **Homepage focus line.** It now reads: Quantitative Trading, Volatility Modeling,
   Artificial Intelligence, Large Language Models, Neuroscience, and MRI Studies
   (`006e1fe`).
-- **Lab favicon.** Both lab pages link the site's dark favicon, so the Hugging Face copy
-  will stop showing the Hugging Face smiley (`d52dd8f`).
+- **Lab icon.** Both lab pages link the Lévy Quant icon (`favicon.svg`, a byte copy of
+  the hub's), so the Hugging Face copy will stop showing the Hugging Face smiley. The
+  personal site keeps its own favicon (`d52dd8f`, then the SVG swap).
 
 ## Not done or not verified
 
 - **Hugging Face Space republish.** The Space still runs source `f261b64`. It does not
-  yet have the slider, the session-only language, or the favicon. This session's
+  yet have the slider, the session-only language, or the Lévy Quant icon. This session's
   attempt to dispatch `publish-huggingface.yml` was blocked; the user needs to run it
   from the GitHub Actions page.
 
