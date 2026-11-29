@@ -7,4 +7,4 @@ inline: true
 related_posts: false
 ---
 
-Became a member of the World Elite Leaders Alliance, backed by [Shenzhen Capital Group](https://www.szvc.com.cn/).
+Appointed a member of the World Elite Leaders Alliance, backed by [Shenzhen Capital Group](https://www.szvc.com.cn/).

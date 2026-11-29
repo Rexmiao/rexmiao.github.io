@@ -177,7 +177,14 @@ brings to traders and readers, linked to its live site, without disclaimers such
 "not original research" or "not investment advice"; those stay on the project
 pages. Never imply live trading or returns (the Trading System line says it runs
 on a moomoo paper account). The CV section list is a card with an "On this page"
-label and a mint marker on the current section. The
+label and a mint marker on the current section. The CV page header shows the
+`layer` line "Runtian (Rexy) Miao", the heading "Curriculum Vitae" (`heading`
+front matter; the navigation label stays "CV"), and the `cv_focus` chips Applied
+Mathematics, Computational Science, Biomedical AI, and Quantitative Research.
+Entrepreneurship and Ventures starts with "Founder, Lévy Quant" (2026–present,
+linked to levyquant.ai). Technical Skills includes "AI and Developer Tools" (Claude
+Code, OpenAI Codex, Cursor, Grok; VS Code, Git and GitHub Actions, Hugging Face
+Spaces, Cloudflare). The
 Publications page heading for posters is "Conference Presentations".
 
 The navy and mint quantitative theme uses the shared Jekyll palette, grid,
@@ -283,7 +290,11 @@ Past honors also appear as News (user, 2026-11-29), one inline entry each, with
 `date_label` set to the year only, because only years are known; `date` only sorts
 them. Within a year their order is approximate. TEDxSinanRoad (Dec 2024) is shown as
 2024 to match the other honors. The NSF REU and SURES entry shows May 2018, the
-month the user gave. Files: `_news/honor-*.md`.
+month the user gave. Files: `_news/honor-*.md`. A single summary entry,
+labeled 2021–2023, records the Board of Trustees representative role
+(`_news/board-of-trustees-2021-2023.md`); the user chose one summary instead of
+per-meeting entries. The World Elite Leaders Alliance entry reads "Appointed a
+member".
 
 The 2026-11-27 quantitative project update covers the verified daily market-news
 email test, the local options-positioning prototype and research plan, and Alpha

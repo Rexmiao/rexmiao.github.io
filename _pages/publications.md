@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: Journal Articles, Manuscripts, Preprints, Conference Contributions, and Research Data
+description: Journal Articles, Manuscripts, Preprints, Conference Presentations, and Research Data
 nav: true
 nav_order: 2
 ---

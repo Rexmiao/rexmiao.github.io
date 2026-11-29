@@ -3,9 +3,12 @@ layout: default
 ---
 {% unless site.data.resume %}
   <div class="post">
-    <header class="post-header">
+    <header class="post-header cv-header">
+      {% if page.layer %}
+        <p class="post-layer">{{ page.layer | escape }}</p>
+      {% endif %}
       <h1 class="post-title">
-        {{ page.title }}
+        {{ page.heading | default: page.title }}
         {% if page.cv_pdf %}
           <a
             href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url}}"
@@ -16,7 +19,13 @@ layout: default
           ></a>
         {% endif %}
       </h1>
-      {% if page.description %}
+      {% if page.cv_focus %}
+        <ul class="cv-focus" aria-label="Research areas">
+          {% for area in page.cv_focus %}
+            <li>{{ area | escape }}</li>
+          {% endfor %}
+        </ul>
+      {% elsif page.description %}
         <p class="post-description">{{ page.description }}</p>
       {% endif %}
     </header>
@@ -49,9 +58,12 @@ layout: default
   </div>
 {% else %}
   <div class="post">
-    <header class="post-header">
+    <header class="post-header cv-header">
+      {% if page.layer %}
+        <p class="post-layer">{{ page.layer | escape }}</p>
+      {% endif %}
       <h1 class="post-title">
-        {{ page.title }}
+        {{ page.heading | default: page.title }}
         {% if page.cv_pdf %}
           <a
             href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url}}"
@@ -62,7 +74,13 @@ layout: default
           ></a>
         {% endif %}
       </h1>
-      {% if page.description %}
+      {% if page.cv_focus %}
+        <ul class="cv-focus" aria-label="Research areas">
+          {% for area in page.cv_focus %}
+            <li>{{ area | escape }}</li>
+          {% endfor %}
+        </ul>
+      {% elsif page.description %}
         <p class="post-description">{{ page.description }}</p>
       {% endif %}
     </header>

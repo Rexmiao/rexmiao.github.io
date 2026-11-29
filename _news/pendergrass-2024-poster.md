@@ -6,4 +6,4 @@ inline: true
 related_posts: false
 ---
 
-Presented “Unveiling Primary Progressive Aphasia Progression: A Longitudinal MRI Study on Grey and White Matter Degeneration” as a poster at Penn’s 49th Annual Eugene P. Pendergrass Research Symposium. [Conference contributions]({{ '/publications/' | relative_url }}#miao2024pendergrass).
+Presented “Unveiling Primary Progressive Aphasia Progression: A Longitudinal MRI Study on Grey and White Matter Degeneration” as a poster at Penn’s 49th Annual Eugene P. Pendergrass Research Symposium. [Conference presentations]({{ '/publications/' | relative_url }}#miao2024pendergrass).

@@ -154,6 +154,10 @@
       items:
         - Python, MATLAB, C++, SQL, JavaScript.
         - U-Net-based annotation; automated image quality control; agentic AI coding and application prototyping.
+    - title: AI and Developer Tools
+      items:
+        - "AI coding agents and assistants: Claude Code, OpenAI Codex, Cursor, Grok, and other large language models for research, writing, and software development."
+        - "Development and deployment: VS Code, Git and GitHub Actions, Hugging Face Spaces, and Cloudflare."
 
 - title: Selected Scholarly Outputs
   type: list
@@ -261,6 +265,12 @@
   id: ventures
   type: time_table
   contents:
+    - title: Founder
+      institution: Lévy Quant
+      institution_url: https://levyquant.ai/
+      year: 2026<br>– Present
+      description:
+        - Founded Lévy Quant, a quantitative-trading community and open platform that brings together the Lévy Quant Trading System, Alpha Lab, PCR Market Watch, Lévy Volatility Lab, Research Desk, and the Daily Briefing to help traders and researchers learn, test ideas, and trade better informed.
     - title: Cofounder
       institution: Aethorion AI, Philadelphia, PA
       year: Sep 2024<br>– Jan 2026
