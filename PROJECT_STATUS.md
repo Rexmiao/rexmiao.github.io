@@ -85,7 +85,7 @@ its 480/800/1400 WebP files returned 200 after every deploy.
   disclaimers in the CV, by the user's choice). The section list is a card.
 - **Past honors in News** (`6b49520`): eight year-only entries (`_news/honor-*.md`).
 - **Still to confirm with the user:** project start years in the CV (all 2026 for
-  now) and the user's role in the World Elite Leaders Alliance ("Recognized by").
+  now). The user is a member of the World Elite Leaders Alliance (confirmed 2026-11-29).
 
 ## Trading Reflections X image workflow (2026-11-29)
 

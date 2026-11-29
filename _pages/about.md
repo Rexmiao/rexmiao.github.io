@@ -95,7 +95,7 @@ JIF values are the 2025 Journal Impact Factors from the [2026 Journal Citation R
 - **[MiraclePlus](https://www.miracleplus.com/) Fellow** (formerly [YC](https://www.ycombinator.com/) China) · 16 of 1,081 applicants · 2025
 - **Speaker**, TEDxSinanRoad, Shanghai · 2024
 - **InnoPioneers U35** · 2024
-- **World Elite Leaders Alliance**, backed by [Shenzhen Capital Group](https://www.szvc.com.cn/) · 2024
+- **Member, World Elite Leaders Alliance**, backed by [Shenzhen Capital Group](https://www.szvc.com.cn/) · 2024
 - **[AACYF](https://aacyf.org/) Top 30 Under 30** · 2023
 - **MICCAI Best Software Award** for [Quick Annotator]({{ '/projects/quick-annotator/' | relative_url }}) · Workshop on Computational Pathology at [MICCAI (Medical Image Computing and Computer Assisted Intervention)](https://miccai.org/), a premier conference in medical image computing · 2021
 - **Research Resource Grant Winner**, [School of Arts and Sciences](https://www.sas.upenn.edu/), University of Pennsylvania · 2021
