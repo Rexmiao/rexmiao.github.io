@@ -460,6 +460,16 @@ distinguished from the formal filing. Figures show no forecast path and are
 branded only `levyquant.ai`. Research snapshots and review material stay private.
 Website publication is approved; X requires a separate full-image-packet review.
 
+The user also approved _Kelly Sizing: A Ceiling, Not a Target_ at
+`/projects/trading-reflections/2026-11-29-kelly-position-sizing/`, a formula-led
+note with no images and no trade or return claims. Its main text gives each result
+with every symbol defined and an intuition aside; full derivations, worked examples
+and long tables sit in collapsible
+`<details class="reflection-derivation" markdown="1">` blocks with a `<summary>`
+label, mirrored in both languages. It closes with practical takeaways and a
+seven-step sizing procedure, each step with its formula and a hypothetical example.
+Website publication is approved; X requires a separate full-image-packet review.
+
 ### Reusable approved-publication worker
 
 `bin/TRADING_RELEASE_QUICKSTART.md` is the routine publishing entry point.

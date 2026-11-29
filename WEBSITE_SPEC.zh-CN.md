@@ -126,6 +126,8 @@ Trading Reflections 正文统一使用最大 `60rem` 的左对齐阅读列：段
 
 用户批准《我怎么看这轮科技回调：底部判断与入场确认》的中英文版本，路由为 `/projects/trading-reflections/2026-11-29-market-bottom-confirmation/`，配四张原样 PNG（两图各中英文版），存于 `assets/img/trading-reflections/2026-11-29/`。开头注明观点起于 Mark Newton 11 月 24 日 TheStreet 访谈，随后区分作者理解、历史统计局限、入场确认与工具期限。行业图为 11 月 24 日美元 MTD 总回报截面；SPX 日收盘截至 11 月 27 日。英伟达第三季度正式 10-Q 尚未见提交的状态明确注明 11 月 29 日 09:12 ET 的 SEC 核查时点，并与已发布业绩新闻稿区分。图不画预测路径，只署名 `levyquant.ai`；研究快照和审阅素材保持私有。本次仅批准网站发布，X 仍须完整图文预览后另行确认。
 
+用户同时批准《凯利公式：仓位的上限，不是目标》，路由为 `/projects/trading-reflections/2026-11-29-kelly-position-sizing/`，以公式为主，无配图，不写交易记录或收益。正文给出每个结论，说明每个符号，并配直观解释框；完整推导、算例和长表格放进可折叠的 `<details class="reflection-derivation" markdown="1">`（带 `<summary>` 标签），中英文结构一致。结尾是实战总结和七步定仓流程，每步给出公式和假设算例。本次仅批准网站发布，X 仍须完整图文预览后另行确认。
+
 ### 可复用的批准后发布程序
 
 日常发布入口为 `bin/TRADING_RELEASE_QUICKSTART.md`。在源码目录运行 `python bin/trading_release.py plan|publish|resume|verify`，自动识别草稿引用的精选图片、冻结经审阅内容的哈希、准备 UTF-8/LF 文章和原样二进制图片，只提交指定文件，核对 `master` 并等待准确源提交及生成提交对应的五项必要工作流。先用原生连接核验个人安装权限，再复用已配置、仅限该仓库的 CLI 凭据；不重新登录、不扩大授权、不强制推送、不修改全局 Git 设置。
