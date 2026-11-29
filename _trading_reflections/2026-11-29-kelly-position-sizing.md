@@ -274,7 +274,7 @@ Overestimating the win rate by a few points erases the edge, so low-odds trades 
 
 **Stock trades: small gains, but also small losses**
 
-In stock trading a 20% gain is a good outcome, but a stop usually keeps a loss from costing the whole stake. Then $$b$$ and $$a$$ have to be read together with the general formula. Suppose a win gains 20% ($$b=0.2$$), the stop loses 10% ($$a=0.1$$), and the win rate is 40%: $$f^*=0.4/0.1-0.6/0.2=4-3=100\%$$. The odds are only 0.2, but the payoff ratio $$b/a=2$$ still gives an edge: the break-even win rate is $$0.1/(0.1+0.2)\approx33.3\%$$, below 40%. The 100% is capital committed; only $$100\%\times0.1=10\%$$ of capital is actually at risk. Low odds alone do not rule a trade out; what matters is the gain relative to the loss.
+In stock trading a 20% gain is a good outcome, but a stop usually keeps a loss from costing the whole stake. Then $$b$$ and $$a$$ have to be read together with the general formula. Suppose a win gains 20% ($$b=0.2$$), the stop loses 10% ($$a=0.1$$), and the win rate is 40%: $$f^*=0.4/0.1-0.6/0.2$$ $$=4-3=100\%$$. The odds are only 0.2, but the payoff ratio $$b/a=2$$ still gives an edge: the break-even win rate is $$0.1/(0.1+0.2)\approx33.3\%$$, below 40%. The 100% is capital committed; only $$100\%\times0.1=10\%$$ of capital is actually at risk. Low odds alone do not rule a trade out; what matters is the gain relative to the loss.
 
 The formula has no built-in cap: at a 100% win rate it says to stake everything, whatever the odds, because a bet that can never lose carries no ruin risk. A rule such as "never more than 60% even with a perfect win rate" is not part of Kelly's result; it is a practical limit added on top. The 60% figure is simply full Kelly for an 80% win rate at even odds (group A in the worked examples above).
 
@@ -334,7 +334,7 @@ The first expression is <span class="intuition-input">$$\ln 2$$ minus the entrop
 <details class="reflection-derivation" markdown="1">
 <summary>Show the derivation</summary>
 
-At even odds the Kelly fraction is $$f^*=p-q$$. Using $$p+q=1$$, $$1+f^*=(p+q)+p-q=2p$$ and $$1-f^*=(p+q)-p+q=2q$$. Substitute into $$G$$ and split each log with $$\ln(xy)=\ln x+\ln y$$. For the doubling time, the account grows like $$W_0e^{nG}$$, so set $$e^{nG}=2$$ and take logs:
+At even odds the Kelly fraction is $$f^*=p-q$$. Using $$p+q=1$$, $$1+f^*=(p+q)+p-q$$ $$=2p$$ and $$1-f^*=(p+q)-p+q$$ $$=2q$$. Substitute into $$G$$ and split each log with $$\ln(xy)=\ln x+\ln y$$. For the doubling time, the account grows like $$W_0e^{nG}$$, so set $$e^{nG}=2$$ and take logs:
 
 $$
 \begin{aligned}
@@ -410,7 +410,7 @@ G(c\,f^*)&\approx k\,\frac{ck}{V}-\frac{V}{2}\Bigl(\frac{ck}{V}\Bigr)^2=\frac{k^
 \end{aligned}
 $$
 
-**A numerical check.** For the 55%, 1:1 bet, the Kelly fraction is $$f^*=p-q/b=0.55-0.45/1=10\%$$, and $$k=0.1$$, $$V=0.55+0.45=1$$, so the parabola is $$G\approx0.1f-f^2/2$$. Plugging in the Kelly fraction $$f^*=10\%$$ gives $$0.01-0.005=0.5\%$$. Comparing the approximation with the exact $$G$$:
+**A numerical check.** For the 55%, 1:1 bet, the Kelly fraction is $$f^*=p-q/b$$ $$=0.55-0.45/1=10\%$$, and $$k=0.1$$, $$V=0.55+0.45=1$$, so the parabola is $$G\approx0.1f-f^2/2$$. Plugging in the Kelly fraction $$f^*=10\%$$ gives $$0.01-0.005=0.5\%$$. Comparing the approximation with the exact $$G$$:
 
 | Stake | Approximation $$0.1f-f^2/2$$ | Exact $$G(f)$$ |
 | ----: | ---------------------------: | -------------: |
@@ -443,17 +443,17 @@ The <span class="intuition-input">same 10% stake</span> that grew at 0.50% per b
 <details class="reflection-derivation" markdown="1">
 <summary>Show the calculation step by step</summary>
 
-1. **The true Kelly fraction.** At even odds, $$f^*=p-q=0.52-0.48=4\%$$.
+1. **The true Kelly fraction.** At even odds, $$f^*=p-q$$ $$=0.52-0.48=4\%$$.
 2. **How many times Kelly.** $$10\%\div4\%=2.5$$: what looks like full Kelly is actually 2.5 times Kelly.
-3. **Substitute into the growth rate.** With $$p=0.52$$, $$q=0.48$$, $$b=1$$, $$f=0.1$$: $$G=0.52\ln1.1+0.48\ln0.9$$. Using $$\ln1.1\approx0.09531$$ and $$\ln0.9\approx-0.10536$$, the win term is $$0.52\times0.09531\approx+0.04956$$ and the loss term is $$0.48\times(-0.10536)\approx-0.05057$$. Their sum is about $$-0.00101$$, or $$-0.10\%$$ per bet.
-4. **Compare with the assumed 55%.** The same stake gives $$0.55\times0.09531-0.45\times0.10536\approx0.05242-0.04741\approx+0.50\%$$.
+3. **Substitute into the growth rate.** With $$p=0.52$$, $$q=0.48$$, $$b=1$$, $$f=0.1$$: $$G=0.52\ln1.1+0.48\ln0.9$$. Using $$\ln1.1\approx0.09531$$ and $$\ln0.9\approx-0.10536$$, the win term is $$0.52\times0.09531$$ $$\approx+0.04956$$ and the loss term is $$0.48\times(-0.10536)$$ $$\approx-0.05057$$. Their sum is about $$-0.00101$$, or $$-0.10\%$$ per bet.
+4. **Compare with the assumed 55%.** The same stake gives $$0.55\times0.09531$$ $$-0.45\times0.10536$$ $$\approx0.05242-0.04741$$ $$\approx+0.50\%$$.
 
 | Win rate      | Kelly fraction | 10% as a multiple of Kelly | Growth per bet |
 | ------------- | -------------: | -------------------------: | -------------: |
 | 55% (assumed) |            10% |                         1× |         +0.50% |
 | 52% (true)    |             4% |                       2.5× |     **−0.10%** |
 
-The edge is still positive, but 2.5 times Kelly is past the roughly two-times line in Step 5, where a positive edge with too large a stake loses. A cross-check with Step 5: $$c(2-c)=2.5\times(-0.5)=-1.25$$, and the maximum growth at a 52% win rate is $$\ln2+0.52\ln0.52+0.48\ln0.48\approx0.08\%$$, so the approximation gives $$-1.25\times0.08\%\approx-0.10\%$$, matching the direct result.
+The edge is still positive, but 2.5 times Kelly is past the roughly two-times line in Step 5, where a positive edge with too large a stake loses. A cross-check with Step 5: $$c(2-c)=2.5\times(-0.5)$$ $$=-1.25$$, and the maximum growth at a 52% win rate is $$\ln2+0.52\ln0.52$$ $$+0.48\ln0.48\approx0.08\%$$, so the approximation gives $$-1.25\times0.08\%\approx-0.10\%$$, matching the direct result.
 
 </details>
 
@@ -501,7 +501,7 @@ $$
 e^{-2\nu y/s^2}=e^{(2\nu/s^2)\ln x}=x^{\,2\nu/s^2}.
 $$
 
-**The exponent at $$c$$ times Kelly.** Write $$\kappa =(\mu-r)^2/\sigma^2$$ and $$f=c(\mu-r)/\sigma^2$$. Then $$\nu=\kappa (c-c^2/2)=\tfrac{\kappa }{2}c(2-c)$$ and $$s^2=f^2\sigma^2=\kappa c^2$$, so $$2\nu/s^2=(2c-c^2)/c^2=2/c-1$$. $$\kappa $$ cancels, which is why the result depends only on the multiple of Kelly and not on the size of the edge. At full Kelly the exponent is 1; for example, with a 6% excess return and 20% volatility, $$f=150\%$$, $$\nu=4.5\%$$, $$s=30\%$$ and $$2\nu/s^2=0.09/0.09=1$$.
+**The exponent at $$c$$ times Kelly.** Write $$\kappa =(\mu-r)^2/\sigma^2$$ and $$f=c(\mu-r)/\sigma^2$$. Then $$\nu=\kappa (c-c^2/2)$$ $$=\tfrac{\kappa }{2}c(2-c)$$ and $$s^2=f^2\sigma^2=\kappa c^2$$, so $$2\nu/s^2=(2c-c^2)/c^2$$ $$=2/c-1$$. $$\kappa $$ cancels, which is why the result depends only on the multiple of Kelly and not on the size of the edge. At full Kelly the exponent is 1; for example, with a 6% excess return and 20% volatility, $$f=150\%$$, $$\nu=4.5\%$$, $$s=30\%$$ and $$2\nu/s^2=0.09/0.09=1$$.
 
 **Why the probability is 1 from $$c=2$$.** The drift $$\nu=\tfrac{\kappa }{2}c(2-c)$$ is zero at $$c=2$$ and negative above it, the same $$c(2-c)$$ factor as in Step 5. A walk with no drift revisits every level, and one with negative drift heads down without limit, so every level below the start is eventually reached. For $$c>2$$ the formula $$x^{2/c-1}$$ would exceed 1, which shows it no longer applies there.
 
@@ -580,10 +580,10 @@ How I would use it on a trade. The example uses the hypothetical stock trade abo
    - Example: 40 wins in 100 trades gives $$p=40\%$$; an average gain of 20% gives $$b=0.2$$; a 10% stop gives $$a=0.1$$.
 2. **Check the edge**, and stop if it is not positive.
    - Formula: edge $$=pb-qa>0$$, equivalently $$p>a/(a+b)$$.
-   - Example: $$0.4\times0.2-0.6\times0.1=0.02>0$$; the break-even win rate is $$0.1/0.3=33.3\%$$, below 40%.
+   - Example: $$0.4\times0.2-0.6\times0.1$$ $$=0.02>0$$; the break-even win rate is $$0.1/0.3=33.3\%$$, below 40%.
 3. **Compute the Kelly fraction.**
    - Formula: $$f^*=p/a-q/b$$.
-   - Example: $$0.4/0.1-0.6/0.2=100\%$$ of the account committed.
+   - Example: $$0.4/0.1-0.6/0.2$$ $$=100\%$$ of the account committed.
 4. **Take half Kelly or less.**
    - Formula: $$f=c\,f^*$$, with $$c\le0.5$$.
    - Example: $$0.5\times100\%=50\%$$, or $50,000 committed.
@@ -595,7 +595,7 @@ How I would use it on a trade. The example uses the hypothetical stock trade abo
    - Example: with 2% of correlated risk already held, the total would be 7%, above 5%, so the new position may risk only 3%: $$f=3\%/0.1=30\%$$.
 7. **Recheck as new trades are recorded**; recompute, and cut size if the estimates deteriorate.
    - Formula: repeat steps 1–6 with the updated $$p$$, $$b$$ and $$a$$.
-   - Example: if $$p$$ falls to 33%, the edge is $$0.33\times0.2-0.67\times0.1\approx-0.001<0$$, so no new position.
+   - Example: if $$p$$ falls to 33%, the edge is $$0.33\times0.2-0.67\times0.1$$ $$\approx-0.001<0$$, so no new position.
      Kelly does not create an edge or tell me which trades to take. Its value is discipline: it makes the size depend on an explicit estimate, and it shows how quickly overconfidence in that estimate turns into damage.
 
 </div>
@@ -867,7 +867,7 @@ $$
 
 **股票交易：赚得少，但亏得也少**
 
-股票交易里"赚 20% 就不错了"，但通常也会设止损，输时不会亏光。这时要把 $$b$$ 和 $$a$$ 一起看，用推广公式。假设赢时赚 20%（$$b=0.2$$）、止损亏 10%（$$a=0.1$$），胜率 40%，代入得 $$f^*=0.4/0.1-0.6/0.2=4-3=100\%$$。赔率只有 0.2，但盈亏比 $$b/a=2$$，仍然有优势：打平胜率是 $$0.1/(0.1+0.2)\approx33.3\%$$，低于 40%。这里 100% 是投入的资金，真正冒风险的只有 $$100\%\times0.1=10\%$$。所以单看赔率低不代表不能做，关键是赚的和亏的相比是多少。
+股票交易里"赚 20% 就不错了"，但通常也会设止损，输时不会亏光。这时要把 $$b$$ 和 $$a$$ 一起看，用推广公式。假设赢时赚 20%（$$b=0.2$$）、止损亏 10%（$$a=0.1$$），胜率 40%，代入得 $$f^*=0.4/0.1-0.6/0.2$$ $$=4-3=100\%$$。赔率只有 0.2，但盈亏比 $$b/a=2$$，仍然有优势：打平胜率是 $$0.1/(0.1+0.2)\approx33.3\%$$，低于 40%。这里 100% 是投入的资金，真正冒风险的只有 $$100\%\times0.1=10\%$$。所以单看赔率低不代表不能做，关键是赚的和亏的相比是多少。
 
 公式本身没有内置上限：胜率 100% 时，不论赔率多少，它都说全部押上，因为永远不会输的下注没有破产风险。"即使胜率 100% 也不超过 60%"这类规则不是凯利的结论，而是在它之上额外加的实战限制。60% 这个数，只是胜率 80%、赔率 1:1 时的满凯利仓位（见上面算例的 A 组）。
 
@@ -927,7 +927,7 @@ $$
 <details class="reflection-derivation" markdown="1">
 <summary>展开：推导过程</summary>
 
-赔率 1:1 时，凯利仓位 $$f^*=p-q$$。利用 $$p+q=1$$：$$1+f^*=(p+q)+p-q=2p$$，$$1-f^*=(p+q)-p+q=2q$$。代进 $$G$$，再用 $$\ln(xy)=\ln x+\ln y$$ 拆开。翻倍时间则来自账户按 $$W_0e^{nG}$$ 增长：令 $$e^{nG}=2$$，两边取对数：
+赔率 1:1 时，凯利仓位 $$f^*=p-q$$。利用 $$p+q=1$$：$$1+f^*=(p+q)+p-q$$ $$=2p$$，$$1-f^*=(p+q)-p+q$$ $$=2q$$。代进 $$G$$，再用 $$\ln(xy)=\ln x+\ln y$$ 拆开。翻倍时间则来自账户按 $$W_0e^{nG}$$ 增长：令 $$e^{nG}=2$$，两边取对数：
 
 $$
 \begin{aligned}
@@ -1003,7 +1003,7 @@ G(c\,f^*)&\approx k\,\frac{ck}{V}-\frac{V}{2}\Bigl(\frac{ck}{V}\Bigr)^2=\frac{k^
 \end{aligned}
 $$
 
-**数值验算。** 55%、1:1 的下注，凯利仓位 $$f^*=p-q/b=0.55-0.45/1=10\%$$；$$k=0.1$$，$$V=0.55+0.45=1$$，抛物线是 $$G\approx0.1f-f^2/2$$。代入凯利仓位 $$f^*=10\%$$，得 $$0.01-0.005=0.5\%$$。近似值和精确值对比：
+**数值验算。** 55%、1:1 的下注，凯利仓位 $$f^*=p-q/b$$ $$=0.55-0.45/1=10\%$$；$$k=0.1$$，$$V=0.55+0.45=1$$，抛物线是 $$G\approx0.1f-f^2/2$$。代入凯利仓位 $$f^*=10\%$$，得 $$0.01-0.005=0.5\%$$。近似值和精确值对比：
 
 | 仓位 | 近似 $$0.1f-f^2/2$$ | 精确 $$G(f)$$ |
 | ---: | ------------------: | ------------: |
@@ -1036,17 +1036,17 @@ $$
 <details class="reflection-derivation" markdown="1">
 <summary>展开：逐步计算过程</summary>
 
-1. **真实的凯利仓位。** 赔率 1:1 时，$$f^*=p-q=0.52-0.48=4\%$$。
+1. **真实的凯利仓位。** 赔率 1:1 时，$$f^*=p-q$$ $$=0.52-0.48=4\%$$。
 2. **是几倍凯利。** $$10\%\div4\%=2.5$$：以为下的是满凯利，实际已经是 2.5 倍凯利。
-3. **代进增长率公式。** 代入 $$p=0.52$$、$$q=0.48$$、$$b=1$$、$$f=0.1$$：$$G=0.52\ln1.1+0.48\ln0.9$$。用 $$\ln1.1\approx0.09531$$、$$\ln0.9\approx-0.10536$$，赢的那项是 $$0.52\times0.09531\approx+0.04956$$，输的那项是 $$0.48\times(-0.10536)\approx-0.05057$$，相加约 $$-0.00101$$，即每笔约 $$-0.10\%$$。
-4. **和以为的 55% 对比。** 同样的仓位：$$0.55\times0.09531-0.45\times0.10536\approx0.05242-0.04741\approx+0.50\%$$。
+3. **代进增长率公式。** 代入 $$p=0.52$$、$$q=0.48$$、$$b=1$$、$$f=0.1$$：$$G=0.52\ln1.1+0.48\ln0.9$$。用 $$\ln1.1\approx0.09531$$、$$\ln0.9\approx-0.10536$$，赢的那项是 $$0.52\times0.09531$$ $$\approx+0.04956$$，输的那项是 $$0.48\times(-0.10536)$$ $$\approx-0.05057$$，相加约 $$-0.00101$$，即每笔约 $$-0.10\%$$。
+4. **和以为的 55% 对比。** 同样的仓位：$$0.55\times0.09531$$ $$-0.45\times0.10536$$ $$\approx0.05242-0.04741$$ $$\approx+0.50\%$$。
 
 | 胜率          | 凯利仓位 | 10% 是几倍凯利 |   每笔增长 |
 | ------------- | -------: | -------------: | ---------: |
 | 55%（以为的） |      10% |           1 倍 |     +0.50% |
 | 52%（真实的） |       4% |         2.5 倍 | **−0.10%** |
 
-优势仍然为正，但 2.5 倍凯利已经超过第五步说的约 2 倍界线，属于"优势为正，下太多也会亏"。用第五步的公式交叉检验：$$c(2-c)=2.5\times(-0.5)=-1.25$$，胜率 52% 时的最大增长 $$\ln2+0.52\ln0.52+0.48\ln0.48\approx0.08\%$$，近似得 $$-1.25\times0.08\%\approx-0.10\%$$，和直接算的结果一致。
+优势仍然为正，但 2.5 倍凯利已经超过第五步说的约 2 倍界线，属于"优势为正，下太多也会亏"。用第五步的公式交叉检验：$$c(2-c)=2.5\times(-0.5)$$ $$=-1.25$$，胜率 52% 时的最大增长 $$\ln2+0.52\ln0.52$$ $$+0.48\ln0.48\approx0.08\%$$，近似得 $$-1.25\times0.08\%\approx-0.10\%$$，和直接算的结果一致。
 
 </details>
 
@@ -1094,7 +1094,7 @@ $$
 e^{-2\nu y/s^2}=e^{(2\nu/s^2)\ln x}=x^{\,2\nu/s^2}.
 $$
 
-**$$c$$ 倍凯利时的指数。** 记 $$\kappa =(\mu-r)^2/\sigma^2$$，仓位 $$f=c(\mu-r)/\sigma^2$$。则 $$\nu=\kappa (c-c^2/2)=\tfrac{\kappa }{2}c(2-c)$$，$$s^2=f^2\sigma^2=\kappa c^2$$，所以 $$2\nu/s^2=(2c-c^2)/c^2=2/c-1$$。$$\kappa $$ 被约掉，这就是结果只看凯利倍数、和优势大小无关的原因。满凯利时指数是 1；例如超额收益 6%、波动率 20% 时，$$f=150\%$$，$$\nu=4.5\%$$，$$s=30\%$$，$$2\nu/s^2=0.09/0.09=1$$。
+**$$c$$ 倍凯利时的指数。** 记 $$\kappa =(\mu-r)^2/\sigma^2$$，仓位 $$f=c(\mu-r)/\sigma^2$$。则 $$\nu=\kappa (c-c^2/2)$$ $$=\tfrac{\kappa }{2}c(2-c)$$，$$s^2=f^2\sigma^2=\kappa c^2$$，所以 $$2\nu/s^2=(2c-c^2)/c^2$$ $$=2/c-1$$。$$\kappa $$ 被约掉，这就是结果只看凯利倍数、和优势大小无关的原因。满凯利时指数是 1；例如超额收益 6%、波动率 20% 时，$$f=150\%$$，$$\nu=4.5\%$$，$$s=30\%$$，$$2\nu/s^2=0.09/0.09=1$$。
 
 **为什么从 $$c=2$$ 起概率是 1。** 漂移 $$\nu=\tfrac{\kappa }{2}c(2-c)$$ 在 $$c=2$$ 时为零，超过 2 就为负，这和第五步是同一个 $$c(2-c)$$ 因子。没有漂移的随机游走会反复经过每一个水平，漂移为负的则一路往下，所以起点下方的任何水平迟早都会碰到。$$c>2$$ 时公式 $$x^{2/c-1}$$ 会大于 1，说明它在那里已经不适用。
 
@@ -1173,10 +1173,10 @@ $$
    - 例子：100 笔里赢 40 笔，$$p=40\%$$；平均赚 20%，$$b=0.2$$；止损 10%，$$a=0.1$$。
 2. **检查优势**，不为正就停。
    - 公式：优势 $$=pb-qa>0$$，等价于 $$p>a/(a+b)$$。
-   - 例子：$$0.4\times0.2-0.6\times0.1=0.02>0$$；打平胜率 $$0.1/0.3=33.3\%$$，低于 40%。
+   - 例子：$$0.4\times0.2-0.6\times0.1$$ $$=0.02>0$$；打平胜率 $$0.1/0.3=33.3\%$$，低于 40%。
 3. **算凯利仓位。**
    - 公式：$$f^*=p/a-q/b$$。
-   - 例子：$$0.4/0.1-0.6/0.2=100\%$$，指投入资金占账户的比例。
+   - 例子：$$0.4/0.1-0.6/0.2$$ $$=100\%$$，指投入资金占账户的比例。
 4. **取半凯利或更低。**
    - 公式：$$f=c\,f^*$$，$$c\le0.5$$。
    - 例子：$$0.5\times100\%=50\%$$，即投入 50,000 美元。
@@ -1188,7 +1188,7 @@ $$
    - 例子：已有相关风险 2%，合计会是 7%，超过 5%，所以新仓位只能冒 3% 的风险：$$f=3\%/0.1=30\%$$。
 7. **新交易记录增加后重新检查**；估计变差就重算并减仓。
    - 公式：用更新后的 $$p$$、$$b$$、$$a$$ 重复第 1–6 步。
-   - 例子：若 $$p$$ 降到 33%，优势 $$0.33\times0.2-0.67\times0.1\approx-0.001<0$$，不开新仓。
+   - 例子：若 $$p$$ 降到 33%，优势 $$0.33\times0.2-0.67\times0.1$$ $$\approx-0.001<0$$，不开新仓。
 
 凯利公式不会创造优势，也不告诉我该做哪笔交易。它的价值在于纪律：让仓位取决于一个明确写下来的估计，并且让我看清，对这个估计过度自信会多快变成损失。
 
