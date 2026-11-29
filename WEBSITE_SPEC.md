@@ -212,7 +212,9 @@ Neuroscience, and MRI Studies (user, 2026-11-29). Below it, a quieter
 "Beyond research" line (`beyond_research` front matter) lists, in Title Case:
 Varsity Track Runner · Half Marathon Runner · NASM Certified Personal Trainer
 (linked to nasm.org). Each CV "On this page" entry carries a small Font Awesome
-icon chosen by its slugified anchor in `_sass/_quant-site.scss`. Images inside
+icon chosen by its slugified anchor in `_sass/_quant-site.scss`; because the
+list is built in the browser, `purgecss.config.js` safelists `toc-sidebar`
+selectors so production keeps those rules. Images inside
 post articles never exceed the article width (overriding the theme's `90vw`
 rule), and a paragraph that holds only an image spans the full content column.
 
