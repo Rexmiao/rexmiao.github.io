@@ -226,9 +226,16 @@
       margin-top: 0;
     }
 
+    // Paragraphs and lists span the same width as the project cards and section
+    // rules, overriding the site-wide article measure.
     > p {
-      max-width: 72ch;
+      max-width: none;
       line-height: 1.65;
+    }
+
+    > ul:not([class]),
+    > ol:not([class]) {
+      max-width: none;
     }
 
     a {

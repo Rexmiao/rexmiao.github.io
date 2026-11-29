@@ -124,13 +124,52 @@ supplied the replacement portrait stored at `assets/img/runtian-miao.jpg`.
   supplied screenshot.
 
 The homepage presents a quantitative research profile with a dark, grid-lined
-hero and cards for PCR Market Watch, Alpha Lab, and Lévy Volatility Lab before
-the academic biography. The portrait has compact social icons and two clickable
-email links displayed with uppercase `AT` and `DOT` separators. The homepage bio
-mentions varsity track and multiple half marathons. The bold
-program and software names link to the [Penn AMCS program](https://amcs.upenn.edu/),
-the Quick Annotator and HistoQC portfolio pages, the [Sedeen Viewer product page](https://www.pathcore.com/products/sedeen-viewer),
-and the [WRDS introduction](https://research-it.wharton.upenn.edu/data/wrds/).
+hero. Beside the primary "Explore Quantitative Projects" button, the hero links
+View CV, Publications, Projects, and News. The portrait has compact social icons
+and two clickable email links displayed with uppercase `AT` and `DOT` separators.
+Homepage sections, in order (user, 2026-11-29):
+
+1. **Selected Quantitative Projects**: the project cards and "Browse All
+   Quantitative Projects". The hero button links `#selected-quantitative-projects`.
+2. **Academic Research**: two short paragraphs and a sentence on varsity track and
+   half marathons, then a bold "Research Interests" list and the CV/publications
+   link. It names and links the advisors: James C. Gee (PICSL member page) in the
+   Penn Image Computing and Science Laboratory (PICSL about page); Weihong Guo,
+   Professor and Chair of Applied Mathematics at Case Western Reserve University
+   (undergraduate research); Wojbor A. Woyczynski (master's research; the department
+   memorial page, since he died in 2023); and Anant Madabhushi, who led CCIPD when
+   the user built Quick Annotator (his current Emory lab page, because the old CCIPD
+   address now redirects to a renamed center). It also links AMCS, Penn, Quick
+   Annotator, HistoQC, and the [WRDS introduction](https://research-it.wharton.upenn.edu/data/wrds/).
+3. **Invited Peer Review**.
+4. **Selected Honors**: reverse-chronological, with official links only where a
+   live official page was verified (MiraclePlus "formerly YC China" with YC linked,
+   Shenzhen Capital Group, AACYF, MICCAI with its full name, Penn SAS, NSF REU, and
+   the CWRU sustainability student-research page for SURES). InnoPioneers U35 and
+   TEDxSinanRoad have no link. MICCAI is a conference and has no impact factor; the
+   award was at its Computational Pathology workshop.
+5. **Leadership**: Penn Quakers Venture Club president (nearly 10,000 WeChat
+   subscribers, a 6,000-member WeChat community); Student Representative to the
+   Board of Trustees and University Council committees (shared governance; advised on
+   the $6.6 billion Penn Connects 3.0 plan, the total investment stated in Penn's
+   official PC3.0 Introduction); GAPSA Vice President for Finance (about $3.5 million
+   budget, a team of about 20); Wharton China Finance Association cofounder. Startup
+   cofounder roles are ventures, not leadership, and stay off the homepage.
+6. **Selected Publications**, then **News** last.
+
+Homepage paragraphs and lists span the full content width, the same as the
+project cards (`_sass/_quant-home.scss` overrides the site-wide 76ch measure).
+
+The CV (`_data/cv.yml`) follows the same facts. Research Profile ends with a
+"Research interests" line (there is no separate Research Interests section).
+Education lists dates without cities: Ph.D. Aug 2021–present; M.A. 2021–2024; M.S.
+2016–2018; B.S. 2015–2018. Honors and Awards (`#honors`), Entrepreneurship and
+Ventures (`#ventures`: Aethorion AI, Sep 2024–Jan 2026, partners unnamed but the
+listed partner's RMB 5 billion market capitalization stated; Satori, Jun 2024–Dec
+2025, one line), and Leadership and University Service (`#leadership`) carry the
+full entries. WRDS work starts Jun 2026. General Information lists the academic and
+personal emails. Time-table rows show no building icon before the institution. The
+Publications page heading for posters is "Conference Presentations".
 
 The navy and mint quantitative theme uses the shared Jekyll palette, grid,
 header, navigation, and card styles across the personal site. The two standalone
@@ -546,8 +585,8 @@ are documented in the lab. The lab lives under `labs/levy-volatility/` and deplo
 with the existing GitHub Pages workflow.
 The project page links directly to the [Hugging Face demo](https://volatility.levyquant.ai/)
 under the Lévy Volatility Lab heading. The Projects card names the lab. The
-homepage groups the lab with PCR Market Watch and Alpha Lab in its Quantitative
-research and projects section, describing the trading research workflows and
+homepage groups the lab with PCR Market Watch and Alpha Lab in its Selected
+Quantitative Projects section, describing the trading research workflows and
 linking to the project details and Hugging Face demo.
 
 The lab's [U.S. equity comparison](labs/levy-volatility/#equity-evaluation) adds

@@ -18,7 +18,7 @@ nav_order: 2
 <h2>Preprints</h2>
 {% bibliography --group_by none --query @*[category=preprint]* %}
 
-<h2>Conference and Symposium Contributions</h2>
+<h2>Conference Presentations</h2>
 {% bibliography --query @*[category=conference]* %}
 
 <h2>Research Data</h2>

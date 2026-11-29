@@ -46,7 +46,7 @@
 - Hugging Face：`Rexymiao`，<https://huggingface.co/Rexymiao>，入口位于首页社交图标区。
 - X：`@Rexy69492164`，<https://x.com/Rexy69492164>，由用户提供的截图确认。
 
-首页采用量化研究作品集风格，深色网格首屏和 PCR Market Watch、Alpha Lab、Lévy Volatility Lab 三张项目卡片排在学术简介之前。头像下方保留小尺寸社交图标和两个可点击的邮箱链接，邮箱文本用大写 `AT` 和 `DOT` 显示分隔符。简介提及校队田径和多次半程马拉松经历。粗体名称分别链接到[宾大 AMCS 项目](https://amcs.upenn.edu/)、Quick Annotator 和 HistoQC 项目详情、[Sedeen Viewer 产品页](https://www.pathcore.com/products/sedeen-viewer)以及 [WRDS 官方介绍页](https://research-it.wharton.upenn.edu/data/wrds/)。
+首页采用量化研究作品集风格，深色网格首屏。主按钮 “Explore Quantitative Projects” 旁边依次链接 View CV、Publications、Projects、News。头像下方保留小尺寸社交图标和两个可点击的邮箱链接，邮箱文本用大写 `AT` 和 `DOT` 显示分隔符。首页各节顺序（用户 2026-11-29 定）：① **Selected Quantitative Projects**：项目卡片和 “Browse All Quantitative Projects”，首屏按钮跳到 `#selected-quantitative-projects`；② **Academic Research**：两段简介加一句校队田径和半程马拉松，后接加粗的 “Research Interests” 列表和 CV／论文链接；写明并链接导师：James C. Gee（PICSL 个人页），所在实验室 Penn Image Computing and Science Laboratory（PICSL about 页）；本科研究导师 Weihong Guo，现为凯斯西储大学应用数学系主任；硕士导师 Wojbor A. Woyczynski（他已于 2023 年去世，链接系里的纪念页）；做 Quick Annotator 时领导 CCIPD 的 Anant Madabhushi（链接他现在在 Emory 的实验室主页，旧 CCIPD 网址已跳转到改名后的中心）；另链接 AMCS、宾大、Quick Annotator、HistoQC 和 [WRDS 官方介绍页](https://research-it.wharton.upenn.edu/data/wrds/)；③ **Invited Peer Review**；④ **Selected Honors**：按年份倒序，只给核实过的官方页面加链接（MiraclePlus 写作 “formerly YC China” 并链接 YC、深创投、AACYF、写出全称的 MICCAI、宾大文理学院、NSF REU、SURES 用凯斯西储可持续发展办公室的学生研究页），InnoPioneers U35 和 TEDxSinanRoad 不加链接；MICCAI 是会议，没有影响因子，奖项来自其计算病理学 workshop；⑤ **Leadership**：Penn Quakers Venture Club 主席（公众号近 1 万订阅、约 6,000 人微信群）、校董会学生代表和 University Council 委员会（shared governance；参与 $6.6 billion Penn Connects 3.0 规划，数字取自宾大官方 PC3.0 Introduction 的总投资）、GAPSA 财务副主席（约 350 万美元预算、约 20 人团队）、Wharton China Finance Association 联合创始人；创业公司联合创始人属于 ventures，不算 leadership，不放首页；⑥ **Selected Publications**，最后是 **News**。首页正文和列表与项目卡片同宽（`_sass/_quant-home.scss` 覆盖全站 76ch 的正文宽度）。CV（`_data/cv.yml`）与此一致：Research Profile 末尾一行 “Research interests”，不再单独设栏；Education 只写日期不写城市（博士 2021 年 8 月至今、M.A. 2021–2024、M.S. 2016–2018、B.S. 2015–2018）；Honors and Awards（`#honors`）、Entrepreneurship and Ventures（`#ventures`：Aethorion AI，2024 年 9 月至 2026 年 1 月，不点名合作方但写明上市合作方约 50 亿人民币市值；Satori，2024 年 6 月至 2025 年 12 月，一行）和 Leadership and University Service（`#leadership`）写完整条目；WRDS 从 2026 年 6 月开始；General Information 列出学术和私人两个邮箱；时间表条目的机构名前不显示建筑图标。论文页的海报一栏标题为 “Conference Presentations”。
 
 个人站通过共享 Jekyll 主题统一深蓝和薄荷青配色、网格、页头、导航及卡片。独立 Lévy 实验室及数据方法页使用对应的界面和图表配色。默认深色，主题按钮依次切换深色、浅色和跟随系统。本域名下的 Jekyll 和实验室页面用 `quant-theme` 共用用户主动选择的主题，继承旧版明确选择的浅色或深色。CV 打印采用浅色纸面配色。
 
@@ -150,7 +150,7 @@ PCR Market Watch 的主要入口是在线看板 <https://option-chain-watcher.le
 
 波动率建模项目新增独立的 [Lévy 波动率实验室](labs/levy-volatility/)，并提供模型源码、数据说明和中英文复现指南。该网页以美联储 H.10 美元兑日元日度汇率为基础开展新的实证实验，与项目页面中的硕士研究是两项工作。五期波动率代理、训练区间、比较基准及模拟假设均见实验室说明。实验室位于 `labs/levy-volatility/`，随现有 GitHub Pages 工作流发布。 波动率项目详情页的 Lévy Volatility Lab 小节提供直达 [Hugging Face 演示](https://volatility.levyquant.ai/) 的链接。
 
-Projects 页卡片标出 Lévy Volatility Lab。首页的 Quantitative Research and Projects 小节将实验室与 PCR Market Watch、Alpha Lab 一同列为量化研究和交易工作流的项目实例，并提供项目详情及 Hugging Face 演示入口。
+Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative Projects 小节将实验室与 PCR Market Watch、Alpha Lab 一同列为量化研究和交易工作流的项目实例，并提供项目详情及 Hugging Face 演示入口。
 
 波动率项目详情页的导师姓名 Prof. Wojbor A. Woyczynski 链接到他的[波兰语维基百科条目](https://pl.wikipedia.org/wiki/Wojbor_A._Woyczy%C5%84ski)。
 

@@ -10,7 +10,7 @@
     - name: Location
       value: Philadelphia, Pennsylvania, USA
     - name: Email
-      value: '<a href="mailto:rexmiao@sas.upenn.edu">rexmiao@sas.upenn.edu</a>'
+      value: '<a href="mailto:rexmiao@sas.upenn.edu">rexmiao@sas.upenn.edu</a> (academic) · <a href="mailto:miaoruntian1997@gmail.com">miaoruntian1997@gmail.com</a> (personal)'
     - name: Research Profiles
       links:
         - name: Google Scholar
@@ -27,20 +27,24 @@
       Applied mathematics and computational science researcher working at the intersection of medical imaging, computational neuroscience, statistical modeling, and biomedical artificial intelligence. Current research develops multimodal and longitudinal methods for understanding brain disease progression and extends these approaches toward scalable multimodal AI, large language models, and foundation models for precision medicine.
     - >-
       Research experience spans longitudinal statistical modeling, multimodal data integration, numerical methods, and scientific software development. Master's research addressed volatility modeling using Lévy processes and Ornstein–Uhlenbeck models in the context of option pricing. Interested in applying rigorous empirical research and computational modeling to quantitative investment research.
+    - >-
+      <strong>Research interests:</strong> Medical Image Analysis; Multimodal Neuroimaging; Computational Neuroscience; Diffusion MRI; Longitudinal Modeling; Brain Network Analysis; Graph-Based Learning; Statistical Machine Learning; Multimodal AI; Foundation Models for Precision Medicine.
 
 - title: Education
   type: time_table
   contents:
     - title: Ph.D. Candidate, Applied Mathematics and Computational Science
       institution: University of Pennsylvania
-      location: Philadelphia, PA
       year: Aug 2021<br>– Present
     - title: M.A., Applied Mathematics and Computational Science
-      institution: University of Pennsylvania, Philadelphia, PA
+      institution: University of Pennsylvania
+      year: 2021<br>– 2024
     - title: M.S., Applied Mathematics
-      institution: Case Western Reserve University, Cleveland, OH
+      institution: Case Western Reserve University
+      year: 2016<br>– 2018
     - title: B.S., Mathematics; B.S., Physics
-      institution: Case Western Reserve University, Cleveland, OH
+      institution: Case Western Reserve University
+      year: 2015<br>– 2018
 
 - title: Research and Professional Experience
   type: time_table
@@ -55,7 +59,7 @@
         - Current thesis work also informs broader research directions in scalable multimodal AI and foundation-model approaches for precision medicine.
     - title: Agentic AI Development
       institution: Wharton Research Data Services (WRDS), University of Pennsylvania
-      year: Fall 2026<br>– Present
+      year: Jun 2026<br>– Present
       description:
         - Contribute to agentic AI coding and application prototyping within the WRDS engineering team.
     - title: Research Assistant &amp; Software Developer, Digital Pathology
@@ -114,11 +118,6 @@
         - Python, MATLAB, C++, SQL, JavaScript.
         - U-Net-based annotation; automated image quality control; agentic AI coding and application prototyping.
 
-- title: Research Interests
-  type: list
-  contents:
-    - Medical Image Analysis; Multimodal Neuroimaging; Computational Neuroscience; Diffusion MRI; Longitudinal Modeling; Brain Network Analysis; Graph-Based Learning; Statistical Machine Learning; Multimodal AI; Foundation Models for Precision Medicine.
-
 - title: Selected Scholarly Outputs
   type: list
   contents:
@@ -176,9 +175,88 @@
       description:
         - Selected by the editorial office to serve as a peer reviewer in areas aligned with digital pathology, medical image analysis, and computational methods.
 
-- title: Leadership and University Service
+- title: Honors and Awards
+  id: honors
   type: time_table
   contents:
+    - title: MiraclePlus Fellow
+      institution: MiraclePlus (formerly Y Combinator China), Beijing, China
+      institution_url: https://www.miracleplus.com/
+      year: "2025"
+      description:
+        - Selected as one of 16 fellows from 1,081 applicants for a leading fellowship for next-generation entrepreneurs and scientists, recognized for work in AI for Science and computational neuroscience.
+    - title: InnoPioneers U35
+      year: "2024"
+    - title: World Elite Leaders Alliance
+      institution: Backed by Shenzhen Capital Group Co., Ltd.
+      institution_url: https://www.szvc.com.cn/
+      year: "2024"
+    - title: AACYF Top 30 Under 30
+      institution: All-American Chinese Youth Federation
+      institution_url: https://aacyf.org/
+      year: "2023"
+    - title: MICCAI Best Software Award
+      institution: Third Workshop on Computational Pathology, International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI 2021)
+      institution_url: https://miccai.org/
+      year: "2021"
+      description:
+        - Awarded for Quick Annotator, an open-source deep-learning-assisted digital pathology annotation tool.
+    - title: Research Resource Grant Winner
+      institution: School of Arts and Sciences, University of Pennsylvania
+      institution_url: https://www.sas.upenn.edu/
+      year: "2021"
+    - title: Penn Research Fellowship
+      institution: University of Pennsylvania
+      year: 2021<br>– 2026
+    - title: Summer Undergraduate Research in Energy and Sustainability (SURES) Scholarship
+      institution: Case Western Reserve University
+      institution_url: https://case.edu/sustainability/what-you-can-do/students/student-research
+      year: "2018"
+    - title: NSF REU Fellowship
+      institution: NSF Research Experiences for Undergraduates, Case Western Reserve University
+      institution_url: https://www.nsf.gov/funding/initiatives/reu
+      year: "2018"
+    - title: Speaker, TEDxSinanRoad
+      institution: Shanghai, China
+      year: Talk
+
+- title: Entrepreneurship and Ventures
+  id: ventures
+  type: time_table
+  contents:
+    - title: Cofounder
+      institution: Aethorion AI, Philadelphia, PA
+      year: Sep 2024<br>– Jan 2026
+      description:
+        - Spun off from the Penn Accelerator Venture Program (Venture Lab).
+        - Developed AI-for-Science solutions that accelerate new materials discovery by combining AI with first-principles methods.
+        - Established three industry partnerships, including a publicly listed company with a market capitalization of about RMB 5 billion.
+    - title: Cofounder
+      institution: Satori, Stanford, CA
+      year: Jun 2024<br>– Dec 2025
+      description:
+        - Worked on high-throughput molecular interaction mapping and AI-driven cell modeling for synthetic biology, with incubation support from Zhongguancun Development Group.
+
+- title: Leadership and University Service
+  id: leadership
+  type: time_table
+  contents:
+    - title: President
+      institution: Penn Quakers Venture Club, Philadelphia, PA
+      year: Sep 2023<br>– Aug 2026
+      description:
+        - Grew the club's WeChat official account to nearly 10,000 subscribers and its WeChat community to about 6,000 members.
+    - title: Cofounder and Head of Investment Research
+      institution: Wharton China Finance Association, Philadelphia, PA
+      year: May 2024<br>– Present
+      description:
+        - Conducted investment research on U.S. secondary-market opportunities, focusing on strategies and access pathways for global investors.
+        - Led alumni engagement, organizing networking events with Penn and Wharton alumni in finance and investment worldwide.
+    - title: Student Representative to the Board of Trustees
+      institution: University of Pennsylvania (through GAPSA shared governance)
+      year: Sep 2021<br>– Aug 2023
+      description:
+        - Participated in Board of Trustees meetings as a graduate and professional student representative under Penn's shared-governance model, bringing student perspectives into University-level decision-making.
     - title: Vice President for Finance
       institution: Graduate and Professional Student Assembly, University of Pennsylvania
       year: Sep 2022<br>– Aug 2023
@@ -191,6 +269,7 @@
       description:
         - >-
           Represented and advocated for approximately 6,500 international graduate and professional students; monitored institutional and government policies affecting international students and developed community-focused programs.
+        - Led orientation programming for approximately 3,000 incoming international graduate and professional students.
     - title: Committee Service
       institution: University Council, University of Pennsylvania
       year: Sep 2021<br>– Aug 2023
