@@ -170,8 +170,8 @@ listed partner's RMB 5 billion market capitalization stated; Satori, Jun 2024–
 full entries. WRDS work starts Jun 2026. General Information lists the academic and
 personal emails. Time-table rows show no building icon before the institution. "Quantitative Research and
 Projects" (`#quant-projects`) lists the Trading System, Alpha Lab, PCR Market Watch,
-Lévy Volatility Lab, Research Desk, and Daily Briefing (year 2026 until the user
-gives start dates), then the master's research. The CV is the user's
+Lévy Volatility Lab, Research Desk, and Daily Briefing (Alpha Lab 2023–present,
+PCR 2024–present, Volatility Lab 2018–present, the others 2026), then the master's research. The CV is the user's
 self-presentation (user, 2026-11-29): each project gets one sentence on the value it
 brings to traders and readers, linked to its live site, without disclaimers such as
 "not original research" or "not investment advice"; those stay on the project

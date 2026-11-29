@@ -108,19 +108,19 @@
     - title: Alpha Lab
       institution: alphalab.levyquant.ai
       institution_url: https://alphalab.levyquant.ai/
-      year: "2026"
+      year: 2023<br>– Present
       description:
         - Built a research platform that captures trading signals, records manual decisions, and simulates execution, helping traders test and refine human-in-the-loop strategies; a built-in Training Guide teaches the workflow step by step.
     - title: PCR Market Watch
       institution: option-chain-watcher.levyquant.ai
       institution_url: https://option-chain-watcher.levyquant.ai/
-      year: "2026"
+      year: 2024<br>– Present
       description:
         - Built a live dashboard of U.S. options put/call ratios with history and cross-ticker comparisons, helping traders read market sentiment and positioning at a glance.
     - title: Lévy Volatility Lab
       institution: volatility.levyquant.ai
       institution_url: https://volatility.levyquant.ai/
-      year: "2026"
+      year: 2018<br>– Present
       description:
         - Turned Lévy-jump and Gamma–OU volatility research into interactive forecasts for USD/JPY and U.S. equities, benchmarked against standard models with a transparent data methodology.
     - title: Research Desk · Investment Research
