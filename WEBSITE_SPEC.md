@@ -84,6 +84,15 @@ a byte copy of the hub's `levyquant-site/docs/assets/favicon.svg`) with
 smiley. The staging script copies it unchanged. The personal site itself keeps its
 own `assets/img/favicon.ico` (user, 2026-11-29).
 
+The preferred way to publish the Space is now the `hf` command line, without
+the GitHub button (user, 2026-11-29). Commit and push the lab change first,
+then, from a clean checkout of that commit, run
+`python -I -X utf8 .github/scripts/stage_huggingface_lab.py --revision <full SHA> <empty folder>`
+followed by `hf upload Rexymiao/levy-volatility-lab <folder> . --type space
+--commit-message "Publish volatility lab from <short SHA>"`. Check `hf auth whoami`
+first; the user signs in, and the token never goes into a file. Then verify
+<https://volatility.levyquant.ai/>. The workflow remains as a fallback.
+
 Public demo links use the custom `levyquant.ai` domains that are attached to the
 Spaces on Hugging Face: <https://volatility.levyquant.ai/> for
 `Rexymiao/levy-volatility-lab` and <https://alphalab.levyquant.ai/> for

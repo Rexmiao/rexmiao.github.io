@@ -71,13 +71,11 @@ its 480/800/1400 WebP files returned 200 after every deploy.
 - **Lab icon.** Both lab pages link the Lévy Quant icon (`favicon.svg`, a byte copy of
   the hub's), so the Hugging Face copy will stop showing the Hugging Face smiley. The
   personal site keeps its own favicon (`d52dd8f`, then the SVG swap).
+- **Hugging Face Space.** Published directly with the `hf` command line from `7157f60`
+  (Space commit `f88889f`). volatility.levyquant.ai now has the Lévy Quant icon, the
+  EN | 中 slider and the tab-only Chinese choice, checked in a browser.
 
 ## Not done or not verified
-
-- **Hugging Face Space republish.** The Space still runs source `f261b64`. It does not
-  yet have the slider, the session-only language, or the Lévy Quant icon. This session's
-  attempt to dispatch `publish-huggingface.yml` was blocked; the user needs to run it
-  from the GitHub Actions page.
 
 - **Production build locally.** It is not reproducible: the local uglifier rejects
   `catch {}`. Local checks use `JEKYLL_ENV=development`. Production minification and
@@ -86,8 +84,9 @@ its 480/800/1400 WebP files returned 200 after every deploy.
 
 ## Next steps
 
-1. After any edit under `labs/levy-volatility/`, dispatch
-   `publish-huggingface.yml`. It does not run on content pushes.
+1. After any edit under `labs/levy-volatility/`, publish the Space with the `hf`
+   command line (stage script, then `hf upload`; see WEBSITE_SPEC). Content pushes
+   do not publish it. The `publish-huggingface.yml` workflow is a fallback.
 2. Keep both WEBSITE_SPEC files in sync with each content or UI change.
 
 ## Key files
