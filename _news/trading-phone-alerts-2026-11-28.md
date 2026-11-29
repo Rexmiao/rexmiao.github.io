@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Phone alerts added to the Lévy Quant Trading System
-date: 2026-11-28 20:00:00-0500
+date: 2026-11-28 18:00:00-0500
 inline: true
 related_posts: false
 ---
