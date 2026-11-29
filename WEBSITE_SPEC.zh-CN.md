@@ -95,9 +95,9 @@ Trading Reflections 是用户的个人交易复盘栏目。归档按日期倒序
 
 首篇经用户确认的个人复盘是《一笔标普 500 Put 对冲的仓位复盘》，发布日为纽约时间 2026 年 11 月 26 日，链接为 `/projects/trading-reflections/2026-11-26-sp500-put-hedge/`。
 
-语言规则（用户 2026-11-29 定）：所有网页默认英文，中文是第二选项。有中英文两种语言的页面，切换一律做成滑块：左端 **EN**，默认选中；右端 **中**，滑块在两端之间移动。适用于交易复盘（`.lang-switch`，保留两个 `button[data-set-lang]` 供发布工具使用）和 Lévy 实验室及数据方法页（`.language`，带 `data-lang` 和两个 `.language-option`）。同一类页面记住用户的选择；没有保存过选择时显示英文。开启减少动态效果时滑块不做动画。
+语言规则（用户 2026-11-29 定）：所有网页默认英文，中文是第二选项。有中英文两种语言的页面，切换一律做成滑块：左端 **EN**，默认选中；右端 **中**，滑块在两端之间移动。适用于交易复盘（`.lang-switch`，保留两个 `button[data-set-lang]` 供发布工具使用）和 Lévy 实验室及数据方法页（`.language`，带 `data-lang` 和两个 `.language-option`）。每次新访问都先显示英文，不按浏览器语言切换。切到中文只在当前标签页有效：存在 `sessionStorage`（`reflection-lang`、`levy-lab-language`），刷新和站内跳转仍是中文，关掉标签页后回到英文。页面加载时清除以前留在 `localStorage` 的语言键。`?lang=zh` 直达链接可以打开中文，但不写入永久存储。开启减少动态效果时滑块不做动画。
 
-交易复盘以英文为主。双语文章的 `title` 和 `description` 写英文，另加 `title_zh` 和 `description_zh`；正文分别放进 `<div class="reflection-body" data-lang="en|zh" markdown="1">`，中文块设为 `hidden`。页面在日期旁显示 **EN / 中** 语言滑块，同时切换正文、标题、摘要和标签页标题，并用 `reflection-lang` 记住选择。首篇文章现以英文标题 _Position Review of an S&P 500 Put Hedge_ 为主，保留用户原始中文全文。用户已于 2026-11-27 确认英文译文，按原样使用。以后的双语文章同样需要用户审阅英文后再发布。
+交易复盘以英文为主。双语文章的 `title` 和 `description` 写英文，另加 `title_zh` 和 `description_zh`；正文分别放进 `<div class="reflection-body" data-lang="en|zh" markdown="1">`，中文块设为 `hidden`。页面在日期旁显示 **EN / 中** 语言滑块，同时切换正文、标题、摘要和标签页标题，并把选择存在 `sessionStorage` 的 `reflection-lang` 里，只在当前标签页有效。首篇文章现以英文标题 _Position Review of an S&P 500 Put Hedge_ 为主，保留用户原始中文全文。用户已于 2026-11-27 确认英文译文，按原样使用。以后的双语文章同样需要用户审阅英文后再发布。
 
 本聊天专门维护 Trading Reflections，固定流程见 `bin/TRADING_REFLECTIONS.md`。在源码目录运行 `ruby bin/trading_reflections.rb new|check|prepare`，仅用 Ruby 标准库复用双语模板，不安装依赖、不调用 API。脚本以 UTF-8/LF 建稿，检查元数据、文件名与日期、占位符及双语容器，简洁输出文章链接与 SHA-256。用户明确确认后，`prepare` 用已审阅版本的哈希准备本地发布文件，拒绝覆盖；哈希只标识内容版本，不能替代用户批准。脚本不提交、不推送、不部署。日常建稿采用定向读取与轻量检查；真正发布时仍执行规定的格式、构建、链接、部署、线上归档与全文、头像及三种响应式资源检查。2026-11-28 的流程配置仅在本地完成，没有发布新文章。
 

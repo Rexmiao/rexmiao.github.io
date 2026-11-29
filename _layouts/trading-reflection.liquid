@@ -60,10 +60,17 @@ layout: page
         document.title = heading + siteSuffix;
       }
 
+      // Every new visit opens in English. A Chinese choice lasts only for this tab
+      // (sessionStorage); ?lang=zh may open Chinese but is never stored permanently.
       var saved = 'en';
       try {
-        saved = localStorage.getItem(key) || 'en';
+        localStorage.removeItem(key);
       } catch (error) {}
+      try {
+        saved = sessionStorage.getItem(key) || 'en';
+      } catch (error) {}
+      var requested = new URLSearchParams(location.search).get('lang');
+      if (requested === 'zh' || requested === 'en') saved = requested;
       group.hidden = false;
       apply(saved);
 
@@ -72,7 +79,7 @@ layout: page
         if (!button) return;
         var lang = button.getAttribute('data-set-lang');
         try {
-          localStorage.setItem(key, lang);
+          sessionStorage.setItem(key, lang);
         } catch (error) {}
         apply(lang);
       });

@@ -68,12 +68,21 @@ const auditReasons = {
   ],
 };
 
+// Every new visit opens in English. A Chinese choice lasts only for this tab
+// (sessionStorage); ?lang=zh may open Chinese but is never stored permanently.
 try {
-  const savedLanguage = localStorage.getItem(languageKey);
+  localStorage.removeItem(languageKey);
+} catch {
+  // Storage may be unavailable.
+}
+try {
+  const savedLanguage = sessionStorage.getItem(languageKey);
   if (savedLanguage === "en" || savedLanguage === "zh") currentLanguage = savedLanguage === "zh" ? "zh-CN" : "en";
 } catch {
   // Keep the default language when storage is unavailable.
 }
+const requestedLanguage = new URLSearchParams(location.search).get("lang");
+if (requestedLanguage === "en" || requestedLanguage === "zh") currentLanguage = requestedLanguage === "zh" ? "zh-CN" : "en";
 
 function renderLanguage() {
   const english = currentLanguage === "en";
@@ -553,7 +562,7 @@ async function loadAudit() {
 languageButton.addEventListener("click", () => {
   currentLanguage = currentLanguage === "en" ? "zh-CN" : "en";
   try {
-    localStorage.setItem(languageKey, currentLanguage === "en" ? "en" : "zh");
+    sessionStorage.setItem(languageKey, currentLanguage === "en" ? "en" : "zh");
   } catch {
     // The language can still change for this page.
   }

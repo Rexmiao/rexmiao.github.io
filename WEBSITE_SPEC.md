@@ -278,8 +278,8 @@ Trading Reflections are English-first. A bilingual entry sets English `title`
 and `description` plus `title_zh` and `description_zh`, and wraps each body in
 `<div class="reflection-body" data-lang="en|zh" markdown="1">` with the Chinese
 block `hidden`. The layout then shows an **EN / 中** language slider beside the
-date. It swaps the body, title, summary, and tab title, and remembers the
-choice under `reflection-lang`. The first entry now has the English title
+date. It swaps the body, title, summary, and tab title, and keeps the choice
+for the current tab under `reflection-lang` in `sessionStorage`. The first entry now has the English title
 _Position Review of an S&P 500 Put Hedge_ over the user's original Chinese
 text. The user approved the English translation as written on 2026-11-27.
 Future bilingual entries need the same review of the English before
@@ -292,8 +292,13 @@ with a thumb that slides between the two ends. This applies to Trading
 Reflections (`.lang-switch`, which keeps its two `button[data-set-lang]`
 elements for the release tooling) and to the Lévy lab and data-methodology
 pages (`.language` with `data-lang` and two `.language-option` spans). A saved
-choice is remembered per page family; with no saved choice the page shows
-English. Under reduced motion the thumb moves without animation.
+Every new visit opens in English, never in the browser's language. A Chinese
+choice lasts only for the current tab: it is kept in `sessionStorage`
+(`reflection-lang`, `levy-lab-language`), so a refresh or in-site link stays in
+Chinese, but closing the tab returns to English. Pages remove any old
+`localStorage` language key on load. A `?lang=zh` link may open Chinese but is
+never written to permanent storage. Under reduced motion the thumb moves
+without animation.
 
 The dedicated Trading Reflections chat follows `bin/TRADING_REFLECTIONS.md`.
 `ruby bin/trading_reflections.rb new|check|prepare` reuses the bilingual template

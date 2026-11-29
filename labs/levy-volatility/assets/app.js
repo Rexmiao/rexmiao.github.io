@@ -297,13 +297,22 @@ function chartColors() {
 
 let colors = chartColors();
 
+// Every new visit opens in English. A Chinese choice lasts only for this tab
+// (sessionStorage); ?lang=zh may open Chinese but is never stored permanently.
 let language = "en";
 try {
-  const savedLanguage = localStorage.getItem("levy-lab-language");
+  localStorage.removeItem("levy-lab-language");
+} catch {
+  // Storage may be unavailable.
+}
+try {
+  const savedLanguage = sessionStorage.getItem("levy-lab-language");
   if (savedLanguage === "en" || savedLanguage === "zh") language = savedLanguage;
 } catch {
   // Keep the English default when storage is disabled.
 }
+const requestedLanguage = new URLSearchParams(location.search).get("lang");
+if (requestedLanguage === "en" || requestedLanguage === "zh") language = requestedLanguage;
 
 const translate = (key) => (language === "en" ? en : zh)[key];
 const localText = (english, chinese) => (language === "en" ? english : chinese);
@@ -1006,7 +1015,7 @@ async function loadEquityResults() {
 byId("language").addEventListener("click", () => {
   language = language === "en" ? "zh" : "en";
   try {
-    localStorage.setItem("levy-lab-language", language);
+    sessionStorage.setItem("levy-lab-language", language);
   } catch {
     /* Storage is optional. */
   }

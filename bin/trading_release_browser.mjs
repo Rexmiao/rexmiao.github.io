@@ -383,7 +383,8 @@ async function inspect(page) {
       language: body?.dataset.lang,
       visibleBodies: bodies.filter(visible).length,
       hiddenBodiesReallyHidden: bodies.filter((element) => element.hidden).every((element) => !visible(element)),
-      storageLanguage: localStorage.getItem("reflection-lang"),
+      storageLanguage: sessionStorage.getItem("reflection-lang"),
+      persistentLanguage: localStorage.getItem("reflection-lang"),
       theme: document.documentElement.dataset.theme,
       displayEquations: formulas.length,
       mathErrors: body?.querySelectorAll('mjx-merror,[data-mml-node="merror"],.mjx-merror').length,
@@ -471,7 +472,11 @@ async function inspectArticles() {
               state
             );
             ensure(
-              state.visibleBodies === 1 && state.language === language && state.hiddenBodiesReallyHidden && state.storageLanguage === language,
+              state.visibleBodies === 1 &&
+                state.language === language &&
+                state.hiddenBodiesReallyHidden &&
+                state.storageLanguage === language &&
+                state.persistentLanguage === null,
               "Language switch or refresh persistence failed",
               state
             );
