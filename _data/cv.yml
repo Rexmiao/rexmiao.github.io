@@ -102,7 +102,7 @@
     - title: Lévy Quant Trading System
       institution: trading.levyquant.ai · open source
       institution_url: https://trading.levyquant.ai/
-      year: "2026"
+      year: 2025<br>– Present
       description:
         - Built an open-source trading back end that turns strategy signals into risk-checked orders on a moomoo paper account, with confirm-before-send control, daily loss stops, and real-time phone alerts, so traders can automate execution while staying in control.
     - title: Alpha Lab

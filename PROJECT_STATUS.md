@@ -84,7 +84,7 @@ its 480/800/1400 WebP files returned 200 after every deploy.
   "Quantitative Research and Projects" with one value-focused line per project (no
   disclaimers in the CV, by the user's choice). The section list is a card.
 - **Past honors in News** (`6b49520`): eight year-only entries (`_news/honor-*.md`).
-- **CV project years** (user, 2026-11-29): Alpha Lab 2023–present, PCR Market Watch
+- **CV project years** (user, 2026-11-29): Trading System 2025–present, Alpha Lab 2023–present, PCR Market Watch
   2024–present, Lévy Volatility Lab 2018–2019 (research began in the master's);
   the others 2026. The user is a member of the World Elite Leaders Alliance (confirmed 2026-11-29).
 
