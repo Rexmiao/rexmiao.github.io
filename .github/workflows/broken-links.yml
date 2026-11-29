@@ -88,4 +88,6 @@ jobs:
         with:
           fail: true
           # Rendered local links are checked by broken-links-site.yml.
-          args: --scheme http --scheme https --verbose --no-progress ${{ steps.sources.outputs.args }}
+          # Retries and a longer timeout absorb transient GitHub 503s and slow
+          # overseas hosts; a link that keeps failing still fails the check.
+          args: --scheme http --scheme https --max-retries 4 --retry-wait-time 5 --timeout 40 --verbose --no-progress ${{ steps.sources.outputs.args }}
