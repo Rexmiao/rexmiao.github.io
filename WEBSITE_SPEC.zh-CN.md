@@ -28,7 +28,7 @@
 
 保留现有网址、托管方式及主题。网站完成构建与验证后，才能声称改动已发布。每次源码更新后，同时核查部署结果和实际线上页面。
 
-波动率实验室另有 Hugging Face Static HTML 发布目标 `Rexymiao/levy-volatility-lab`。`.github/workflows/publish-huggingface.yml` 只打包明确列出的公开文件。Trusted Publisher 在该 Space 内设定，匹配仓库 `Rexmiao/rexmiao.github.io`、分支 `master` 和工作流 `publish-huggingface.yml`。GitHub Actions 运行时获得短期上传凭据。Static Space 使用预计算结果。
+波动率实验室另有 Hugging Face Static HTML 发布目标 `Rexymiao/levy-volatility-lab`。`.github/workflows/publish-huggingface.yml` 只打包明确列出的公开文件。Trusted Publisher 在该 Space 内设定，匹配仓库 `Rexmiao/rexmiao.github.io`、分支 `master` 和工作流 `publish-huggingface.yml`。GitHub Actions 运行时获得短期上传凭据。Static Space 使用预计算结果。两个实验室页面都链接网站同款深色图标 `labs/levy-volatility/assets/favicon.ico`（与 `assets/img/favicon.ico` 字节相同），Hugging Face 上的副本因此不显示 Hugging Face 笑脸；打包脚本原样复制该文件（用户 2026-11-29 定）。
 
 公开演示链接使用 Hugging Face 上绑定到 Space 的 `levyquant.ai` 自定义域名：`Rexymiao/levy-volatility-lab` 对应 <https://volatility.levyquant.ai/>，`Rexymiao/alpha-trading-lab` 对应 <https://alphalab.levyquant.ai/>。用 `hf spaces list --author Rexymiao --expand runtime --format json` 确认每个域名均为 `"stage": "READY"` 后再在网站上引用。Hugging Face 项目页（`huggingface.co/spaces/...`）保持不变。显示文字一律写作“Lévy”；只有网址、路径、ID 和代码保留 ASCII `levy`。
 

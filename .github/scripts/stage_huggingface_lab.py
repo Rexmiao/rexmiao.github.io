@@ -73,6 +73,8 @@ def stage(output: Path, revision: str) -> int:
     # Static Spaces serve named files. Link explicitly to the nested document.
     files["index.html"] = re.sub(rb'href="data-methodology/(?=["#])', b'href="data-methodology/index.html', files["index.html"])
     files["data-methodology/index.html"] = re.sub(rb'href="\.\./(?=["#])', b'href="../index.html', files["data-methodology/index.html"])
+    # The site's dark favicon replaces the Hugging Face default. Copy it byte for byte.
+    files["assets/favicon.ico"] = (LAB / "assets" / "favicon.ico").read_bytes()
     files["LICENSE"] = read_lf(ROOT / "LICENSE")
     files["README.md"] = README.format(revision=revision).encode("utf-8")
 
