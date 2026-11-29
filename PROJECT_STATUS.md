@@ -5,7 +5,7 @@ Runtian (Rexy) Miao's academic and quantitative research site: Jekyll + al-folio
 <https://rexy.levyquant.ai/>. Full rules live in [WEBSITE_SPEC.md](WEBSITE_SPEC.md),
 [WEBSITE_SPEC.zh-CN.md](WEBSITE_SPEC.zh-CN.md), and the workspace `../SPEC.md`.
 
-Last updated: 2026-11-29 (New York), written after commit `d52dd8f`. This file is
+Last updated: 2026-11-29 (New York), including the approved X image-publication tooling sync. This file is
 tracked but excluded from the Jekyll build in `_config.yml`, so it is never published
 on the site. Update it when a task finishes. The Lévy Quant main site
 (`levyquant.ai`, `levyquant-site/`) belongs to another session and is not covered here.
@@ -46,7 +46,7 @@ its 480/800/1400 WebP files returned 200 after every deploy.
 - **Release tooling.**
   - A reusable approved-release worker (`883bd02`, `ef4d02a`).
   - X announcements (`c8e232d`). The OAuth connection succeeded and identity checks
-    passed. No posts have been sent; see WEBSITE_SPEC "X announcements".
+    passed. The first two approved X posts were sent on 2026-11-29; see the record below.
 - **Footer.**
   - `©` had been garbled into `漏`. It was restored, along with a garbled emoji
     comment in `_config.yml` (`7762b99`).
@@ -75,12 +75,18 @@ its 480/800/1400 WebP files returned 200 after every deploy.
   (Space commit `f88889f`). volatility.levyquant.ai now has the Lévy Quant icon, the
   EN | 中 slider and the tab-only Chinese choice, checked in a browser.
 
+## Trading Reflections X image workflow (2026-11-29)
+
+- Four approved posts are live: two English summaries, the [Chinese QQQ/SPY three-image post](https://x.com/Rexy69492164/status/2126961670643683430), and the [Chinese GEX/Max Pain two-image post](https://x.com/Rexy69492164/status/2126969362510729304). Both image posts were read back with the reviewed attachment order.
+- Reusable commands and recovery are in `bin/TRADING_RELEASE_QUICKSTART.md`: private full preview, explicit approval, reuse verified website evidence and existing media authorization, upload/post/read-back once, return the link. New graphics use only `levyquant.ai` branding.
+- `trading_x_preview.mjs`, `trading_x_images.py` and `trading_x_auth.py` replace the date-specific private wrappers. The legacy text-only hook cannot send new posts. Confirmed receipts return offline; uncertain sends require reconciliation. No new post or repeated website QA is part of this source sync.
+- Tokens and pending OAuth stay in Windows Credential Manager. Private packets, image assets and receipts stay outside the checkout. Only related reusable source, tests and documentation are synchronized; other working changes remain.
+
 ## Not done or not verified
 
 - **Production build locally.** It is not reproducible: the local uglifier rejects
   `catch {}`. Local checks use `JEKYLL_ENV=development`. Production minification and
   PurgeCSS run only in CI, so check production-only behaviour on the live site.
-- **Trading Reflections X posting.** Configured, but no real post has been made.
 
 ## Next steps
 
@@ -138,3 +144,10 @@ its 480/800/1400 WebP files returned 200 after every deploy.
   close browser tabs after checks.
 - **Not live trading.** Never claim returns, live trading, or hosted trading for the
   Trading System. Keep its status line verbatim.
+
+## Private X publication evidence
+
+- English post receipts: `../.work/trading-reflections/pipeline-validation/2026-11-29-approved-x-posts.state.json`. Both are `posted`; it also preserves the completed website evidence for these articles. The first post survived a local receipt-write error; only the second was resumed.
+- Chinese packets and confirmed receipts are in `../.work/trading-reflections/2026-11-29-qqq-put-x-preview/` and `../.work/trading-reflections/2026-11-29-gex-max-pain-x-preview/`. Preserve their approved bytes/order and never resend them. QQQ +$31,020; SPY -$11,250; combined +$19,770 before fees; card times are ET order-submission times.
+- The earlier date-specific private senders and `durable_x_media_auth.py --send-approved` flow are historical. Use the tracked tools and current quickstart above. Existing media authorization is refreshable; callbacks 48731/48737/48749/48757 were user-confirmed saved. Reconnect only if required.
+- This synchronization adds reusable guarded preview/publication/recovery, offline tests and current instructions; it creates no new X post. Historical image previews and receipts stay private.

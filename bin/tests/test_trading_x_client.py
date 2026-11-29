@@ -9,6 +9,7 @@ import io
 import json
 from pathlib import Path
 import sys
+import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest import mock
@@ -88,6 +89,119 @@ class XClientTests(unittest.TestCase):
         self.assertFalse(client.status()["connected"])
         vault.read = mock.Mock(side_effect=x.XClientError("vault unavailable"))
         self.assertFalse(client.status()["vault_available"])
+        self.assertEqual(transport.calls, [])
+
+    def test_status_media_scope_is_explicit_and_only_known_names_are_exposed(self):
+        client, _, _ = self.client(stored={**STORED, "scopes": x.MEDIA_SCOPES + " secret-sentinel"})
+        status = client.status()
+        self.assertTrue(status["media_write"])
+        self.assertIn("media.write", status["scopes"])
+        self.assertNotIn("secret", json.dumps(status))
+        old, _, _ = self.client()
+        self.assertFalse(old.status()["media_write"])
+
+    def test_upload_png_checks_scope_and_posts_base64_only_after_identity_check(self):
+        image = b"\x89PNG\r\n\x1a\nreviewed-image-bytes"
+        client, _, transport = self.client([IDENTITY, {"data": {"id": "9001"}}],
+                                           stored={**STORED, "scopes": x.MEDIA_SCOPES})
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reviewed.png"
+            path.write_bytes(image)
+            self.assertEqual(client.upload_image(path, expected_sha256=hashlib.sha256(image).hexdigest()), "9001")
+        self.assertEqual([(r.method, urllib.parse.urlsplit(r.full_url).path) for r in transport.calls],
+                         [("GET", "/2/users/me"), ("POST", "/2/media/upload")])
+        body = json.loads(transport.calls[-1].data)
+        self.assertEqual(body, {"media": base64.b64encode(image).decode("ascii"), "media_category": "tweet_image"})
+
+    def test_changed_image_bytes_are_rejected_before_identity_or_upload_requests(self):
+        image = b"\x89PNG\r\n\x1a\nreviewed-image-A"
+        expected_sha256 = hashlib.sha256(image).hexdigest()
+        client, vault, transport = self.client(stored={**STORED, "scopes": x.MEDIA_SCOPES})
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reviewed.png"
+            path.write_bytes(image)
+            path.write_bytes(b"\x89PNG\r\n\x1a\nreviewed-image-B")
+            with self.assertRaisesRegex(x.XClientError, "PNG bytes changed"):
+                client.upload_image(path, expected_sha256=expected_sha256)
+        self.assertEqual(transport.calls, [])
+        self.assertEqual(vault.writes, [])
+
+    def test_verified_upload_uses_the_same_bytes_even_if_the_file_changes_during_identity_check(self):
+        image = b"\x89PNG\r\n\x1a\nreviewed-image-A"
+        client, _, transport = self.client([IDENTITY, {"data": {"id": "9001"}}],
+                                           stored={**STORED, "scopes": x.MEDIA_SCOPES})
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reviewed.png"
+            path.write_bytes(image)
+            def checked(request, timeout):
+                if request.full_url.endswith("/users/me"):
+                    path.write_bytes(b"\x89PNG\r\n\x1a\nchanged-during-identity-check")
+                return transport(request, timeout)
+            client.opener = checked
+            self.assertEqual(client.upload_image(path, expected_sha256=hashlib.sha256(image).hexdigest()), "9001")
+        self.assertEqual(base64.b64decode(json.loads(transport.calls[-1].data)["media"]), image)
+
+    def test_upload_bad_size_type_or_missing_scope_stops_before_network(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reviewed.png"
+            for image in [b"not-a-png", b"\x89PNG\r\n\x1a\n" + b"x" * x.PNG_LIMIT]:
+                path.write_bytes(image)
+                client, _, transport = self.client(stored={**STORED, "scopes": x.MEDIA_SCOPES})
+                with self.assertRaises(x.XClientError):
+                    client.upload_image(path)
+                self.assertEqual(transport.calls, [])
+            path.write_bytes(b"\x89PNG\r\n\x1a\nreviewed")
+            client, _, transport = self.client()
+            with self.assertRaisesRegex(x.XClientError, "media.write"):
+                client.upload_image(path)
+            self.assertEqual(transport.calls, [])
+
+    def test_upload_uses_rotated_token_when_identity_check_crosses_refresh_boundary(self):
+        clock = [100]
+        refreshed = {"access_token": "rotated-access", "refresh_token": "rotated-refresh",
+                     "expires_in": 7200, "token_type": "bearer", "scope": x.MEDIA_SCOPES}
+        client, vault, transport = self.client([IDENTITY, refreshed, {"data": {"id": "9001"}}],
+            stored={**STORED, "expires_utc": 161, "scopes": x.MEDIA_SCOPES,
+                    "required_scopes": x.MEDIA_SCOPES})
+        client.now = lambda: clock[0]
+        def checked(request, timeout):
+            if request.full_url.endswith("/users/me"):
+                clock[0] = 102
+            if request.full_url.endswith("/media/upload"):
+                self.assertEqual(request.get_header("Authorization"), "Bearer rotated-access")
+                self.assertEqual(vault.value["refresh_token"], "rotated-refresh")
+            return transport(request, timeout)
+        client.opener = checked
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reviewed.png"
+            path.write_bytes(b"\x89PNG\r\n\x1a\nreviewed-image")
+            self.assertEqual(client.upload_image(path), "9001")
+        self.assertEqual([urllib.parse.urlsplit(request.full_url).path for request in transport.calls],
+                         ["/2/users/me", "/2/oauth2/token", "/2/media/upload"])
+
+    def test_upload_wrong_identity_or_unready_response_never_creates_a_post(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reviewed.png"
+            path.write_bytes(b"\x89PNG\r\n\x1a\nreviewed")
+            for responses in [[{"data": {"id": "888", "username": "OtherUser"}}],
+                              [IDENTITY, {"data": {"id": "9001", "processing_info": {"state": "failed"}}}],
+                              [IDENTITY, {"data": {"size": 20}}]]:
+                client, _, transport = self.client(responses, stored={**STORED, "scopes": x.MEDIA_SCOPES})
+                with self.assertRaises(x.XClientError):
+                    client.upload_image(path)
+                self.assertFalse(any(r.full_url.endswith("/tweets") for r in transport.calls))
+
+    def test_three_media_ids_are_attached_in_reviewed_order(self):
+        client, _, transport = self.client([IDENTITY, {"data": {"id": "999", "text": "reviewed"}}])
+        client.create_post("reviewed", media_ids=["9003", "9001", "9002"])
+        self.assertEqual(json.loads(transport.calls[-1].data),
+                         {"text": "reviewed", "media": {"media_ids": ["9003", "9001", "9002"]}})
+
+    def test_invalid_attachment_lists_never_fall_back_to_a_text_post(self):
+        client, _, transport = self.client()
+        for ids in [[], "123", ["123", "123"], ["1", "2", "3", "4", "5"], [1], ["x"], ["../"]]:
+            with self.subTest(ids=ids), self.assertRaises(x.XClientError):
+                client.create_post("reviewed", media_ids=ids)
         self.assertEqual(transport.calls, [])
 
     def test_account_checked_before_create_and_only_reviewed_text_sent(self):
@@ -218,6 +332,48 @@ class XClientTests(unittest.TestCase):
         self.assertEqual(vault.value, STORED)
         self.assertEqual(vault.writes, [])
 
+    def test_media_connect_requests_and_persists_explicitly_granted_media_scope(self):
+        token = {"access_token": "new-access", "refresh_token": "new-refresh", "expires_in": 7200,
+                 "token_type": "bearer", "scope": x.MEDIA_SCOPES}
+        client, vault, _ = self.client([token, IDENTITY], stored=None)
+        def callback(url, state, browser):
+            params = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+            self.assertEqual(params["scope"], [x.MEDIA_SCOPES])
+            return "secret-code"
+        client.connect("public_client_123", media=True, callback=callback, browser=mock.Mock())
+        self.assertIn("media.write", vault.value["scopes"].split())
+        self.assertIn("media.write", vault.value["required_scopes"].split())
+        self.assertTrue(client.status()["media_write"])
+
+    def test_media_connect_rejects_missing_or_omitted_media_grant_without_overwriting_vault(self):
+        for scope in [None, x.SCOPES]:
+            token = {"access_token": "new-access", "refresh_token": "new-refresh", "expires_in": 7200}
+            if scope is not None:
+                token["scope"] = scope
+            client, vault, transport = self.client([token])
+            with self.subTest(scope=scope), self.assertRaises(x.XClientError):
+                client.connect("public_client_123", media=True, callback=lambda *args: "secret-code")
+            self.assertEqual(vault.value, STORED)
+            self.assertEqual(len(transport.calls), 1)
+
+    def test_media_scope_cannot_be_silently_dropped_on_refresh(self):
+        stored = {**STORED, "scopes": x.MEDIA_SCOPES, "required_scopes": x.MEDIA_SCOPES, "expires_utc": 0}
+        token = {"access_token": "new-access", "refresh_token": "new-refresh", "expires_in": 7200, "scope": x.SCOPES}
+        client, vault, transport = self.client([token], stored)
+        with self.assertRaises(x.XClientError):
+            client.whoami()
+        self.assertEqual(vault.value, stored)
+        self.assertEqual(len(transport.calls), 1)
+
+    def test_legacy_missing_scope_metadata_can_refresh_without_claiming_media(self):
+        token = {"access_token": "new-access", "refresh_token": "new-refresh", "expires_in": 7200}
+        client, vault, _ = self.client([token, IDENTITY, token, IDENTITY], {**STORED, "expires_utc": 0})
+        client.whoami()
+        self.assertFalse(client.status()["media_write"])
+        vault.value["expires_utc"] = 0
+        client.whoami()
+        self.assertFalse(client.status()["media_write"])
+
     def test_alternate_callback_is_identical_in_authorization_listener_and_token_exchange(self):
         redirect = "http://127.0.0.1:8766/callback"
         token = {"access_token": "new-access", "refresh_token": "new-refresh", "expires_in": 7200}
@@ -244,7 +400,7 @@ class XClientTests(unittest.TestCase):
                 callback = mock.Mock()
                 with self.assertRaises(x.XClientError):
                     client.connect("public_client_123", callback=callback, redirect_uri=redirect)
-                with mock.patch.object(x, "HTTPServer") as server, self.assertRaises(x.XClientError):
+                with mock.patch.object(x, "CallbackHTTPServer") as server, self.assertRaises(x.XClientError):
                     x.receive_callback("https://x.com/oauth", "expected", mock.Mock(), redirect_uri=redirect)
                 callback.assert_not_called()
                 server.assert_not_called()
@@ -295,7 +451,7 @@ class XClientTests(unittest.TestCase):
             instances.append(Server(*args))
             return instances[-1]
         browser = mock.Mock(return_value=True)
-        with mock.patch.object(x, "HTTPServer", side_effect=factory), mock.patch("sys.stderr", new_callable=io.StringIO) as stderr:
+        with mock.patch.object(x, "CallbackHTTPServer", side_effect=factory), mock.patch("sys.stderr", new_callable=io.StringIO) as stderr:
             self.assertEqual(x.receive_callback("https://x.com/oauth", "expected", browser), "secret-code")
             self.assertEqual(stderr.getvalue(), "")
         self.assertEqual(instances[0].address, ("127.0.0.1", 8765))
@@ -332,12 +488,69 @@ class XClientTests(unittest.TestCase):
                                        send_response=mock.Mock(), send_header=mock.Mock(), end_headers=mock.Mock(), wfile=io.BytesIO())
                 self.handler.do_GET(fake)
                 requests.append(fake)
-        with mock.patch.object(x, "HTTPServer", side_effect=Server) as factory:
+        with mock.patch.object(x, "CallbackHTTPServer", side_effect=Server) as factory:
             result = x.receive_callback("https://x.com/oauth", "expected", mock.Mock(return_value=True),
                                         redirect_uri="http://127.0.0.1:8766/callback")
         self.assertEqual(result, "secret-code")
         self.assertEqual(factory.call_args.args[0], ("127.0.0.1", 8766))
         self.assertEqual([fake.send_response.call_args.args[0] for fake in requests], [400, 400, 200])
+
+    def test_callback_windows_socket_is_exclusive_before_bind_and_does_not_reuse(self):
+        events = []
+        server = object.__new__(x.CallbackHTTPServer)
+        server.socket = mock.Mock()
+        server.socket.setsockopt.side_effect = lambda *args: events.append(("exclusive", args))
+        with mock.patch.object(x.os, "name", "nt"), \
+                mock.patch.object(x.socket, "SO_EXCLUSIVEADDRUSE", 9999, create=True), \
+                mock.patch.object(x.HTTPServer, "server_bind", side_effect=lambda: events.append(("bind",))):
+            server.server_bind()
+        self.assertEqual(events, [("exclusive", (x.socket.SOL_SOCKET, 9999, 1)), ("bind",)])
+        self.assertFalse(x.CallbackHTTPServer.allow_reuse_address)
+        self.assertFalse(x.CallbackHTTPServer.allow_reuse_port)
+
+    def test_occupied_callback_port_fails_before_opening_authorization_browser(self):
+        browser = mock.Mock()
+        with mock.patch.object(x, "CallbackHTTPServer", side_effect=OSError(10048, "port already occupied")), \
+                self.assertRaisesRegex(x.XClientError, "exclusively bind port 8767"):
+            x.receive_callback("https://x.com/oauth", "expected", browser,
+                               redirect_uri="http://127.0.0.1:8767/callback")
+        browser.assert_not_called()
+
+    def test_local_authorize_entry_requires_exact_host_and_does_not_complete_callback(self):
+        requests = []
+        cases = [("127.0.0.1:8766", "/authorize"),
+                 ("localhost:8767", "/authorize"),
+                 ("127.0.0.1:8767", "/authorize"),
+                 ("127.0.0.1:8767", "/authorize?code=secret-fake&state=expected"),
+                 ("127.0.0.1:8767", "/callback?code=secret-fake&state=wrong"),
+                 ("127.0.0.1:8767", "/callback?code=secret-real&state=expected")]
+        class Server:
+            def __init__(self, address, handler):
+                self.address, self.handler = address, handler
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                pass
+
+            def handle_request(self):
+                host, path = cases.pop(0)
+                fake = SimpleNamespace(path=path, headers={"Host": host}, send_response=mock.Mock(),
+                                       send_header=mock.Mock(), end_headers=mock.Mock(), wfile=io.BytesIO())
+                self.handler.do_GET(fake)
+                self.handler.log_message(fake, "secret-code")
+                requests.append(fake)
+        with mock.patch.object(x, "CallbackHTTPServer", side_effect=Server), \
+                mock.patch("sys.stderr", new_callable=io.StringIO) as stderr:
+            code = x.receive_callback("https://x.com/oauth", "expected", mock.Mock(return_value=True),
+                                      redirect_uri="http://127.0.0.1:8767/callback")
+        self.assertEqual(code, "secret-real")
+        self.assertEqual([r.send_response.call_args.args[0] for r in requests], [400, 400, 302, 400, 400, 200])
+        requests[2].send_header.assert_any_call("Location", "https://x.com/oauth")
+        requests[2].send_header.assert_any_call("Cache-Control", "no-store")
+        self.assertEqual(stderr.getvalue(), "")
+        self.assertFalse(cases)
 
     def test_cli_forwards_optional_redirect_to_connect(self):
         client, _, _ = self.client()
@@ -346,6 +559,13 @@ class XClientTests(unittest.TestCase):
             self.assertEqual(x.main(["connect", "--client-id", "public_client_123", "--redirect-uri",
                                      "http://127.0.0.1:8766/callback"]), 0)
         client.connect.assert_called_once_with("public_client_123", redirect_uri="http://127.0.0.1:8766/callback")
+
+    def test_cli_media_switch_forwards_opt_in(self):
+        client, _, _ = self.client()
+        client.connect = mock.Mock(return_value={"connected": True})
+        with mock.patch.object(x, "XClient", return_value=client), mock.patch("sys.stdout", new_callable=io.StringIO):
+            self.assertEqual(x.main(["connect", "--client-id", "public_client_123", "--media"]), 0)
+        client.connect.assert_called_once_with("public_client_123", redirect_uri=x.REDIRECT, media=True)
 
     def test_no_redirect_for_authorization_bearing_requests(self):
         self.assertIsNone(x.NoRedirect().redirect_request(None, None, 302, "redirect", {}, "https://other.invalid"))

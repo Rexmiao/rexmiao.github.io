@@ -1,96 +1,100 @@
 # Trading Reflections release quickstart
 
-Use this for routine releases after reading the applicable workspace instructions. Keep detailed logs and all review material in `../.work/trading-reflections/`. The user approves the specific bilingual draft and selected images in chat; reuse that approval without asking again for the same version. A hash identifies the approved content and does not itself grant permission.
+Keep drafts, X packets and detailed receipts in `../.work/trading-reflections/`, outside the checkout. Read the applicable workspace instructions first. A hash identifies reviewed content; it does not grant permission.
 
-The normal path is draft and plan → one review of the article, images and English X summary → `publish` → verified website and one X post per article. Canonical public links use **`https://rexy.levyquant.ai/`**; `https://rexmiao.github.io/` is the redirecting legacy host. Routine releases reuse local preferences, authorization and saved progress rather than repeating setup.
+## Normal release
 
-## Routine steps
+1. Draft the bilingual article and selected website images with the existing helpers. Update both website specifications briefly. Create the private X packet described below: default one English summary, images and a canonical `https://rexy.levyquant.ai/` article link for `@Rexy69492164`, unless the user requests another language.
+2. Show the article and complete X preview: exact formatted text, every selected image in sending order and the link. One explicit confirmation can cover both. Changed text, image bytes or image order need review of that version.
+3. Publish and verify the website once with `trading_release.py`. Use `plan --no-x` so the legacy text-only hook does not attempt a social delivery. Check the existing personal GitHub installation **180370859** includes **Rexmiao/rexmiao.github.io**; reuse an access check established in the same chat. Account-level `permissions.push` alone is insufficient.
+4. Run the approved image-packet command with the saved verified release state. It reuses authorization and refresh, uploads the selected images, posts once, reads back the author/text/image order and returns the X link. No callback listener, repeated consent or repeated website QA is needed for a normal send.
 
-1. Draft and preview with the existing helpers. Keep canonical article/image URLs in Markdown. Put private images under `../.work/trading-reflections/YYYY-MM-DD-materials/assets/`.
-2. Synchronize `WEBSITE_SPEC.md` and `WEBSITE_SPEC.zh-CN.md` for the new content, then run `plan`, listing those metadata changes as support files. It automatically includes the configured English X summary and canonical article link for review with the draft and images. Keep the specification entry concise: article titles, routes and scope; detailed deployment evidence belongs in the private receipt. The planner discovers referenced images, validates drafts, hashes every selected file, and writes a private plan. It performs no Git mutation, publication, or network request.
-3. After the user's confirmation, use the native GitHub connector to verify personal installation **180370859** contains **Rexmiao/rexmiao.github.io** and read current `master`. An installation check already established in the same chat need not be repeated unless access changes. Do not infer App write access from account-level `permissions.push`.
-4. Run `publish` with the approved plan hash and current full remote SHA. The release worker uses only the existing, repository-scoped GitHub CLI credential and the established workflow; it does not log in, broaden access, alter global Git config, or force-push.
-5. Report publication only when the worker prints `published_and_verified`. Link the returned live article URLs. If optional X delivery needs attention, report that separately from the verified website. Read detailed logs only on a failure or a specific user question.
-
-Run from the source checkout; the operator substitutes paths and hashes, not the user:
+Run commands from the source checkout; the operator substitutes paths and hashes:
 
 ```powershell
-# Repeat --draft for multiple articles. Selected referenced images are discovered automatically.
-python bin/trading_release.py plan --draft '../.work/trading-reflections/YYYY-MM-DD-topic.md'
-
-# The plan_ready JSON gives the plan path and hash. Run only after user approval.
-python bin/trading_release.py publish --plan '<private release-plan.json>' --approved-sha256 '<approved plan hash>' --expected-head '<verified full master SHA>'
-
-# Continue an interrupted authorized release; do not start another publish or commit.
-python bin/trading_release.py resume --state '<private release-plan.state.json>'
-
-# Fresh read-only verification of an already published release.
-python bin/trading_release.py verify --plan '<private release-plan.json>' --source-sha '<published source SHA>'
+python -X utf8 -B bin/trading_release.py plan --no-x --draft '<private draft.md>'
+python -X utf8 -B bin/trading_release.py publish --plan '<private release-plan.json>' --approved-sha256 '<approved plan hash>' --expected-head '<verified full master SHA>'
+# Continue the same authorized website release after an interruption.
+python -X utf8 -B bin/trading_release.py resume --state '<private release-plan.state.json>'
 ```
 
-Use `plan --manifest '<private reviewed manifest.json>'` for an existing explicit image manifest. Add `--support-file '<repository-relative file>'` only for specifically authorized style, specification, or tool changes. These hashes become part of the reviewed plan; unrelated work and existing staged changes are preserved. Article/image changes use the manifest, not support-file overrides. Plans are immutable; use `--out` with a new private filename for a revised version.
+Repeat `--draft` for multiple articles. Referenced website images are discovered automatically. Use `--manifest '<private reviewed manifest.json>'` for an explicit website asset manifest, and `--support-file '<repository-relative file>'` only for specifically authorized tool/style/specification changes. Frozen plans are immutable; revised content uses a new private plan. The worker preserves unrelated work and staged changes, checks the expected remote head, and never force-pushes, broadens access or starts another login.
 
-## X announcements: English default, connected locally
+Only `published_and_verified` establishes a new website publication. `previously_verified` reuses a completed receipt. X failures are reported separately and do not undo a verified website. `verify` is read-only and is only needed for a fresh website check.
 
-On November 28, 2026, the user confirmed **@Rexy69492164** and **one English summary plus the canonical article link per future article**, using `https://rexy.levyquant.ai/`. Reviewing and approving a future draft covers its website and X publication together; do not ask again for the same approved version. OAuth connection succeeded that day, and independent identity and local vault checks passed. No posts have been sent. Existing notes remain unchanged and are not posted retroactively. GitHub tracks the X tooling; OAuth and local preferences remain machine-local. Keep synchronization and deployment evidence in the private release receipt.
+## Review and publish an X image packet
 
-The connection uses the existing **public Native App** with OAuth 2.0 Authorization Code and PKCE and scopes `tweet.read tweet.write users.read offline.access`, without a client secret. The client's general callback default remains `http://127.0.0.1:8765/callback`. An unrelated Python HTTP server occupied port 8765 and was preserved; this connection used the App's exact callback **`http://127.0.0.1:8766/callback`**. For any later reconnect, the registered callback and selected `--redirect-uri` must match exactly; do not stop another program to free the default port. Tokens stay in this machine's Windows Credential Manager, never in credential files. See [X's official OAuth documentation](https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code).
+Put `review-manifest.json` and its one to four PNG images in a private packet directory. Each image must be at most 5 MiB. New graphic branding is **`levyquant.ai` only**, without personal names; article links remain on `rexy.levyquant.ai`. Preserve historical approved packets unchanged. A short community line such as “Lévy Quant 量化社区｜交流研究与复盘。” is included only as part of the reviewed copy.
 
-App registration use case (copyable):
+Minimal manifest before preview preparation:
 
-```text
-My app publishes one English summary and a canonical link to each of my own Trading Reflections articles after I approve the draft. It verifies my account identity and reads only my own posts when reconciling an interrupted publication. It does not send replies or Direct Messages, use other people's posts, or resell X data.
+```json
+{
+  "schema_version": 2,
+  "revision": 1,
+  "account": "Rexy69492164",
+  "language": "en",
+  "route": "/projects/trading-reflections/YYYY-MM-DD-topic/",
+  "text": "Reviewed summary.\n\nhttps://rexy.levyquant.ai/projects/trading-reflections/YYYY-MM-DD-topic/",
+  "images": [{ "order": 1, "filename": "01-summary.png" }]
+}
 ```
+
+Replace the example route with the actual lowercase article route. Optional `source_html` on an image points to a local card HTML file with a `.sheet` element. `--render-cards` renders missing PNGs with the installed browser; existing PNGs are never overwritten. Image and HTML paths must remain inside the private packet directory. The preview helper refuses approved/posted packets, records byte counts and SHA-256 hashes, and creates `x-preview.html` and `x-preview.png`. A revised preview goes in a new unapproved packet directory. Neither helper calls X during preview.
 
 ```powershell
-# For a later reconnect only; normal releases reuse the machine-local vault.
-python bin/trading_x_client.py connect --client-id PUBLIC_ID --account Rexy69492164 --redirect-uri http://127.0.0.1:8766/callback
-# Optional connection diagnostics; repeat only when needed.
-python bin/trading_x_client.py status --account Rexy69492164
-python bin/trading_x_client.py check --account Rexy69492164
+node bin/trading_x_preview.mjs --manifest '<private review-manifest.json>'
+# Add --render-cards only to render missing PNGs from local source_html.
+python -X utf8 -B bin/trading_x_images.py inspect --manifest '<private review-manifest.json>'
+
+# Only after the user has approved this complete preview:
+python -X utf8 -B bin/trading_x_images.py publish --manifest '<private review-manifest.json>' --approved-sha256 '<review_sha256>' --verified-release '<private verified release-plan.state.json>'
 ```
 
-`status` reads local metadata; `check` calls GET identity to confirm the account. `disconnect --account Rexy69492164` removes the local vault entry; revoke the app separately in X's official Connected apps settings. As consulted on November 28, 2026, [X pricing](https://docs.x.com/x-api/getting-started/pricing) lists **$0.20 per URL-containing post**; prices and other requests may differ. The user controls credits and spending limits; the worker never purchases credits or enables automatic recharge.
+For an existing article, reuse its completed verified website-release state directly; do not publish the article or run website checks again. `inspect` returns the exact text, ordered image metadata and approval hash offline. `publish` validates the approved bytes again, requires existing `media.write` authorization, and uses the refreshed credential. It never substitutes a text-only post or starts authorization. Normal operation needs no separate `status` or `check` calls.
 
-For a future release, `plan` automatically reads the nonsecret local file `../.work/trading-reflections/x-preferences.json` (`schema_version: 1`, `enabled: true`, account `Rexy69492164`, language `en`). No language/account flags are needed each time. `enabled` records the chosen preference, not an authenticated connection. Use `--no-x` to omit X for one batch, or `--x-debrief '<private reviewed JSON>'` for reviewed custom copy; other language choices require a user-directed change. Existing frozen plans remain unchanged and receive no retrofitted X posts. The exact account and post text become part of each new plan hash and are shown alongside the articles and images; one confirmation of that version covers both website and X publication. For deterministic description-plus-link copy:
+The private `send-state.json` stores uploads and the final post ID. A global packet-hash index and publication lock prevent duplicate sends across alternative state paths. Completed confirmed receipts, including the earlier QQQ/GEX receipts, return the original link without an API call. Partial uploads are reused while valid. If POST is uncertain (`sending` or `unknown`), stop and reconcile the candidate post rather than retry POST:
 
 ```powershell
-python bin/trading_x.py draft --plan '<private release-plan.json>' --language en --out '<private x-draft.json>'
+python -X utf8 -B bin/trading_x_images.py reconcile --manifest '<private review-manifest.json>' --approved-sha256 '<review_sha256>' --verified-release '<private verified release-plan.state.json>' --post-id '<candidate post ID>'
 ```
 
-If editing that copy, freeze the reviewed JSON into a new plan with `--x-debrief`; do not edit the frozen plan. POST is attempted only after the website passes deployment and live checks. `verify` never posts. Resume preserves successful post IDs and skips duplicates. An interrupted `sending` or uncertain `unknown` result becomes `needs_reconciliation`; never retry it blindly. Confirm a candidate post's owner and exact text before resuming:
+If POST returned an ID but read-back failed (`posted` with verification pending), rerun the same `publish` command to retry read-back only; it will not POST again. `--state` may explicitly select a private receipt, but cannot bypass the packet index or an existing uncertain result. Reconciliation verifies author, exact expanded text, canonical link, photo count and order. Exit code `2` means the social step needs attention. Never report a confirmed send until read-back succeeds; if an ID is known, retain its link for recovery.
+
+`trading_x.py draft` remains available for description-plus-link copy. Existing plan preferences and `--x-debrief` remain compatible with old plans, but a text plan alone does not approve or deliver images. The legacy `publish` hook is read-only: it returns old complete receipts, requires reconciliation for uncertain history, or returns `needs_image_packet` for a new post. It cannot send new text-only posts. No automatic backfill occurs.
+
+## Reconnect only if authorization fails
+
+The public Native App uses OAuth 2.0 PKCE with `tweet.read tweet.write users.read offline.access media.write`, without a client secret. Refreshable tokens, actual granted scopes and pending PKCE state stay only in Windows Credential Manager. Never put tokens, secrets, PKCE verifiers, authorization codes or full callback URLs in files, logs or chat. The public authorization link may be displayed for consent. The connection helper only connects; publishing is a separate explicit approved-packet command.
 
 ```powershell
-python bin/trading_x.py reconcile --state '<private release-plan.state.json>' --index 0 --post-id '<confirmed post ID>'
-python bin/trading_release.py resume --state '<private release-plan.state.json>'
+python -X utf8 -B bin/trading_x_auth.py prepare
+# Start and verify the exclusive listener before opening its X authorization link.
+python -X utf8 -B bin/trading_x_auth.py listen
+# Fallback only when necessary; prepare hidden input before approving X.
+python -X utf8 -B bin/trading_x_auth.py exchange
 ```
 
-X failures are separate from a verified website release. Exit code `2` means X needs attention; report the website URL and X status distinctly.
+The helper defaults to `http://127.0.0.1:48731/callback`. The user confirmed saving that URI and backups on **48737, 48749 and 48757** in X Developer Console (not xAI): Apps → current App → Settings → User authentication settings → App info → Callback URI / Redirect URL. This confirmation is not an API read-back. Verify the exclusive local listener separately; preserve other programs occupying ports. Local and saved App URIs must match exactly. For a URI change, run `reset-pending` (pending entry only), then use the same `--redirect-uri` on `prepare` and `listen`/`exchange`.
 
-## What the worker checks
+An unexpired same-URI pending request is reusable for up to 24 hours after a process exit or server timeout. This does not extend an individual X authorization code's short lifetime: the callback exchanges it immediately; hidden-input fallback must be submitted immediately after authorization. The old 8766 connection remains compatible for recovery. Routine image sends need none of these steps.
 
-- Draft and image hashes, UTF-8/LF, duplicate/escaping paths, expected existing targets, locked formatter versions, and staged blobs. It commits only selected files and refuses concurrent source or remote changes.
-- Exact source SHA for Deploy site, Prettier, source links and compiled-site links; then the generated commit's source mapping and its exact Pages deployment. All five must succeed.
-- Live articles, archive, Projects and four portrait resources; image bytes must match the approved hashes.
-- Each article's English/Chinese titles, descriptions, bodies and persistence; LaTeX counts and errors; images including lazy loading; desktop/mobile, light/dark, explanation readability, navigation and page width. Long formulas may scroll inside their own container.
+For diagnostics only, `python bin/trading_x_client.py status --account Rexy69492164` reads safe local metadata and `check` verifies GET identity. `disconnect` deletes the local credential; revoke the App separately in X's official settings. The worker never purchases API credits or enables automatic recharge. See [official OAuth documentation](https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code) and [API pricing](https://docs.x.com/x-api/getting-started/pricing) when current details are needed.
 
-Mobile theme checks wait for Bootstrap navigation transitions to finish and for the menu's visibility and expanded state to agree before and after opening or closing it.
+## Website checks and recovery
 
-Progress output is compact and appears when state changes. Polling defaults to 20 seconds with a bounded wait; screenshots default to two representative views or a failure view. `--screenshots` saves all browser states. Reports and state stay beside the private plan: `http-checks.json`, `browser-checks.json`, and its `.state.json`. Successful HTTP checks and completed steps are reused on resume. Resuming an already completed state returns `previously_verified`, a stored receipt; use `verify` for a fresh check.
+The website worker checks selected file hashes, UTF-8/LF and staged blobs, then waits for the exact source commit's Deploy site, formatter and both link workflows and the matching generated Pages deployment. Live checks cover articles, archive, Projects, portrait/resources, approved image bytes, bilingual persistence, formulas, lazy loading, light/dark themes and mobile overflow. Mobile navigation checks wait for Bootstrap transitions. Long formulas may scroll within their container.
 
-## Recovery and dependencies
+Successful steps and reports are reused on `resume`. Inspect detailed logs only for failures or a specific question. Do not accept failed checks, rebase/overwrite concurrent changes, or restart everything without a reason. A stale `.publish.lock` includes its PID; inspect it before removing a confirmed stale lock and never stop other programs.
 
-An actual failed check stops the worker with its run/job summary. Fix its cause, or use the native connector to retry only the failed job when evidence supports a transient failure, then resume the same source SHA. Never accept failed statuses, drop required checks, or rerun everything without a reason. A changed approved draft/image needs review of that changed version. Concurrent remote changes require inspection; no automatic rebase or overwrite occurs.
+Reuse installed Python, Ruby, Node, the lockfile formatter, Playwright and Edge/Chrome. Nothing installs dependencies during a routine release. If needed, set `TRADING_PLAYWRIGHT_MODULE` and `TRADING_BROWSER_EXECUTABLE` to installed tools. Check CPU before heavy work and reduce concurrency near the user's 85% preference.
 
-A leftover `.publish.lock` identifies its PID and state. Inspect the process before removing a confirmed stale lock; do not terminate other programs. Network-restricted sessions may need the existing narrow command approval to reach the repository and public site. Access failures do not authorize a new login or broader token.
-
-Reuse installed Python, Ruby, Node, locked repository formatters, Playwright and Edge/Chrome. The worker installs nothing. If needed, set `TRADING_PLAYWRIGHT_MODULE` and `TRADING_BROWSER_EXECUTABLE` to existing local tools. Keep dependencies outside the public content. CPU sampling adjusts lightweight HTTP concurrency and postpones starting browser QA when system CPU is at or above 85%; this is best effort, not a system-wide limit.
-
-Run offline regression tests with:
+Run relevant offline regression tests after changing tooling:
 
 ```powershell
-python -B -m unittest discover -s bin/tests -p 'test_trading_release*.py'
-python -B -m unittest discover -s bin/tests -p 'test_trading_x*.py'
+python -X utf8 -B -m unittest discover -s bin/tests -p 'test_trading_release*.py'
+python -X utf8 -B -m unittest discover -s bin/tests -p 'test_trading_x*.py'
+node --check bin/trading_x_preview.mjs
 ```
 
-The reusable implementation is `trading_release.py`, `trading_release_remote.py`, and `trading_release_browser.mjs`, with optional `trading_x.py` and `trading_x_client.py`. Browser selectors target the established al-folio journal layout. Read `TRADING_REFLECTIONS.md` for editorial and formula conventions, not for every successful publishing step.
+The reusable website implementation is `trading_release.py`, `trading_release_remote.py` and `trading_release_browser.mjs`; image delivery is `trading_x_preview.mjs`, `trading_x_images.py` and `trading_x_client.py`, with `trading_x_auth.py` for exceptional reconnection. Read `TRADING_REFLECTIONS.md` for editorial and formula conventions.

@@ -396,46 +396,57 @@ necessary. A stored hash is content identity, not independent permission.
 
 ### X announcements (English default; connected locally)
 
-On November 28, 2026, the user confirmed `@Rexy69492164` and one English summary
-plus the canonical `https://rexy.levyquant.ai/` article link for each future
-article. Approval of that future draft
-covers website and X publication together, without another confirmation for the
-same version. OAuth connection succeeded on November 28, 2026, followed by
-successful independent identity and local vault checks. No posts have been sent;
-existing notes are not changed or posted retroactively. GitHub tracks the X
-tooling; OAuth and preferences remain machine-local. Synchronization and release
-evidence stay in private receipts. A later reconnect uses
-`bin/trading_x_client.py connect
---client-id PUBLIC_ID --account Rexy69492164 --redirect-uri
-http://127.0.0.1:8766/callback`: a public Native App with OAuth 2.0 PKCE and scopes
-`tweet.read tweet.write users.read offline.access`. Tokens live only in Windows
-Credential Manager. `status` reads local metadata; `check` verifies GET identity;
-`disconnect` removes local credentials, with app revocation done in official X
-settings. See [official OAuth documentation](https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code).
+The user confirmed `@Rexy69492164`, one English summary and a canonical
+`https://rexy.levyquant.ai/` article link per future article, unless another
+language is requested. Every new post includes images. Show the exact formatted
+copy, all images in sending order and the link before approval; changed content
+requires review again. Joint website/X approval covers only that full version.
+New image branding uses only `levyquant.ai`, without personal names; preserve
+historical approved packets unchanged.
 
-The general callback default stays `http://127.0.0.1:8765/callback`. An unrelated
-Python HTTP server on that port was preserved. The completed connection used
-`http://127.0.0.1:8766/callback`, matching the App setting and selected
-`--redirect-uri` exactly; retain that match for a later reconnect and do not stop
-other programs to reclaim the default port. The vault is machine-local.
+The tracked reusable path is `bin/trading_x_preview.mjs` →
+`bin/trading_x_images.py inspect|publish|reconcile`. Preview and inspect work
+offline with private manifests and ordered PNG hashes. The explicit approved
+hash and a completed verified website-release state are required to publish.
+For new articles, use website `plan --no-x`, publish/verify once, then send the
+approved image packet. Existing articles reuse saved website evidence. Normal
+sends reuse the existing Windows Credential Manager authorization and automatic
+refresh; no callback, repeated consent or repeated website QA is required.
+Uploads and inflight state are saved privately before POST. A global packet-hash
+index and publication lock prevent duplicates; confirmed receipts return their
+original links offline. Unknown results require reconciliation. Read-back checks
+author, exact expanded text/link, photo count and order. The legacy text-only
+hook is read-only and returns `needs_image_packet` for new posts. `verify` never
+posts and old plans receive no automatic backfill. Social failures remain
+separate from website success. The client checks actual upload bytes against the
+approved image hash before sending.
 
-`plan` automatically reads nonsecret local defaults from
-`../.work/trading-reflections/x-preferences.json`: enabled, account
-`Rexy69492164`, language `en`. This preference does not imply a connection.
-`--no-x` omits X for one batch; existing frozen plans are never retrofitted.
-Custom copy uses `--x-debrief` with private reviewed JSON. Exact account and text join the plan
-hash; one review confirmation covers those posts and the articles. Optional
-`bin/trading_x.py draft` generates description-plus-link copy. POST follows
-verified website publication only; `verify` never posts. Resume skips successful
-posts; uncertain sending requires `reconcile` to check owner and exact text,
-without a blind retry. X attention returns exit code 2 separately from website
-success. Full commands and the truthful, copyable App use case are in
-`bin/TRADING_RELEASE_QUICKSTART.md`: approved summaries/links of the user's own
-articles, identity verification and own-post reconciliation only; no replies,
-DMs, use of others' posts, or X data resale.
-[Pricing consulted on November 28, 2026](https://docs.x.com/x-api/getting-started/pricing)
-lists $0.20 per URL-containing post; the user controls credits and limits, and
-the worker does not buy credits or enable automatic recharge.
+Two approved English posts and the [Chinese QQQ/SPY three-image post](https://x.com/Rexy69492164/status/2126961670643683430)
+and [Chinese GEX/Max Pain two-image post](https://x.com/Rexy69492164/status/2126969362510729304)
+were sent on November 29, 2026. Both image posts were read back with their
+reviewed photo order. Private drafts, images, manifests and receipts stay outside
+the checkout; GitHub tracks only reusable code, tests and instructions.
+
+Exceptional reconnection uses `bin/trading_x_auth.py prepare|listen|exchange`;
+it never sends a post. The public Native App uses OAuth 2.0 PKCE and scopes
+`tweet.read tweet.write users.read offline.access media.write`, without a client
+secret. Tokens, actual granted scopes and recoverable pending PKCE state stay
+only in Windows Credential Manager. The helper defaults to
+`http://127.0.0.1:48731/callback`, with backups 48737/48749/48757; the user
+confirmed saving these in X Developer Console, not an independent API read-back.
+Verify the exclusive listener before opening authorization and preserve other
+programs. Local and saved URIs must match exactly. `reset-pending` clears only
+pending state; URI changes use matching `--redirect-uri` on prepare and
+listen/exchange. Pending state lasts up to 24 hours across process exit; fresh
+codes must still be exchanged immediately. Never save/log codes, full redirects
+or secrets. The previous 8766 URI remains compatible for recovery.
+
+Commands, packet schema and recovery are in `bin/TRADING_RELEASE_QUICKSTART.md`.
+Local preferences and legacy copy drafting remain compatible, but neither a hash
+nor a text plan grants approval. The worker never buys credits or enables
+automatic recharge. Consult [X OAuth documentation](https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code)
+and [API pricing](https://docs.x.com/x-api/getting-started/pricing) for current
+service details.
 
 Lévy Quant Trading System (`/projects/levyquant-trading/`, category Trading,
 importance 0, status "New · Paper trading") describes the open-source

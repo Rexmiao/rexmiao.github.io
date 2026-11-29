@@ -11,7 +11,6 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import trading_x as x
 import trading_release as release
-from trading_x_client import XClientError
 
 
 class DefaultPreferencesTests(unittest.TestCase):
@@ -65,6 +64,10 @@ class DebriefTests(unittest.TestCase):
 
     def publish(self):
         return x.publish(self.state, Path("private-state.json"), self.save, self.client)
+
+    def prepare_receipt(self, *posts):
+        self.state["x_debrief"] = {"sha256": x.fingerprint(self.state["plan"]["x_debrief"]),
+                                   "posts": copy.deepcopy(list(posts))}
 
     def test_generated_copy_reuses_bilingual_descriptions_and_canonical_urls(self):
         self.assertEqual(x.SITE, "https://rexy.levyquant.ai")
@@ -153,71 +156,98 @@ class DebriefTests(unittest.TestCase):
             self.state[field] = previous
         self.client.create_post.assert_not_called()
 
-    def test_verified_receipt_is_saved_before_one_post_and_resume_skips(self):
-        def post(text):
-            self.assertEqual(self.saved[-1]["phase"], "verified")
-            self.assertEqual(self.saved[-1]["x_debrief"]["posts"][0]["status"], "sending")
-            return {"id": "123"}
-        self.client.create_post.side_effect = post
-        self.assertEqual(self.publish()["status"], "posted")
-        self.assertEqual(self.publish()["status"], "posted")
-        self.client.create_post.assert_called_once()
-        self.client.whoami.assert_called_once()
+    def test_verified_text_only_plan_requires_images_without_connection_or_mutation(self):
+        previous = copy.deepcopy(self.state)
+        with mock.patch("trading_x_client.XClient") as factory:
+            result = x.publish(self.state, "private-state.json", mock.Mock(side_effect=AssertionError("must not save")))
+            factory.assert_not_called()
+        self.assertEqual(result, {"status": "needs_image_packet", "tool": "bin/trading_x_images.py"})
+        self.assertEqual(self.state, previous)
+        self.client.assert_not_called()
 
-    def test_wrong_account_and_connection_failure_stop_before_post(self):
-        self.client.whoami.return_value = {"id": "8", "username": "someone_else"}
-        self.assertEqual(self.publish()["status"], "needs_connection")
+    def test_incomplete_or_rejected_legacy_receipts_require_images_without_retry(self):
+        self.state["plan"]["x_debrief"] = x.draft(self.articles, "both")
+        for items in [[], [{"status": "pending"}], [{"status": "rejected", "error": "historical error"}],
+                      [{"status": "posted", "id": "123", "url": "https://x.com/Rexy69492164/status/123"}]]:
+            with self.subTest(items=items):
+                self.prepare_receipt(*items)
+                previous = copy.deepcopy(self.state)
+                self.assertEqual(self.publish()["status"], "needs_image_packet")
+                self.assertEqual(self.state, previous)
+        self.client.whoami.assert_not_called()
         self.client.create_post.assert_not_called()
-        self.assertEqual(self.state["phase"], "verified")
+        self.assertEqual(self.saved, [])
 
-    def test_timeout_is_uncertain_and_never_retried_on_resume(self):
-        self.client.create_post.side_effect = XClientError("private server secret", ambiguous=True)
-        self.assertEqual(self.publish()["status"], "needs_reconciliation")
-        self.assertEqual(self.publish()["status"], "needs_reconciliation")
-        self.client.create_post.assert_called_once()
-        self.assertNotIn("private server secret", json.dumps(self.saved))
-        self.assertEqual(self.state["phase"], "verified")
-
-    def test_rejection_keeps_website_verified_and_sanitizes_errors(self):
-        self.client.create_post.side_effect = XClientError("SECRET", status=403)
-        self.assertEqual(self.publish()["status"], "rejected")
-        self.assertEqual(self.state["phase"], "verified")
-        self.assertNotIn("SECRET", json.dumps(self.saved))
-
-    def test_crash_after_post_before_receipt_cannot_create_duplicate(self):
-        def crash(path, value):
-            if value["x_debrief"]["posts"][0]["status"] == "posted":
-                raise OSError("simulated disk error")
-            self.save(path, value)
-        with self.assertRaises(OSError):
-            x.publish(self.state, "private-state.json", crash, self.client)
-        self.state = self.saved[-1]
-        self.assertEqual(self.publish()["status"], "needs_reconciliation")
-        self.client.create_post.assert_called_once()
-
-    def test_crash_before_post_does_not_send(self):
-        with self.assertRaises(OSError):
-            x.publish(self.state, "private-state.json", mock.Mock(side_effect=OSError()), self.client)
+    def test_completed_legacy_receipt_returns_urls_offline_and_resume_skips(self):
+        url = "https://x.com/Rexy69492164/status/123"
+        self.prepare_receipt({"status": "posted", "id": "123", "url": url})
+        previous = copy.deepcopy(self.state)
+        with mock.patch("trading_x_client.XClient") as factory:
+            for _ in range(2):
+                self.assertEqual(self.publish(), {"status": "posted", "urls": [url]})
+            factory.assert_not_called()
+        self.client.whoami.assert_not_called()
         self.client.create_post.assert_not_called()
+        self.assertEqual(self.state, previous)
+        self.assertEqual(self.saved, [])
+
+    def test_legacy_uncertain_receipts_always_require_reconciliation_without_retry(self):
+        for status in ["sending", "unknown"]:
+            with self.subTest(status=status):
+                self.prepare_receipt({"status": status, "author_id": "7"})
+                previous = copy.deepcopy(self.state)
+                for _ in range(2):
+                    self.assertEqual(self.publish(), {"status": "needs_reconciliation", "post_index": 0})
+                self.assertEqual(self.state, previous)
+        self.client.whoami.assert_not_called()
+        self.client.create_post.assert_not_called()
+        self.assertEqual(self.saved, [])
+
+    def test_later_uncertain_receipt_is_not_hidden_by_an_earlier_pending_post(self):
+        self.state["plan"]["x_debrief"] = x.draft(self.articles, "both")
+        self.prepare_receipt({"status": "pending"}, {"status": "unknown", "author_id": "7"})
+        self.assertEqual(self.publish(), {"status": "needs_reconciliation", "post_index": 1})
+        self.client.whoami.assert_not_called()
+        self.client.create_post.assert_not_called()
+        self.assertEqual(self.saved, [])
+
+    def test_changed_receipt_hash_and_malformed_receipts_fail_without_side_effects(self):
+        receipts = [{"sha256": "changed", "posts": []},
+                    {"sha256": x.fingerprint(self.spec), "posts": "not a list"},
+                    {"sha256": x.fingerprint(self.spec), "posts": [None]},
+                    {"sha256": x.fingerprint(self.spec), "posts": [{"status": "posted"}]}]
+        for receipt in receipts:
+            with self.subTest(receipt=receipt):
+                self.state["x_debrief"] = receipt
+                previous = copy.deepcopy(self.state)
+                with self.assertRaises(ValueError):
+                    self.publish()
+                self.assertEqual(self.state, previous)
+        self.client.whoami.assert_not_called()
+        self.client.create_post.assert_not_called()
+        self.assertEqual(self.saved, [])
 
     def test_reconcile_requires_matching_author_and_expanded_exact_copy(self):
-        self.client.create_post.side_effect = TimeoutError()
-        self.publish()
+        self.prepare_receipt({"status": "unknown", "author_id": "7"})
         text = self.spec["posts"][0]["text"]
         url = x.SITE + self.articles[0]["route"]
         self.client.get_post.return_value = {"id": "123", "author_id": "7", "text": text.replace(url, "https://t.co/abc"),
                                             "entities": {"urls": [{"url": "https://t.co/abc", "expanded_url": url}]}}
         x.reconcile(self.state, 0, "123", self.client, self.save, "private-state.json")
         self.assertEqual(self.publish()["status"], "posted")
-        self.client.create_post.assert_called_once()
+        self.client.create_post.assert_not_called()
+        self.client.whoami.assert_called_once()
+        self.client.get_post.assert_called_once_with("123")
+        self.assertEqual(len(self.saved), 1)
 
     def test_reconcile_rejects_different_content_or_author(self):
-        self.client.create_post.side_effect = TimeoutError()
-        self.publish()
+        self.prepare_receipt({"status": "sending", "author_id": "7"})
         for actual in [{"author_id": "8", "text": self.spec["posts"][0]["text"]}, {"author_id": "7", "text": "different"}]:
             self.client.get_post.return_value = actual
             with self.assertRaises(ValueError):
                 x.reconcile(self.state, 0, "123", self.client, self.save, "private-state.json")
+        self.client.create_post.assert_not_called()
+        self.assertEqual(self.saved, [])
 
 
 if __name__ == "__main__":

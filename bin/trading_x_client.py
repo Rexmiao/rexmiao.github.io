@@ -17,8 +17,10 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import math
 import os
+from pathlib import Path
 import re
 import secrets
+import socket
 import time
 import urllib.error
 import urllib.parse
@@ -29,6 +31,13 @@ ACCOUNT = "Rexy69492164"
 API = "https://api.x.com/2"
 REDIRECT = "http://127.0.0.1:8765/callback"
 SCOPES = "tweet.read tweet.write users.read offline.access"
+MEDIA_SCOPES = SCOPES + " media.write"
+PNG_LIMIT = 5 * 1024 * 1024
+
+
+def known_scopes(value):
+    """Expose only recognized public scope names, never arbitrary vault metadata."""
+    return sorted(set(value.split()) & set(MEDIA_SCOPES.split())) if isinstance(value, str) else []
 
 
 class XClientError(RuntimeError):
@@ -142,7 +151,9 @@ class XClient:
             expiry = None
         return {"connected": isinstance(value.get("account"), str) and value["account"].lower() == self.account.lower(),
                 "account": self.account, "vault_available": True,
-                "expires_utc": expiry, "refresh_available": bool(value.get("refresh_token"))}
+                "expires_utc": expiry, "refresh_available": bool(value.get("refresh_token")),
+                "scopes": known_scopes(value.get("scopes")),
+                "media_write": "media.write" in known_scopes(value.get("scopes"))}
 
     def _http(self, method, path, *, token=None, payload=None, form=False, write=False):
         headers = {"Accept": "application/json", "User-Agent": "TradingReflections-X/1"}
@@ -197,7 +208,7 @@ class XClient:
             self.vault.write(value)  # Persist rotation before using the new token.
         return value["access_token"]
 
-    def _tokens(self, response, previous):
+    def _tokens(self, response, previous, *, required_scopes=None):
         try:
             access = response["access_token"]
             refresh = response.get("refresh_token", previous.get("refresh_token"))
@@ -207,10 +218,17 @@ class XClient:
                 raise ValueError()
             if response.get("token_type", "bearer").lower() != "bearer":
                 raise ValueError()
-            granted = response.get("scope")
-            if granted is not None and not set(SCOPES.split()).issubset(str(granted).split()):
+            required = required_scopes or previous.get("required_scopes", SCOPES)
+            if not isinstance(required, str) or not set(SCOPES.split()).issubset(required.split()):
                 raise ValueError()
-            return {**previous, "access_token": access, "refresh_token": refresh, "expires_utc": self.now() + expires}
+            granted = response.get("scope", previous.get("scopes"))
+            if granted is not None and (not isinstance(granted, str) or not set(required.split()).issubset(granted.split())):
+                raise ValueError()
+            if "media.write" in required.split() and (not isinstance(granted, str) or "media.write" not in granted.split()):
+                raise ValueError()
+            return {**previous, "access_token": access, "refresh_token": refresh, "expires_utc": self.now() + expires,
+                    "scopes": " ".join(known_scopes(granted)) if granted is not None else None,
+                    "required_scopes": required}
         except (KeyError, TypeError, ValueError, AttributeError):
             raise XClientError("X did not return the required authorization; reconnect with the required scopes") from None
 
@@ -231,12 +249,49 @@ class XClient:
         self._identity = identity
         return dict(identity)
 
-    def create_post(self, text):
-        if not isinstance(text, str) or not text.strip() or len(text) > 65536:
-            raise XClientError("Specify a nonempty reviewed X debrief")
+    def upload_image(self, path, expected_sha256=None):
+        """Upload a reviewed PNG using X v2; return its media ID, not a post ID.
+
+        https://docs.x.com/x-api/media/upload-media documents base64 JSON and media.write.
+        """
+        try:
+            with Path(path).open("rb") as source:
+                image = source.read(PNG_LIMIT + 1)
+        except (OSError, TypeError, ValueError):
+            raise XClientError("The reviewed PNG could not be read") from None
+        if not image.startswith(b"\x89PNG\r\n\x1a\n") or len(image) > PNG_LIMIT:
+            raise XClientError("Use a reviewed PNG image of at most 5 MB")
+        if expected_sha256 is not None and (not isinstance(expected_sha256, str)
+                or not re.fullmatch(r"[a-f0-9]{64}", expected_sha256)
+                or not hmac.compare_digest(hashlib.sha256(image).hexdigest(), expected_sha256)):
+            raise XClientError("The PNG bytes changed after the full image preview was approved")
+        if "media.write" not in known_scopes(self._stored().get("scopes")):
+            raise XClientError("Image upload needs media.write; reconnect once with connect --media")
         if self._identity is None:
             self.whoami()
-        response = self._http("POST", "/tweets", token=self._token(), payload={"text": text}, write=True).get("data", {})
+        token = self._token()
+        response = self._http("POST", "/media/upload", token=token,
+                              payload={"media": base64.b64encode(image).decode("ascii"),
+                                       "media_category": "tweet_image"}, write=True).get("data", {})
+        if (not isinstance(response, dict) or not re.fullmatch(r"\d{1,25}", str(response.get("id", "")))
+                or not isinstance(response.get("processing_info", {}), dict)
+                or response.get("processing_info", {}).get("state", "succeeded") != "succeeded"):
+            raise XClientError("X did not confirm a ready uploaded image; no post was created", ambiguous=True)
+        return str(response["id"])
+
+    def create_post(self, text, media_ids=None):
+        if not isinstance(text, str) or not text.strip() or len(text) > 65536:
+            raise XClientError("Specify a nonempty reviewed X debrief")
+        payload = {"text": text}
+        if media_ids is not None:
+            if (not isinstance(media_ids, (list, tuple)) or not 1 <= len(media_ids) <= 4
+                    or any(not isinstance(item, str) or not re.fullmatch(r"\d{1,25}", item) for item in media_ids)
+                    or len(set(media_ids)) != len(media_ids)):
+                raise XClientError("Specify one to four distinct uploaded media IDs in reviewed order")
+            payload["media"] = {"media_ids": list(media_ids)}
+        if self._identity is None:
+            self.whoami()
+        response = self._http("POST", "/tweets", token=self._token(), payload=payload, write=True).get("data", {})
         if (not isinstance(response, dict) or not re.fullmatch(r"\d{1,25}", str(response.get("id", "")))
                 or not isinstance(response.get("text"), str)):
             raise XClientError("X did not confirm the new post; reconcile before retrying", ambiguous=True)
@@ -252,15 +307,16 @@ class XClient:
             raise XClientError("The X post does not match the authenticated author or requested ID")
         return {key: value.get(key, {}) for key in ["id", "text", "author_id", "entities"]}
 
-    def connect(self, client_id, *, browser=None, callback=None, redirect_uri=REDIRECT):
+    def connect(self, client_id, *, browser=None, callback=None, redirect_uri=REDIRECT, media=False):
         if not isinstance(client_id, str) or not re.fullmatch(r"[A-Za-z0-9._~+/=:-]{8,512}", client_id):
             raise XClientError("Specify the public client ID of an X Native App")
         redirect_port(redirect_uri)
         verifier = secrets.token_urlsafe(64)
         state = secrets.token_urlsafe(32)
         challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode("ascii")).digest()).rstrip(b"=").decode("ascii")
+        scopes = MEDIA_SCOPES if media else SCOPES
         url = "https://x.com/i/oauth2/authorize?" + urllib.parse.urlencode(
-            {"response_type": "code", "client_id": client_id, "redirect_uri": redirect_uri, "scope": SCOPES,
+            {"response_type": "code", "client_id": client_id, "redirect_uri": redirect_uri, "scope": scopes,
              "state": state, "code_challenge": challenge, "code_challenge_method": "S256"})
         listener = callback or receive_callback
         arguments = {} if redirect_uri == REDIRECT else {"redirect_uri": redirect_uri}
@@ -268,7 +324,7 @@ class XClient:
         response = self._http("POST", "/oauth2/token", form=True,
                               payload={"grant_type": "authorization_code", "code": code, "client_id": client_id,
                                        "redirect_uri": redirect_uri, "code_verifier": verifier})
-        value = self._tokens(response, {"account": self.account, "client_id": client_id})
+        value = self._tokens(response, {"account": self.account, "client_id": client_id}, required_scopes=scopes)
         identity = self._me(value["access_token"])
         value["user_id"] = identity["id"]
         self.vault.write(value)
@@ -292,6 +348,17 @@ def callback_values(path, expected_state):
     return {"code": codes[0]}
 
 
+class CallbackHTTPServer(HTTPServer):
+    """Own the loopback callback socket exclusively before opening OAuth."""
+    allow_reuse_address = False
+    allow_reuse_port = False
+
+    def server_bind(self):
+        if os.name == "nt":
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def receive_callback(url, state, browser, redirect_uri=REDIRECT):
     port = redirect_port(redirect_uri)
     result = {}
@@ -303,6 +370,13 @@ def receive_callback(url, state, browser, redirect_uri=REDIRECT):
 
         def do_GET(self):
             valid_host = self.headers.get("Host") == "127.0.0.1:" + str(port)
+            if valid_host and self.path == "/authorize":
+                self.send_response(302)
+                self.send_header("Location", url)
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Referrer-Policy", "no-referrer")
+                self.end_headers()
+                return
             value = callback_values(self.path, state) if valid_host else None
             if value is not None:
                 result.update(value)
@@ -313,15 +387,16 @@ def receive_callback(url, state, browser, redirect_uri=REDIRECT):
             self.end_headers()
             self.wfile.write(b"Authorization received. Return to Codex." if value is not None else b"Invalid callback.")
     try:
-        with HTTPServer(("127.0.0.1", port), Handler) as server:
+        with CallbackHTTPServer(("127.0.0.1", port), Handler) as server:
             server.timeout = 1
             if browser(url) is False:
                 raise XClientError("The authorization browser could not be opened")
-            deadline = time.monotonic() + 300
+            deadline = time.monotonic() + 900
             while not result and time.monotonic() < deadline:
                 server.handle_request()
     except OSError:
-        raise XClientError("The local X authorization callback could not start on port " + str(port)) from None
+        raise XClientError("The local X callback could not exclusively bind port " + str(port)
+                           + "; it may be occupied. Use an available port registered in the X App") from None
     if result.get("denied"):
         raise XClientError("X authorization was declined")
     if "code" not in result:
@@ -338,11 +413,15 @@ def main(argv=None):
         if name == "connect":
             sub.add_argument("--client-id", required=True)
             sub.add_argument("--redirect-uri", default=REDIRECT)
+            sub.add_argument("--media", action="store_true", help="Request media.write for approved image posts")
     args = parser.parse_args(argv)
     try:
         client = XClient(args.account)
         if args.command == "connect":
-            result = client.connect(args.client_id, redirect_uri=args.redirect_uri)
+            options = {"redirect_uri": args.redirect_uri}
+            if args.media:
+                options["media"] = True
+            result = client.connect(args.client_id, **options)
         elif args.command == "check":
             result = {"connected": True, **client.whoami()}
         elif args.command == "disconnect":

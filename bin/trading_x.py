@@ -79,8 +79,7 @@ def fingerprint(value):
 
 
 def publish(state, state_path, save, client=None):
-    """Website stays verified even when X needs attention. Never blindly resend."""
-    from trading_x_client import XClient
+    """Read legacy receipts only; every new publication needs an image packet."""
     spec = state["plan"].get("x_debrief")
     if spec is None:
         return {"status": "disabled"}
@@ -89,44 +88,22 @@ def publish(state, state_path, save, client=None):
             or state.get("browser", {}).get("success") is not True):
         raise ValueError("X requires a verified website publication")
     digest = fingerprint(spec)
-    receipt = state.setdefault("x_debrief", {"sha256": digest, "posts": []})
+    receipt = state.get("x_debrief")
+    if receipt is None:
+        return {"status": "needs_image_packet", "tool": "bin/trading_x_images.py"}
     if receipt.get("sha256") != digest:
         raise ValueError("The approved X debrief changed")
-    for index, post in enumerate(spec["posts"]):
-        if index == len(receipt["posts"]):
-            receipt["posts"].append({"status": "pending"})
-        item = receipt["posts"][index]
-        if item["status"] == "posted":
-            continue
-        if item["status"] in {"sending", "unknown"}:
+    posts = receipt.get("posts")
+    if not isinstance(posts, list) or len(posts) > len(spec["posts"]) or any(not isinstance(item, dict) for item in posts):
+        raise ValueError("Invalid X publication receipt")
+    for index, item in enumerate(posts):
+        if item.get("status") in {"sending", "unknown"}:
             return {"status": "needs_reconciliation", "post_index": index}
-        try:
-            client = client or XClient(spec["account"])
-            identity = client.whoami()
-            if identity.get("username", "").casefold() != spec["account"].casefold():
-                raise ValueError("Wrong X account")
-        except Exception:
-            item.update(status="pending", error="X authorization/account check needs attention")
-            save(state_path, state)
-            return {"status": "needs_connection", "post_index": index}
-        item.clear()
-        item.update(status="sending", author_id=identity["id"])
-        save(state_path, state)  # durable before any POST; crash here cannot duplicate
-        try:
-            result = client.create_post(post["text"])
-            post_id = result.get("id", "")
-            if not re.fullmatch(r"[0-9]+", post_id):
-                raise RuntimeError("Uncertain X result")
-        except Exception as error:
-            from trading_x_client import XClientError
-            definite = isinstance(error, XClientError) and not error.ambiguous
-            item.update(status="rejected" if definite else "unknown", error="X rejected the request" if definite else "X result uncertain; reconcile before retrying")
-            save(state_path, state)
-            return {"status": "rejected" if definite else "needs_reconciliation", "post_index": index}
-        item.update(status="posted", id=post_id, url=f"https://x.com/{spec['account']}/status/{post_id}")
-        item.pop("error", None)
-        save(state_path, state)
-    return {"status": "posted", "urls": [item["url"] for item in receipt["posts"]]}
+    if len(posts) == len(spec["posts"]) and all(item.get("status") == "posted" for item in posts):
+        if any(not isinstance(item.get("url"), str) or not item["url"] for item in posts):
+            raise ValueError("Invalid X publication receipt")
+        return {"status": "posted", "urls": [item["url"] for item in posts]}
+    return {"status": "needs_image_packet", "tool": "bin/trading_x_images.py"}
 
 
 def reconcile(state, index, post_id, client, save, state_path):
