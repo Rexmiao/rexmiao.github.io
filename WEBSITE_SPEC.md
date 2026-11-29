@@ -282,7 +282,10 @@ are short `inline: true` paragraphs with links, not separate pages. When one day
 has several updates, split them into several entries with the same date and
 different times (later time sorts first); 2026-11-28 has four: the Trading System
 release (status line verbatim), the new domains, the Daily Briefing project, and
-reflections and app updates. Every claim must be backed by a commit or release
+reflections and app updates. The user may ask for one combined entry instead:
+2026-11-29 is a single sentence (`_news/updates-2026-11-29.md`) linking the two
+new Trading Reflections, the Research Desk launch, and the new Lévy Quant hub
+sections (user, 2026-11-29). Every claim must be backed by a commit or release
 made that day. The archive covers the CV's seven conference and symposium records from 2018 to 2026,
 including the CWRU SURES presentations, Swiss Society of Pathology abstract,
 three Penn Pendergrass posters, and the 2024 and 2026 ISFTD posters. The 2024
