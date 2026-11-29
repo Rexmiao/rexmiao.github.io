@@ -442,6 +442,22 @@ page. Reflection display formulas now scroll inside their own bounded
 `mjx-container`. A narrowly scoped, preserved PurgeCSS comment retains that
 rule because MathJax creates its elements after static content scanning.
 
+### Approved reflection on November 29, 2026
+
+The user approved the bilingual entry _How I Read the Tech Pullback: A Bottoming
+Thesis Needs an Entry Signal_ at
+`/projects/trading-reflections/2026-11-29-market-bottom-confirmation/`, with four
+original PNG assets (two charts, each in English and Chinese) under
+`assets/img/trading-reflections/2026-11-29/`. It attributes the starting framework
+to Mark Newton's November 24 TheStreet interview, then separates the author's
+interpretation, historical-statistics limits, entry confirmation and instrument
+choice. Sector returns are the November 24 USD MTD total-return snapshot;
+SPX daily closes end November 27. Nvidia's pending Q3 Form 10-Q is explicitly
+dated to the November 29, 09:12 ET SEC-record check, with the earnings release
+distinguished from the formal filing. Figures show no forecast path and are
+branded only `levyquant.ai`. Research snapshots and review material stay private.
+Website publication is approved; X requires a separate full-image-packet review.
+
 ### Reusable approved-publication worker
 
 `bin/TRADING_RELEASE_QUICKSTART.md` is the routine publishing entry point.
