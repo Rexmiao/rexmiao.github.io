@@ -84,11 +84,15 @@ _Observation windows, not a price forecast. Contractual conditions, later disclo
 
 I would use a cash reserve, staged entries and a shared risk budget to make the scenario tradable. The **20% cash idea is a planning example**, not a disclosure of my current allocation or a universal optimum.
 
+<aside class="reflection-intuition" markdown="1">
+
 1. **Before adding exposure, record the available cash and overlapping risk.** Several leveraged AI positions or QQQ and SPY puts can express much of the same idea.
 2. **Treat 7,800 and 6,900 as observation regions.** A failed recovery with weaker participation could lead me to review the most volatile positions. Neither number is an automatic trade or a guaranteed floor.
 3. **Give each staged entry its own conditions.** Splitting a purchase into three does not fix a deteriorating thesis. I need a reason to enter, a loss budget and a reason to exit for each trade.
 4. **Reassess the funding mechanism.** Persistent cash generation and executed buybacks could offset the supply concern; financing stress, weaker demand or delayed monetization could worsen it. The second half gets easier only if the evidence improves.
 5. **Keep the long-term view separate from the instrument.** An annual equity thesis cannot supply the timing or expiry choice for a short-dated option. This connects with my [Kelly sizing reflection](https://rexy.levyquant.ai/projects/trading-reflections/2026-11-29-kelly-position-sizing/).
+
+</aside>
 
 The arithmetic in the original example is useful: a price of 7,020 is about **1.7% above 6,900** and **10% below 7,800**, before costs. A lower entry can leave more room, but the example does not prove I can buy the low or endure the path. My cash reserve must work together with position limits and exit conditions.
 
@@ -173,11 +177,15 @@ _这里画的是观察窗口，不是价格预测路径。合同条件、后续�
 
 我会用现金余量、分批入场和共用风险预算，让这个情景变得可执行。**约 20% 现金只是计划示例**，不是我当前持仓的披露，也不是适用于每个人的最优比例。
 
+<aside class="reflection-intuition" markdown="1">
+
 1. **加仓前先记录现金和重叠风险。**几只高杠杆 AI 股票，或同时持有 QQQ 与 SPY Put，可能表达了很大程度相同的判断。
 2. **把 7,800 和 6,900 当观察区域。**反弹失败并伴随参与面变弱时，我会优先审视最波动的仓位；两个点位都不是自动交易指令，也不是保证有效的底。
 3. **每一批买入都写独立条件。**分三次买，并不能修复已经变差的逻辑。每笔仍要有入场依据、亏损预算和退出条件。
 4. **反复核对资金机制。**现金生成持续改善、回购实际执行，可能缓冲供给担忧；融资压力、需求走弱或变现推迟，则可能放大压力。下半年是否容易，要等证据改善。
 5. **把长期观点与交易工具分开。**年度看多不能替短期期权决定入场和到期日。这也接上我之前的[凯利仓位反思](https://rexy.levyquant.ai/projects/trading-reflections/2026-11-29-kelly-position-sizing/)。
+
+</aside>
 
 原笔记中的算术很有启发：同样到 7,020，较 6,900 买入约高 **1.7%**，较 7,800 买入则低 **10%**，都未计费用。较低的成本可以留下余量，但这不能证明我一定买得到低点，或一定拿得住过程。现金还需要和仓位上限、退出条件一起使用。
 
