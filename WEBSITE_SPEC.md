@@ -2,7 +2,7 @@
 
 [简体中文](WEBSITE_SPEC.zh-CN.md) | **English**
 
-Updated: 2026-11-28.
+Updated: 2026-11-30.
 
 ## Website and deployment
 
@@ -296,6 +296,16 @@ with only month-level precision. The date in their front matter sorts the
 entry by month. The American Journal of Artificial Intelligence reviewer
 appointment is listed on November 24, 2026, with a term through November 24,
 2029, and a link to the publisher's public reviewer roster.
+
+The 2026-11-30 Treasury and Credit Conditions update
+(`_news/treasury-credit-research-2026-11-30.md`) is one short English inline
+announcement, following the existing News style, linking to the [Research Desk note](https://research.levyquant.ai/?note=us-rates-credit-2026-11-30).
+The full 2Y/10Y Treasury yield, term-spread and high-yield credit-spread analysis,
+including its conditional implications for equities and a reusable analysis skill,
+belongs in the Research Desk. The homepage carries only this summary link, without
+point-in-time figures, private positions or trade instructions. Publish the News
+entry only after the exact bilingual research has been reviewed and the destination
+has been verified live.
 
 Past honors also appear as News (user, 2026-11-29), one inline entry each, with
 `date_label` set to the year only, because only years are known; `date` only sorts
