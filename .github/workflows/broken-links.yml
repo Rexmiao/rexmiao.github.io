@@ -85,9 +85,11 @@ jobs:
 
       - name: Link Checker 🔗
         uses: lycheeverse/lychee-action@v1.9.0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         with:
           fail: true
           # Rendered local links are checked by broken-links-site.yml.
           # Retries and a longer timeout absorb transient GitHub 503s and slow
           # overseas hosts; a link that keeps failing still fails the check.
-          args: --scheme http --scheme https --max-retries 4 --retry-wait-time 5 --timeout 40 --verbose --no-progress ${{ steps.sources.outputs.args }}
+          args: --scheme http --scheme https --max-concurrency 4 --max-retries 4 --retry-wait-time 5 --timeout 40 --verbose --no-progress ${{ steps.sources.outputs.args }}
