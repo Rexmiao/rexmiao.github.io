@@ -763,3 +763,7 @@ The reviewed bilingual entry at `/projects/trading-reflections/2026-11-30-2027-e
 The November 30 equity-supply entry groups its five positioning and revision rules inside the existing themed reflection callout in both languages, as requested during live review. The approved X text, images and order remain unchanged.
 
 The source link checker retains its complete published-file coverage and fail-on-error policy. It limits simultaneous requests to four and explicitly supplies the existing contents-read-only GitHub workflow token, avoiding the pinned action token-input mismatch and reducing burst-related external failures. It does not accept failed HTTP statuses or skip old links.
+
+### November 30 Howard Marks reflection
+
+The approved bilingual entry `/projects/trading-reflections/2026-11-30-howard-marks-ai-risk-and-uncertainty/` presents the author's interpretation of Howard Marks' dated CNBC interview and Oaktree memos, separating price, technology, business economics and investment decisions. It distinguishes the global AI-related issuance figure from an index weight, retains conditional financing and instrument analysis, and does not claim new trades. Four approved PNGs provide the three-question framework and proposed risk checklist in English and Chinese, with LÉVY QUANT / levyquant.ai branding. Raw source notes and draft receipts remain private. Publish this article and its images first, verify the website, then show the complete Chinese two-image X preview; X requires a separate subsequent confirmation.
