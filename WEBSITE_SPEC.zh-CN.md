@@ -220,4 +220,4 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 
 ### 12月1日News：11月30日期权合并复盘
 
-新增 `_news/options-execution-and-0dte-math-2026-12-01.md` 一条有明确日期的inline动态，直接链接已发布的合并复盘。保留现有News表格，英文后接中文对应短句，不新增语言界面或布局；概括逐笔记录、两种资金口径、完整数学与首轮研究，不声称期权策略优势已经验证。同一条动态出现在首页最近五条及 `/news/` 全部列表，保留旧News与文章。
+首页及 `/news/` 的News动态今后只用英文。`_news/options-execution-and-0dte-math-2026-12-01.md` 保留原英文正文、日期和已上线文章的直接链接，删除中文对应段、`title_zh` 及多余语言标签，不新增语言界面或布局。摘要仍概括逐笔记录、两种资金口径、完整数学与首轮研究，不声称期权策略优势已经验证；保留旧News与文章内容。
