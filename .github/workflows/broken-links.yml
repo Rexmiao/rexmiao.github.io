@@ -84,13 +84,19 @@ jobs:
           RUBY
 
       - name: Link Checker 🔗
-        uses: lycheeverse/lychee-action@v2.2.0
+        uses: lycheeverse/lychee-action@v1.9.0
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
-          lycheeVersion: v0.18.1
-          fail: true
+          lycheeVersion: 0.14.0
+          fail: false
           # Rendered local links are checked by broken-links-site.yml.
-          # Retries and a longer timeout absorb transient GitHub 503s and slow
-          # overseas hosts; a link that keeps failing still fails the check.
-          args: --scheme http --scheme https --max-concurrency 4 --max-retries 4 --retry-wait-time 5 --timeout 40 --verbose --no-progress ${{ steps.sources.outputs.args }}
+          # The mandatory gate below retries whole scans because lychee0.14
+          # does not retry HTTP503 itself; persistent failures still fail CI.
+          args: --scheme http --scheme https --max-concurrency 2 --max-retries 4 --retry-wait-time 5 --timeout 40 --verbose --no-progress ${{ steps.sources.outputs.args }}
+
+      - name: Verify source-link scan result
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 bin/retry_source_links.py --initial-exit-code "${lychee_exit_code:?Initial link-check result is missing}" ${{ steps.sources.outputs.args }}
