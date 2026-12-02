@@ -221,3 +221,7 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 ### 12月1日News：11月30日期权合并复盘
 
 首页及 `/news/` 的News动态今后只用英文。`_news/options-execution-and-0dte-math-2026-12-01.md` 保留原英文正文、日期和已上线文章的直接链接，删除中文对应段、`title_zh` 及多余语言标签，不新增语言界面或布局。摘要仍概括逐笔记录、两种资金口径、完整数学与首轮研究，不声称期权策略优势已经验证；保留旧News与文章内容。
+
+### 12月2日News：12月1日到期分组期权复盘
+
+新增 `_news/options-review-by-expiry-2026-12-02.md` 一条仅英文的inline News，直接链接 `/projects/trading-reflections/2026-12-01-options-review-by-expiry/`。摘要保留按到期日分组的完整账本、盈利与亏损、图示峰值净权利金成本；QQQ开盘时段0DTE Put波段仅作为作者有条件的研究重点，不声称策略已验证，不补造未记录的入场动机。保留首页和 `/news/` 现有布局、旧动态与文章；此动态与获批复盘一同或之后发布，本次不含X。 用户已明确确认$2–$3指每股期权权利金（标准每张约$200–$300），行权价另记。双语正文各保留四个展示公式/直观解释及两张配图，已确认逐笔数据与亏损均不变。
