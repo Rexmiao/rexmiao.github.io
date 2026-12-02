@@ -84,10 +84,11 @@ jobs:
           RUBY
 
       - name: Link Checker 🔗
-        uses: lycheeverse/lychee-action@v1.9.0
+        uses: lycheeverse/lychee-action@v2.2.0
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
+          lycheeVersion: v0.18.1
           fail: true
           # Rendered local links are checked by broken-links-site.yml.
           # Retries and a longer timeout absorb transient GitHub 503s and slow
