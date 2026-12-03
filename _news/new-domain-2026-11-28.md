@@ -6,4 +6,4 @@ inline: true
 related_posts: false
 ---
 
-My site moved to [rexy.levyquant.ai](https://rexy.levyquant.ai/), and old `rexmiao.github.io` links redirect automatically. The project demos moved too: the [Lévy Volatility Lab](https://volatility.levyquant.ai/) and [Alpha Lab](https://alphalab.levyquant.ai/).
+My site moved to [rexy.levyquant.ai](/), and old `rexmiao.github.io` links redirect automatically. The project demos moved too: the [Lévy Volatility Lab](https://volatility.levyquant.ai/) and [Alpha Lab](https://alphalab.levyquant.ai/).

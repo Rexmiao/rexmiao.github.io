@@ -184,6 +184,32 @@ class ReleaseBoundaryTests(unittest.TestCase):
                 self.assertNotEqual(baseline, self.plan()["sha256"])
                 path.write_bytes(previous)
 
+    def test_news_plan_accepts_not_yet_deployed_article_and_rejects_absolute_url(self):
+        news = self.repo / "_news" / "review.md"
+        news.parent.mkdir()
+        route = "/projects/trading-reflections/2026-11-27-method/"
+        news.write_text(f"[Review]({route})\n", encoding="utf-8", newline="\n")
+        plan = release.create_plan(self.manifest_path, ["_news/review.md"], repo=self.repo)
+        self.assertEqual(plan["support_files"][0]["target"], "_news/review.md")
+        self.assertFalse((self.repo / "_trading_reflections").exists())
+        news.write_text(f"[Review]({release.SITE}{route})\n", encoding="utf-8", newline="\n")
+        with self.assertRaisesRegex(ValueError, "root-relative"):
+            release.create_plan(self.manifest_path, ["_news/review.md"], repo=self.repo)
+
+    def test_prepare_rechecks_news_before_writing_any_article_or_asset(self):
+        # Simulate a frozen legacy plan: it has valid hashes but predates the gate.
+        plan = self.plan()
+        news = self.repo / "_news" / "review.md"
+        news.parent.mkdir()
+        news.write_text("[Review](/projects/trading-reflections/2026-11-27-missing/)\n",
+                        encoding="utf-8", newline="\n")
+        plan["support_files"].append({"target": "_news/review.md", "sha256": release.sha(news)})
+        plan["sha256"] = release.payload_hash(plan)
+        with self.assertRaisesRegex(ValueError, "neither planned nor published"):
+            release.prepare(plan, repo=self.repo)
+        self.assertFalse((self.repo / "_trading_reflections").exists())
+        self.assertFalse((self.repo / "assets").exists())
+
     def test_manifest_hash_mismatch_and_unlisted_article_image_are_rejected(self):
         self.manifest["assets"][0]["sha256"] = "0" * 64
         with self.assertRaises(ValueError):

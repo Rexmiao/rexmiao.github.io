@@ -496,6 +496,8 @@ Website publication is approved; X requires a separate full-image-packet review.
 
 ### Reusable approved-publication worker
 
+News uses root-relative links for the personal site's current and former hosts; X retains full canonical article URLs. `bin/news_preflight.py` validates selected News in release planning and again before public writes, allowing only planned or Git-HEAD-published Reflection targets. All News is checked offline in Deploy site, and generated local targets must exist and be nonempty before deployment. Focused offline link and release regressions are mandatory there, including script-only changes. Keep external-source and exact-commit compiled-site link checks intact; never rely on a not-yet-deployed new article's live URL as the pre-publication test. Only the related source files are committed, with other work and existing X receipts preserved.
+
 `bin/TRADING_RELEASE_QUICKSTART.md` is the routine publishing entry point.
 `python bin/trading_release.py plan|publish|resume|verify` generalizes the release:
 discover selected images, freeze approved content hashes, prepare UTF-8/LF

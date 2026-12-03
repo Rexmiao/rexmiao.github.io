@@ -22,6 +22,26 @@ Repeat `--draft` for multiple articles. Referenced website images are discovered
 
 Only `published_and_verified` establishes a new website publication. `previously_verified` reuses a completed receipt. X failures are reported separately and do not undo a verified website. `verify` is read-only and is only needed for a fresh website check.
 
+## News links and checks before publication
+
+News stays English only. Link to this site's articles with root-relative paths, for example `[Reflection](/projects/trading-reflections/2026-12-02-two-667-call-trades-and-execution-quality/)`. The existing literal-path `relative_url` Liquid filter is also supported. Keep full canonical `https://rexy.levyquant.ai/…` links in X copy; other sites keep their external URLs.
+
+Include an authorized News file explicitly with `--support-file '_news/<name>.md'` in the article's `plan --no-x` command. Planning and preparation both check selected News before writing any article or image: a Reflection link must resolve to a selected article or a published article in Git HEAD. An unrelated draft in the worktree cannot satisfy it. Absolute links to this site's current or former host, page-relative paths and missing Reflection targets stop the release. Fix the source and create a fresh plan; never edit a frozen plan or reuse its old approval hash after changing content.
+
+GitHub's Deploy site workflow runs offline regression tests and checks all News source links before building. After Jekyll builds, it checks that every local News target exists and is nonempty in `_site` **before** deploying. The existing source checker continues to check external URLs; the exact-commit compiled-site checker still checks local links. New article links therefore do not depend on a previous deployment already serving them. Do not bypass a failed check, exclude a new article URL or accept 404 as success.
+
+For a local source-only check and the focused regression suite:
+
+```powershell
+python -X utf8 -B bin/news_preflight.py
+python -X utf8 -B -m unittest discover -s bin/tests -p 'test_news_preflight.py'
+python -X utf8 -B -m unittest discover -s bin/tests -p 'test_trading_release*.py'
+# When a local Jekyll build already exists:
+python -X utf8 -B bin/news_preflight.py --site-dir _site
+```
+
+Wait for the same source commit's required checks and Pages deployment, then verify the live News anchor and its article target. A source commit or successful Jekyll build alone is insufficient. Reuse `resume` after interruption and confirmed X receipts after a send; repairing website tooling never implies reposting an announcement.
+
 ## Review and publish an X image packet
 
 Put `review-manifest.json` and its one to four PNG images in a private packet directory. Each image must be at most 5 MiB. New graphic branding is **`levyquant.ai` only**, without personal names; article links remain on `rexy.levyquant.ai`. Preserve historical approved packets unchanged. A short community line such as “Lévy Quant 量化社区｜交流研究与复盘。” is included only as part of the reviewed copy.

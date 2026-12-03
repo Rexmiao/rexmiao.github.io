@@ -12,6 +12,10 @@ on:
       - "**.liquid"
       - "**/*.md"
       - "**.yml"
+      - "bin/news_preflight.py"
+      - "bin/trading_release*.py"
+      - "bin/tests/test_news_preflight.py"
+      - "bin/tests/test_trading_release*.py"
       - "!.github/workflows/axe.yml"
       - "!.github/workflows/broken-links.yml"
       - "!.github/workflows/deploy-docker-tag.yml"
@@ -36,6 +40,10 @@ on:
       - "**.liquid"
       - "**/*.md"
       - "**.yml"
+      - "bin/news_preflight.py"
+      - "bin/trading_release*.py"
+      - "bin/tests/test_news_preflight.py"
+      - "bin/tests/test_trading_release*.py"
       - "!.github/workflows/axe.yml"
       - "!.github/workflows/broken-links.yml"
       - "!.github/workflows/deploy-docker-tag.yml"
@@ -61,6 +69,12 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
+      - name: Offline release regression tests
+        run: |
+          python3 -B -m unittest discover -s bin/tests -p 'test_news_preflight.py'
+          python3 -B -m unittest discover -s bin/tests -p 'test_trading_release*.py'
+      - name: News source preflight
+        run: python3 -B bin/news_preflight.py
       - name: Install ImageMagick
         run: |
           sudo apt-get update
@@ -93,6 +107,8 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: News generated-target preflight
+        run: python3 -B bin/news_preflight.py --site-dir _site
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

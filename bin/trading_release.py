@@ -24,6 +24,7 @@ import urllib.error
 import urllib.request
 
 from trading_release_remote import GitHubRemote
+from news_preflight import check_news_links
 
 REPO = Path(__file__).resolve().parent.parent
 REPOSITORY = "Rexmiao/rexmiao.github.io"
@@ -223,6 +224,9 @@ def create_plan(manifest_path, support_files=(), repo=REPO, x_debrief=None, x_la
             raise ValueError("Every article image must be in the selected asset manifest")
     for key in ["articles", "assets", "support_files"]:
         plan[key].sort(key=lambda item: item["target"])
+    check_news_links(repo, [item["target"] for item in plan["support_files"]
+                            if item["target"].startswith("_news/")],
+                     [item["route"] for item in plan["articles"]])
     if x_debrief is not None or x_language is not None:
         from trading_x import draft, validate
         if x_debrief is not None and x_language is not None:
@@ -293,6 +297,9 @@ def prepare(plan, repo=REPO):
         if hashlib.sha256(data).hexdigest() != item["sha256"] or b"\r" in data:
             raise ValueError("Support file changed or does not use LF")
         expected[item["target"]] = item["sha256"]
+    check_news_links(repo, [item["target"] for item in plan["support_files"]
+                            if item["target"].startswith("_news/")],
+                     [item["route"] for item in plan["articles"]])
     for item, data in writes:
         target = target_path(item["target"], repo)
         desired = hashlib.sha256(data).hexdigest()
