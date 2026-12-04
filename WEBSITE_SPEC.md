@@ -795,4 +795,4 @@ The approved bilingual entry `/projects/trading-reflections/2026-12-02-two-667-c
 
 ### December 3 QQQ 0DTE reflection
 
-The Chinese-language Reflection at `/projects/trading-reflections/2026-12-03-qqq-0dte-focus-and-execution/` records 11 QQQ 0DTE trade groups with entry costs, exit proceeds, and both gross return ratios. Its inline English News entry links to the Reflection using a root-relative path.
+The bilingual Reflection at `/projects/trading-reflections/2026-12-03-qqq-0dte-focus-and-execution/` records 11 QQQ 0DTE trade groups with entry costs, exit proceeds, and both gross return ratios. Its complete English and Chinese bodies and corresponding SVG charts use the standard EN/中 slider, with English as the new-visit default and Chinese stored only for the current tab session. Preserve the originally published Chinese body and chart. Its English-only inline News entry identifies the bilingual article, links with a root-relative path, and appears in the homepage News section as well as `/news/`. This correction does not authorize another X post.

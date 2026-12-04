@@ -1,11 +1,60 @@
 ---
-title: "12月3日 QQQ 0DTE 复盘：开局冷静，别让小亏变大"
+title: "December 3 QQQ 0DTE Review: Stay Calm and Keep Small Losses Small"
+title_zh: 12月3日 QQQ 0DTE 复盘：开局冷静，别让小亏变大
 date: "2026-12-03"
-description: "复盘11组当日到期期权交易，重点回看开局亏损、退出时机和专注度。"
+description: Reviewing 11 same-day-expiry trade groups, with a focus on the opening loss, exit timing and concentration.
+description_zh: 复盘11组当日到期期权交易，重点回看开局亏损、退出时机和专注度。
 published: true
 ---
 
-<div class="reflection-body" lang="zh-CN" markdown="1">
+<div class="reflection-body" data-lang="en" lang="en" markdown="1">
+
+![December 3 QQQ 0DTE trade record, capital use and two gross return ratios](/assets/img/trading-reflections/2026-12-03/qqq-0dte-trading-reflection-en.svg)
+
+I traded only during the morning today. Looking back, the main issue is not how much I ultimately made. It is that I entered the market without enough focus or the right frame of mind.
+
+While trading, I was also working on trade reviews, following congressional news involving Jensen Huang, and preparing materials for a meeting. My attention was fragmented, and my emotional state was not ideal. Trading still requires concentration and respect for the market. Even when I feel I am beginning to understand how things work, that is no reason to lower my execution standards.
+
+## Stay Especially Calm at the Start
+
+Getting the direction wrong on the first trade does not mean I have to make that money back immediately. First, I need to accept that my judgment may be wrong, then watch volume, the price response and the first clear turning signal. When the original thesis fails, I need to exit promptly. If a sufficiently clear signal in the opposite direction appears, I can reassess whether to switch.
+
+Changing direction should not simply be a reaction to a loss, and fear of missing out should not push me into chasing. I do not need to participate in every move or force the market to fit my view.
+
+Today's first group of 660 Puts lost **$9,880.50**. The entry cost was **$28,500**, the sale proceeds were **$18,619.50**, and the loss was about **34.67%**. Based on how I experienced the execution, I think I exited somewhat late. This is the part I most want to revisit: what signals were already present, and why did I not act promptly? Orders alone cannot establish the best exit point; that requires reviewing the price chart from the time.
+
+## Accept a Small Loss Before It Grows
+
+A loss itself is not unacceptable. Exiting when I am wrong and waiting for the next opportunity matters more than continuing to hold to prove myself right.
+
+I do not want a loss of 10% or 20% to become 50% because of hesitation, tension or attachment to an idea. Even if a trade ultimately requires accepting a 20% or 30% loss, that should follow a risk plan established beforehand, rather than standards I keep relaxing as the loss grows. These percentages refer to losses relative to the premium invested in a particular options trade. They are neither account drawdowns nor a universal stop-loss rule for every trade.
+
+## Specific Changes for Next Time
+
+- Before placing an order, check whether I can focus. If I still need to follow news or prepare for a meeting, wait to trade or handle those tasks after the trading session.
+- Before each entry, write down why I am buying, what would invalidate the idea, and the maximum dollar loss I am willing to accept.
+- After the first loss, observe again before deciding whether to trade. Do not make "getting back what I just lost" the reason for the next entry.
+- When the direction changes, deal with the existing risk first, then use the new signals to decide whether to take a position in the opposite direction.
+- Record more than the final profit: include each group's entry cost, sale proceeds and my psychological state during execution.
+
+Finishing the day profitable does not make the problems in the process disappear. I want to build habits of focus, calmness and accepting that my judgment can be wrong. Practicing control and restraint is more worth sustaining than occasionally catching a good move.
+
+## Data Scope
+
+The screenshot covers **11 QQQ trade groups**, all closed, with **7 profitable groups and 4 losing groups**. Quantities reflect the earlier correction of **×10**, with execution prices unchanged and a multiplier of **100 per contract**. Canceled orders are excluded.
+
+- Cumulative entry cost: **$217,200.00**
+- Cumulative sale proceeds: **$227,319.50**
+- Realized gross profit: **$10,119.50**
+- Peak entry cost of open positions: **$29,000.00**
+- Gross profit / peak cost: **34.89%**
+- Gross profit / cumulative entry cost (the cumulative-capital return basis): **4.66%**
+
+These figures exclude fees and are not net returns after costs. Neither return ratio is an account return. The peak is estimated from the screenshot's order sequence and the acquisition cost of contracts still open at each point. It excludes other symbols and positions outside the screenshot. Times are **ET order times**, not exact execution timestamps.
+
+</div>
+
+<div class="reflection-body" data-lang="zh" lang="zh-CN" markdown="1" hidden>
 
 ![12月3日 QQQ 0DTE 交易记录、成本与两种盈利率](/assets/img/trading-reflections/2026-12-03/qqq-0dte-trading-reflection-zh.svg)
 

@@ -238,4 +238,4 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 
 ### 12月3日 QQQ 0DTE 复盘
 
-中文文章 `/projects/trading-reflections/2026-12-03-qqq-0dte-focus-and-execution/` 记录11组 QQQ 0DTE 交易的买入成本、卖出收入与两种毛盈利率。新增英文 inline News，通过站内根相对路径链接到复盘。
+双语文章 `/projects/trading-reflections/2026-12-03-qqq-0dte-focus-and-execution/` 记录11组 QQQ 0DTE 交易的买入成本、卖出收入与两种毛盈利率。完整中英文正文及对应 SVG 交易图使用标准 EN/中滑块，新访问默认英文，中文仅当前标签页有效；保留原已发布中文正文和配图。仅英文的 inline News 明确介绍双语文章，使用站内根相对链接，并同步显示在首页 News 及 `/news/`。本次双语修正不授权重发 X。
