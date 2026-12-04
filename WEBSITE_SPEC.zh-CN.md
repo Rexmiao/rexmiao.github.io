@@ -239,3 +239,7 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 ### 12月3日 QQQ 0DTE 复盘
 
 双语文章 `/projects/trading-reflections/2026-12-03-qqq-0dte-focus-and-execution/` 记录11组 QQQ 0DTE 交易的买入成本、卖出收入与两种毛盈利率。完整中英文正文及对应 SVG 交易图使用标准 EN/中滑块，新访问默认英文，中文仅当前标签页有效；保留原已发布中文正文和配图。仅英文的 inline News 明确介绍双语文章，使用站内根相对链接，并同步显示在首页 News 及 `/news/`。本次双语修正不授权重发 X。
+
+### 12月4日发布：后量子迁移的个人反思
+
+发布获批 v2 双语个人反思 `/projects/trading-reflections/2026-12-03-pqc-migration-and-investment-evidence/`，保留12月3日信息核对时点。先写公司业务与订单／收入证据，最后写技术和政策背景；这是作者对近期信息的综合反思，事实保留官方引用，预算推演明确为条件判断。四张 PNG 为迁移工作图与投资证据链的中英文对应版本，品牌为 LÉVY QUANT/levyquant.ai。沿用默认英文、EN/中滑块和中文仅当前标签页有效的规则。仅英文 inline News `_news/pqc-migration-and-investment-evidence-2026-12-04.md` 使用实际发布日期和站内根相对文章链接，同步首页。此次批准涵盖网站及 News；X 仍需单独完整图文预览和确认。
