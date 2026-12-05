@@ -25,7 +25,9 @@ resources:
   .fe-seg button[aria-pressed="true"] { background: var(--global-theme-color); color: var(--global-bg-color); }
   .fe-seg button span { color: inherit; }
   .fe-field { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--global-text-color-light); }
-  .fe-field[hidden] { display: none; }
+  .fe-field[hidden], .fe-group[hidden] { display: none; }
+  .fe-group { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .fe-cap { font-size: 0.78rem; font-weight: 600; color: var(--global-text-color-light); }
   .fe-field input { width: 5.5rem; padding: 0.25rem 0.5rem; font: inherit; color: var(--global-text-color); background: var(--global-card-bg-color); border: 1px solid var(--global-divider-color); border-radius: 8px; }
   .fe-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; margin: 0.5rem 0; }
   .fe-legend i, .fe-tip i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
@@ -66,7 +68,9 @@ I ran it on AAPL, MU, NVDA, QQQ, SPY, TSLA with five-minute regular-session bars
 
 ## Cumulative Result by Reward Multiple
 
-Each line adds up the result of every closed trade in R, where 1R is the distance from the entry price to the fixed stop. All panels share one vertical scale. The buttons switch between long-only and long-and-short, and between results with and without costs. Costs are one basis point of commission and one basis point of slippage on each fill. The last group of buttons replaces R with the return of an account at a position size you type in, described under Position Size below.
+Each line adds up the result of every closed trade in R, where 1R is the distance from the entry price to the fixed stop. All panels share one vertical scale. The reward multiple is the setting being compared: the four coloured lines are the same rule with a target of 1.5, 2, 3, or 5 times the stop distance, and long and short trades use the same multiple.
+
+The controls choose the direction, whether costs are counted, and how results are shown. R is a unit for results and needs no position size. "Account at my position size" asks how much of the account goes into each trade and shows the account instead, as described under Position Size below. Costs are one basis point of commission and one basis point of slippage on each fill.
 
 </div>
 
@@ -78,24 +82,41 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
 
 ## 不同盈亏比的累计结果
 
-每条线把每笔已平仓交易的结果按 R 累加，1R 等于入场价到固定止损的距离。所有小图共用同一个纵轴刻度。按钮可以切换只做多与多空都做，以及含成本与不含成本。成本按每次成交 1 个基点佣金加 1 个基点滑点计算。最后一组按钮把 R 换成按你输入的仓位计算的账户收益，说明见下面的“仓位大小”。
+每条线把每笔已平仓交易的结果按 R 累加，1R 等于入场价到固定止损的距离。所有小图共用同一个纵轴刻度。盈亏比是被比较的设置：四条彩色线是同一套规则分别把止盈设在止损距离的 1.5、2、3、5 倍，做多和做空用同一个盈亏比。
+
+上方的选项分别决定方向、是否计入成本，以及结果怎么显示。R 是结果的单位，不需要设仓位。选“按我的仓位算的账户”后，页面会问每笔投入账户的多少，并改为显示账户，说明见下面的“仓位大小”。成本按每次成交 1 个基点佣金加 1 个基点滑点计算。
 
 </div>
 
 <div class="fe-root" data-src="{{ '/assets/json/fractal-ema-backtest.json' | relative_url }}">
   <div class="fe-controls">
-    <div class="fe-seg" data-key="side" role="group">
-      <button type="button" data-value="long" aria-pressed="true"><span data-lang-body="en">Long only</span><span data-lang-body="zh" hidden>只做多</span></button>
-      <button type="button" data-value="both" aria-pressed="false"><span data-lang-body="en">Long and short</span><span data-lang-body="zh" hidden>多空都做</span></button>
+    <div class="fe-group">
+      <span class="fe-cap"><span data-lang-body="en">Direction</span><span data-lang-body="zh" hidden>方向</span></span>
+      <div class="fe-seg" data-key="side" role="group">
+        <button type="button" data-value="long" aria-pressed="true"><span data-lang-body="en">Long only</span><span data-lang-body="zh" hidden>只做多</span></button>
+        <button type="button" data-value="both" aria-pressed="false"><span data-lang-body="en">Long and short</span><span data-lang-body="zh" hidden>多空都做</span></button>
+      </div>
     </div>
-    <div class="fe-seg" data-key="cost" role="group">
-      <button type="button" data-value="cost" aria-pressed="true"><span data-lang-body="en">With costs</span><span data-lang-body="zh" hidden>含成本</span></button>
-      <button type="button" data-value="free" aria-pressed="false"><span data-lang-body="en">No costs</span><span data-lang-body="zh" hidden>不含成本</span></button>
+    <div class="fe-group">
+      <span class="fe-cap"><span data-lang-body="en">Costs</span><span data-lang-body="zh" hidden>成本</span></span>
+      <div class="fe-seg" data-key="cost" role="group">
+        <button type="button" data-value="cost" aria-pressed="true"><span data-lang-body="en">With costs</span><span data-lang-body="zh" hidden>含成本</span></button>
+        <button type="button" data-value="free" aria-pressed="false"><span data-lang-body="en">No costs</span><span data-lang-body="zh" hidden>不含成本</span></button>
+      </div>
     </div>
-    <div class="fe-seg" data-key="size" role="group">
-      <button type="button" data-value="r" aria-pressed="true"><span data-lang-body="en">In R</span><span data-lang-body="zh" hidden>按 R 计</span></button>
-      <button type="button" data-value="pos" aria-pressed="false"><span data-lang-body="en">Fixed position</span><span data-lang-body="zh" hidden>固定仓位</span></button>
-      <button type="button" data-value="risk" aria-pressed="false"><span data-lang-body="en">Fixed risk</span><span data-lang-body="zh" hidden>固定风险</span></button>
+    <div class="fe-group">
+      <span class="fe-cap"><span data-lang-body="en">Show results as</span><span data-lang-body="zh" hidden>结果显示为</span></span>
+      <div class="fe-seg" data-key="view" role="group">
+        <button type="button" data-value="r" aria-pressed="true"><span data-lang-body="en">R, no position size</span><span data-lang-body="zh" hidden>R（不设仓位）</span></button>
+        <button type="button" data-value="acct" aria-pressed="false"><span data-lang-body="en">Account at my position size</span><span data-lang-body="zh" hidden>按我的仓位算的账户</span></button>
+      </div>
+    </div>
+    <div class="fe-group fe-size-group" hidden>
+      <span class="fe-cap"><span data-lang-body="en">Position size</span><span data-lang-body="zh" hidden>仓位方式</span></span>
+      <div class="fe-seg" data-key="size" role="group">
+        <button type="button" data-value="pos" aria-pressed="true"><span data-lang-body="en">Fixed position</span><span data-lang-body="zh" hidden>固定仓位</span></button>
+        <button type="button" data-value="risk" aria-pressed="false"><span data-lang-body="en">Fixed risk</span><span data-lang-body="zh" hidden>固定风险</span></button>
+      </div>
     </div>
     <label class="fe-field" data-field="pos" hidden><span class="fe-field-name"></span><input type="number" data-input="pos" min="0" max="400" step="5" value="100" inputmode="decimal" /><span class="fe-field-unit"></span></label>
     <label class="fe-field" data-field="risk" hidden><span class="fe-field-name"></span><input type="number" data-input="risk" min="0" max="10" step="0.05" value="0.25" inputmode="decimal" /><span class="fe-field-unit"></span></label>
@@ -119,7 +140,7 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
 
 ## Position Size
 
-R measures each trade against its own stop and says nothing about how much money is in the trade. The last group of buttons above the charts turns the same trades into an account, one per symbol, compounding from trade to trade.
+R measures each trade against its own stop and says nothing about how much money is in the trade. Choosing "Account at my position size" above the charts turns the same trades into an account, one per symbol, compounding from trade to trade. Position size and reward multiple are separate settings: the reward multiple decides where each trade exits, and the position size decides how much money is in it.
 
 - **Fixed position.** Type the share of the account that goes into every trade. 100% means the whole account each time. Above 100% means borrowing, and the calculator leaves out interest and margin calls.
 - **Fixed risk.** Type the share of the account a stop-out should lose, and the largest position allowed. A closer stop gives a larger position, up to that limit.
@@ -173,7 +194,7 @@ What it showed:
 
 ## 仓位大小
 
-R 只拿每笔交易和它自己的止损比较，不涉及这笔交易放了多少钱。图表上方最后一组按钮把同一批交易换算成账户，每只标的一个账户，逐笔复利。
+R 只拿每笔交易和它自己的止损比较，不涉及这笔交易放了多少钱。在图表上方选“按我的仓位算的账户”，同一批交易就换算成账户，每只标的一个账户，逐笔复利。仓位和盈亏比是两个独立的设置：盈亏比决定每笔交易在哪里出场，仓位决定这笔交易放多少钱。
 
 - **固定仓位。**输入每笔交易投入账户资金的百分比。100% 表示每次都用整个账户；超过 100% 表示借钱，计算不含利息和追加保证金。
 - **固定风险。**输入打到止损时愿意亏掉账户的百分比，以及允许的最大仓位。止损越近仓位越大，但不超过这个上限。

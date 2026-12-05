@@ -4,10 +4,12 @@
   var root = document.querySelector(".fe-root");
   if (!root) return;
   var SVG = "http://www.w3.org/2000/svg";
-  // size: "r" shows cumulative R. "pos" puts a fixed share of the account into
+  // view: "r" shows cumulative R, which needs no position size; "acct" shows an
+  // account at the chosen position size.
+  // size (account view only): "pos" puts a fixed share of the account into
   // every trade. "risk" sizes each trade so a stop-out loses a fixed share of
   // the account, with pos as the upper limit. pos and risk are percentages.
-  var state = { side: "long", cost: "cost", size: "r", pos: 100, risk: 0.25, lang: "en", data: null };
+  var state = { side: "long", cost: "cost", view: "r", size: "pos", pos: 100, risk: 0.25, lang: "en", data: null };
   var BEST_LIMIT = 400;
   var TEXT = {
     en: {
@@ -144,7 +146,8 @@
     var data = state.data;
     if (!data) return;
     var words = TEXT[state.lang];
-    var sized = state.size !== "r";
+    var sized = state.view === "acct";
+    root.querySelector(".fe-size-group").hidden = !sized;
     var unit = sized ? "%" : "R";
     var symbols = Object.keys(data.symbols);
     var stamps = data.dates.map(function (text) {
@@ -202,7 +205,7 @@
 
     root.querySelectorAll(".fe-field").forEach(function (field) {
       var name = field.getAttribute("data-field");
-      field.hidden = name === "risk" ? state.size !== "risk" : !sized;
+      field.hidden = !sized || (name === "risk" && state.size !== "risk");
       var label = name === "risk" ? words.riskName : state.size === "risk" ? words.limitName : words.posName;
       field.querySelector(".fe-field-name").textContent = label;
       field.querySelector(".fe-field-unit").textContent = name === "risk" ? "%" : words.posUnit;
