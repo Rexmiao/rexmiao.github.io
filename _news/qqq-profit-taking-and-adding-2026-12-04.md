@@ -2,6 +2,7 @@
 layout: post
 title: "December 4 QQQ Trading Reflection"
 date: 2026-12-04 20:57:38-0500
+date_label: "Dec 04, 2026"
 inline: true
 related_posts: false
 ---
