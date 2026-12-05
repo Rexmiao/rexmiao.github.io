@@ -243,3 +243,7 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 ### 12月4日发布：后量子迁移的个人反思
 
 发布获批 v2 双语个人反思 `/projects/trading-reflections/2026-12-03-pqc-migration-and-investment-evidence/`，保留12月3日信息核对时点。先写公司业务与订单／收入证据，最后写技术和政策背景；这是作者对近期信息的综合反思，事实保留官方引用，预算推演明确为条件判断。四张 PNG 为迁移工作图与投资证据链的中英文对应版本，品牌为 LÉVY QUANT/levyquant.ai。沿用默认英文、EN/中滑块和中文仅当前标签页有效的规则。仅英文 inline News `_news/pqc-migration-and-investment-evidence-2026-12-04.md` 使用实际发布日期和站内根相对文章链接，同步首页。此次批准涵盖网站及 News；X 仍需单独完整图文预览和确认。
+
+## 12 月 4 日 QQQ 逐笔交易复盘
+
+获批双语复盘 `/projects/trading-reflections/2026-12-04-qqq-profit-taking-and-adding/` 汇总 15 组交易及 38 条订单，逐组列出下单时间、合约张数、记录成交价和已实现毛盈亏。中英文各有 Fibonacci、QQQ 支撑、GOOGL 支撑、MACD 和账本五幅图。账本分别展示配对成本与回款及全记录现金流。英文 inline News `_news/qqq-profit-taking-and-adding-2026-12-04.md` 使用站内根相对路径，出现在首页和 News 页。
