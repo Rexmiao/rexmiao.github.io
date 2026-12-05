@@ -11,7 +11,7 @@ status: Browser + Windows
 resources:
   - title: Play Online
     kind: demo
-    url: https://little-chinese-adventurers-play.totalbluebell3.chatgpt.site
+    url: https://rexymiao-little-chinese-adventurers.static.hf.space
   - title: Windows Download
     kind: site
     url: https://github.com/Rexmiao/little-chinese-adventurers/releases/latest
@@ -29,7 +29,7 @@ resources:
 **Status:** An independent personal project with public source, an online browser game, and a downloadable Windows edition.
 
 <div class="project-launch">
-  <a class="project-launch-primary" href="https://little-chinese-adventurers-play.totalbluebell3.chatgpt.site">Play in Browser</a>
+  <a class="project-launch-primary" href="https://rexymiao-little-chinese-adventurers.static.hf.space">Play in Browser</a>
   <div class="project-launch-meta">
     <span class="project-launch-url">github.com/Rexmiao/little-chinese-adventurers</span>
     <span class="project-launch-links">
@@ -60,20 +60,22 @@ The game is designed for short, parent-supported sessions, with early activities
 
 ### How AI Is Used
 
-I used AI-assisted development to build and refine the game, and neural text-to-speech to generate the Mandarin narration ahead of time. The released application plays authored content and bundled audio locally, so children can play offline without model calls or per-play API charges.
+I used AI-assisted development to build and refine the game, and neural text-to-speech to generate the Mandarin narration ahead of time. The Windows application plays authored content and bundled audio locally, so children can play offline without model calls or per-play API charges.
 
 Speaking activities are supported by a parent. The writing playground offers tracing and stroke-order examples, with encouragement for trying rather than automated handwriting or pronunciation scores.
 
 ### Play Online or Download
 
-[Play the full game in your browser](https://little-chinese-adventurers-play.totalbluebell3.chatgpt.site), with the same stories, three narration voices, hands-on activities, and handwriting playground. No EXE download or software installation is needed. Keep an internet connection available for loading the game and its voice clips; if narration is blocked by the browser, tap a speaker or “听一听” button.
+[Play the full game in your browser](https://rexymiao-little-chinese-adventurers.static.hf.space), with the same stories, three narration voices, hands-on activities, and handwriting playground. No EXE download or software installation is needed. Keep an internet connection available for loading the game and its voice clips; if narration is blocked by the browser, tap a speaker or “听一听” button.
 
-Progress is saved locally in that browser on that device. Browser and desktop progress do not sync automatically. Parents can use the game's JSON export/import to transfer a backup between editions.
+The browser game is hosted in my public [Hugging Face Space](https://huggingface.co/spaces/Rexymiao/little-chinese-adventurers); the source and Windows releases are on GitHub.
+
+Progress is saved locally in that browser on that device. Each browser and site address has its own record, so browser and desktop progress do not sync automatically. Parents can use the game's JSON export/import to transfer a backup between editions or from the previous trial address.
 
 The Windows x64 release is a single EXE. Double-click it to open the game; the child does not need to install Node.js or open a command window. The source repository includes the product specification, desktop instructions, and steps for generating the EXE with Electron.
 
 Writing practice is available directly from the home screen. Voice selection is in the parent settings. Practice ink is cleared when leaving the writing playground, while the children's adventure progress is retained.
 
-[Play online](https://little-chinese-adventurers-play.totalbluebell3.chatgpt.site) · [Download the Windows game](https://github.com/Rexmiao/little-chinese-adventurers/releases/latest) · [Read the specification](https://github.com/Rexmiao/little-chinese-adventurers/blob/main/SPEC.md) · [Build the EXE](https://github.com/Rexmiao/little-chinese-adventurers/blob/main/BUILD.md) · [中文使用说明](https://github.com/Rexmiao/little-chinese-adventurers/blob/main/DESKTOP.md)
+[Play online](https://rexymiao-little-chinese-adventurers.static.hf.space) · [Download the Windows game](https://github.com/Rexmiao/little-chinese-adventurers/releases/latest) · [Read the specification](https://github.com/Rexmiao/little-chinese-adventurers/blob/main/SPEC.md) · [Build the EXE](https://github.com/Rexmiao/little-chinese-adventurers/blob/main/BUILD.md) · [中文使用说明](https://github.com/Rexmiao/little-chinese-adventurers/blob/main/DESKTOP.md)
 
 [All projects]({{ '/projects/' | relative_url }}) · [AI Education projects]({{ '/projects/' | relative_url }}#ai-education)

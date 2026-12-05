@@ -366,7 +366,7 @@ development and pre-generated narration; the game does not claim adaptive AI,
 pronunciation assessment, or handwriting recognition.
 
 The project page's primary action is `Play in Browser`, pointing to the public
-browser trial at `https://little-chinese-adventurers-play.totalbluebell3.chatgpt.site`. Its Projects card lists `Play Online` first
+browser trial at `https://rexymiao-little-chinese-adventurers.static.hf.space`. Hosting is the personal public static Space `Rexymiao/little-chinese-adventurers` on Hugging Face; source and Windows releases remain on GitHub. Its Projects card lists `Play Online` first
 as a demo resource and retains Windows Download, Source Code, Product Specification,
 and Build the EXE. The browser trial has the same authored missions, three voice
 packs, hands-on activities, and handwriting playground without an EXE install.
