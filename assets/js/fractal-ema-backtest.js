@@ -4,18 +4,24 @@
   var root = document.querySelector(".fe-root");
   if (!root) return;
   var SVG = "http://www.w3.org/2000/svg";
-  var state = { side: "long", cost: "cost", lang: "en", data: null };
+  // size: "r" shows cumulative R; any other value is a position-size rule and
+  // shows the compounded account return in percent.
+  var state = { side: "long", cost: "cost", size: "r", lang: "en", data: null };
   var TEXT = {
     en: {
       reward: "Reward ",
       label: " cumulative R by reward multiple",
       head: ["Symbol", "Reward", "Trades", "Win rate", "Average R", "Total R", "Max drawdown (R)", "Sum of % returns"],
+      labelSized: " account return by reward multiple",
+      headSized: ["Symbol", "Reward", "Trades", "Win rate", "Account return", "Max drawdown", "Average position", "Trades at the limit"],
       failed: "The backtest data could not be loaded.",
     },
     zh: {
       reward: "盈亏比 ",
       label: " 各盈亏比累计 R",
       head: ["标的", "盈亏比", "交易次数", "胜率", "平均 R", "累计 R", "最大回撤 (R)", "百分比收益合计"],
+      labelSized: " 各盈亏比账户收益",
+      headSized: ["标的", "盈亏比", "交易次数", "胜率", "账户收益", "最大回撤", "平均仓位", "触及上限的交易"],
       failed: "回测数据未能加载。",
     },
   };
@@ -39,10 +45,21 @@
     });
   }
 
+  // Points [time, value] for one series in the current view.
+  function points(item) {
+    if (state.size === "r") return item.curve;
+    var values = item.size[state.size].v;
+    return item.curve.map(function (point, index) {
+      return [point[0], values[index]];
+    });
+  }
+
   function draw() {
     var data = state.data;
     if (!data) return;
     var words = TEXT[state.lang];
+    var sized = state.size !== "r";
+    var unit = sized ? "%" : "R";
     var symbols = Object.keys(data.symbols);
     var lo = 0;
     var hi = 0;
@@ -50,7 +67,7 @@
     var t1 = -Infinity;
     symbols.forEach(function (symbol) {
       series(symbol).forEach(function (item) {
-        item.curve.forEach(function (point) {
+        points(item).forEach(function (point) {
           lo = Math.min(lo, point[1]);
           hi = Math.max(hi, point[1]);
           t0 = Math.min(t0, point[0]);
@@ -59,7 +76,7 @@
       });
     });
     var step = 200;
-    [5, 10, 20, 25, 50, 100].some(function (candidate) {
+    [1, 2, 5, 10, 20, 25, 50, 100].some(function (candidate) {
       if ((hi - lo) / candidate <= 6) {
         step = candidate;
         return true;
@@ -100,27 +117,27 @@
       var title = document.createElement("h3");
       title.textContent = symbol;
       card.appendChild(title);
-      var svg = node("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": symbol + words.label });
+      var svg = node("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": symbol + (sized ? words.labelSized : words.label) });
       for (var value = lo; value <= hi; value += step) {
         svg.appendChild(node("line", { x1: L, x2: W - R, y1: Y(value), y2: Y(value), class: value === 0 ? "fe-zero" : "fe-grid" }));
-        svg.appendChild(node("text", { x: L - 6, y: Y(value) + 4, "text-anchor": "end" }, (value > 0 ? "+" : "") + value + "R"));
+        svg.appendChild(node("text", { x: L - 6, y: Y(value) + 4, "text-anchor": "end" }, (value > 0 ? "+" : "") + value + unit));
       }
       [0, 0.5, 1].forEach(function (fraction) {
         var at = t0 + fraction * (t1 - t0);
         var anchor = fraction === 0 ? "start" : fraction === 1 ? "end" : "middle";
         svg.appendChild(node("text", { x: X(at), y: H - 6, "text-anchor": anchor }, day(at).slice(0, 7)));
       });
-      var items = series(symbol);
+      var items = series(symbol).map(points);
       var ends = [];
       items.forEach(function (item, index) {
-        var points = [[t0, 0]].concat(item.curve);
-        var path = points
+        var line = [[t0, 0]].concat(item);
+        var path = line
           .map(function (point, k) {
             return (k ? "L" : "M") + X(point[0]).toFixed(1) + " " + Y(point[1]).toFixed(1);
           })
           .join("");
         svg.appendChild(node("path", { d: path, class: "fe-line fe-s" + (index + 1) }));
-        ends.push({ index: index, y: Y(points[points.length - 1][1]) });
+        ends.push({ index: index, y: Y(line[line.length - 1][1]) });
       });
       ends.sort(function (a, b) {
         return a.y - b.y;
@@ -154,15 +171,15 @@
         tip.appendChild(heading);
         items.forEach(function (item, index) {
           var total = 0;
-          for (var i = 0; i < item.curve.length; i++) {
-            if (item.curve[i][0] > at) break;
-            total = item.curve[i][1];
+          for (var i = 0; i < item.length; i++) {
+            if (item[i][0] > at) break;
+            total = item[i][1];
           }
           var row = document.createElement("div");
           var swatch = document.createElement("i");
           swatch.className = "fe-s" + (index + 1);
           row.appendChild(swatch);
-          row.appendChild(document.createTextNode(words.reward + data.rewards[index] + ": " + signed(total) + "R"));
+          row.appendChild(document.createTextNode(words.reward + data.rewards[index] + ": " + signed(total) + unit));
           tip.appendChild(row);
         });
         tip.style.display = "block";
@@ -182,7 +199,7 @@
     var table = root.querySelector(".fe-table");
     table.textContent = "";
     var head = table.createTHead().insertRow();
-    words.head.forEach(function (label) {
+    (sized ? words.headSized : words.head).forEach(function (label) {
       var cell = document.createElement("th");
       cell.textContent = label;
       head.appendChild(cell);
@@ -191,6 +208,7 @@
     symbols.forEach(function (symbol) {
       series(symbol).forEach(function (item, index) {
         var row = body.insertRow();
+        var account = sized ? item.size[state.size] : null;
         var cells = [
           [index ? "" : symbol],
           [data.rewards[index]],
@@ -201,6 +219,16 @@
           [item.dd.toFixed(1)],
           [signed(item.pct) + "%", item.pct],
         ];
+        if (sized) {
+          cells = cells
+            .slice(0, 4)
+            .concat([
+              [signed(account.ret) + "%", account.ret],
+              [account.dd.toFixed(1) + "%"],
+              [account.pos + "%"],
+              [state.size === "fixed" ? "–" : account.cap + "%"],
+            ]);
+        }
         cells.forEach(function (cell) {
           var td = row.insertCell();
           td.textContent = cell[0];

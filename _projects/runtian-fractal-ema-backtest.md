@@ -20,7 +20,7 @@ resources:
   html[data-theme="dark"] .fe-root { --fe-1: #338ced; --fe-2: #e76624; --fe-3: #00a888; --fe-4: #d28e05; --fe-bad: #eb6263; --fe-good: #0aac23; }
   .fe-meta { display: flex; justify-content: flex-end; margin-bottom: 0.5rem; }
   .fe-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.75rem 0; }
-  .fe-seg { display: inline-flex; border: 1px solid var(--global-divider-color); border-radius: 999px; overflow: hidden; }
+  .fe-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--global-divider-color); border-radius: 1.1rem; overflow: hidden; }
   .fe-seg button { border: 0; background: var(--global-card-bg-color); color: var(--global-text-color-light); padding: 0.3rem 0.9rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
   .fe-seg button[aria-pressed="true"] { background: var(--global-theme-color); color: var(--global-bg-color); }
   .fe-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; margin: 0.5rem 0; }
@@ -62,7 +62,7 @@ I ran it on AAPL, NVDA, QQQ, SPY, TSLA with five-minute regular-session bars fro
 
 ## Cumulative Result by Reward Multiple
 
-Each line adds up the result of every closed trade in R, where 1R is the distance from the entry price to the fixed stop. All panels share one vertical scale. The buttons switch between long-only and long-and-short, and between results with and without costs. Costs are one basis point of commission and one basis point of slippage on each fill.
+Each line adds up the result of every closed trade in R, where 1R is the distance from the entry price to the fixed stop. All panels share one vertical scale. The buttons switch between long-only and long-and-short, and between results with and without costs. Costs are one basis point of commission and one basis point of slippage on each fill. The last group of buttons replaces R with the return of an account under a position-size rule, described under Position Size below.
 
 </div>
 
@@ -74,7 +74,7 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
 
 ## 不同盈亏比的累计结果
 
-每条线把每笔已平仓交易的结果按 R 累加，1R 等于入场价到固定止损的距离。所有小图共用同一个纵轴刻度。按钮可以切换只做多与多空都做，以及含成本与不含成本。成本按每次成交 1 个基点佣金加 1 个基点滑点计算。
+每条线把每笔已平仓交易的结果按 R 累加，1R 等于入场价到固定止损的距离。所有小图共用同一个纵轴刻度。按钮可以切换只做多与多空都做，以及含成本与不含成本。成本按每次成交 1 个基点佣金加 1 个基点滑点计算。最后一组按钮把 R 换成按某种仓位规则计算的账户收益，说明见下面的“仓位大小”。
 
 </div>
 
@@ -87,6 +87,13 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
     <div class="fe-seg" data-key="cost" role="group">
       <button type="button" data-value="cost" aria-pressed="true"><span data-lang-body="en">With costs</span><span data-lang-body="zh" hidden>含成本</span></button>
       <button type="button" data-value="free" aria-pressed="false"><span data-lang-body="en">No costs</span><span data-lang-body="zh" hidden>不含成本</span></button>
+    </div>
+    <div class="fe-seg" data-key="size" role="group">
+      <button type="button" data-value="r" aria-pressed="true"><span data-lang-body="en">In R</span><span data-lang-body="zh" hidden>按 R 计</span></button>
+      <button type="button" data-value="risk0.25" aria-pressed="false"><span data-lang-body="en">0.25% risk</span><span data-lang-body="zh" hidden>风险 0.25%</span></button>
+      <button type="button" data-value="risk0.5" aria-pressed="false"><span data-lang-body="en">0.5% risk</span><span data-lang-body="zh" hidden>风险 0.5%</span></button>
+      <button type="button" data-value="risk1" aria-pressed="false"><span data-lang-body="en">1% risk</span><span data-lang-body="zh" hidden>风险 1%</span></button>
+      <button type="button" data-value="fixed" aria-pressed="false"><span data-lang-body="en">Full amount</span><span data-lang-body="zh" hidden>固定金额</span></button>
     </div>
   </div>
   <div class="fe-legend"></div>
@@ -103,6 +110,20 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
 - **Costs decide the result.** Long only and without costs, 7 of 20 combinations ended above zero in R. With two basis points per fill, 2 did. Many signals put the stop close to the entry, so costs take a large share of each trade's risk.
 - **Adding shorts made it worse.** With costs, 0 of the 20 long-and-short combinations ended above zero.
 - **Total R can mislead.** "Sum of % returns" adds each trade's return on its own position value, without compounding. A positive total in R with a negative sum of returns means a few trades with very small stops carried the R total.
+
+## Position Size
+
+R measures each trade against its own stop and says nothing about how much money is in the trade. The position-size buttons replay the same trades through one account per symbol, compounding from trade to trade, with no leverage.
+
+- **0.25%, 0.5%, or 1% risk.** Each trade is sized so that a stop-out loses that share of the account. The position is limited to 100% of the account.
+- **Full amount.** Every trade buys with the whole account, whatever the stop distance.
+
+What it showed:
+
+- **The limit sets most position sizes.** The median stop was 0.2% to 0.64% of the entry price, depending on the symbol. A 1% risk would therefore need a position of about 1.6 to 5.0 times the account. Without leverage, the 1% setting hit the limit on 80% to 100% of trades, and the 0.25% setting on 11% to 71%.
+- **Position size did not rescue the rule.** Long only and with costs, 3 of 20 combinations ended with a gain at 0.25% risk, 2 at 0.5%, 2 at 1%, and 1 with the full amount.
+- **Sizing by risk held up better than the full amount on TSLA.** At a reward multiple of 5, TSLA added up to +6.5 R. The account return was +1.8% with 0.25% risk and −21.5% with the full amount, because its losing trades tended to have wider stops than its winners.
+- The account view allows fractional shares and sizes each trade from its actual entry price.
 
 ## The Rule
 
@@ -121,7 +142,7 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
 
 ## Code
 
-- [moomoo strategy](/assets/code/fractal-ema-backtest/moomoo_strategy.py) for the moomoo desktop Algo code editor. I checked its interface against the official manual and tested it offline against a mock. It has not been run in the moomoo client.
+- [moomoo strategy](/assets/code/fractal-ema-backtest/moomoo_strategy.py) for the moomoo desktop Algo code editor. It can size each trade by a fixed number of shares, a share of the account, or a fixed risk with a position limit, in whole shares. I checked its interface against the official manual and tested it offline against a mock. It has not been run in the moomoo client.
 - [moomoo chart indicator](/assets/code/fractal-ema-backtest/moomoo_indicator.py) draws the fractals, the three EMAs, and the entry candidates.
 - [Reference backtest engine](/assets/code/fractal-ema-backtest/strategy_reference.py) and [the script that produced these results](/assets/code/fractal-ema-backtest/run_backtests.py). They use only the Python standard library. Market data is not included.
 
@@ -137,6 +158,20 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
 - **成本决定结果。**只做多且不计成本时，20 个组合里有 7 个累计 R 为正。每次成交扣 2 个基点后，只有 2 个为正。很多信号的止损离入场价很近，成本占每笔风险的比例很高。
 - **加上做空更差。**含成本时，多空都做的 20 个组合里有 0 个累计 R 为正。
 - **累计 R 可能有误导。**“百分比收益合计”把每笔交易相对自身仓位的收益率直接相加，不复利。累计 R 为正而百分比合计为负，说明 R 的总和主要来自少数几笔止损距离很小的交易。
+
+## 仓位大小
+
+R 只拿每笔交易和它自己的止损比较，不涉及这笔交易放了多少钱。仓位按钮把同一批交易放进每只标的各自的一个账户里重算，逐笔复利，不加杠杆。
+
+- **风险 0.25%、0.5% 或 1%。**每笔的仓位按“打到止损时亏掉账户的这个比例”来定，仓位上限为账户的 100%。
+- **固定金额。**不管止损远近，每笔都用整个账户买入。
+
+结果：
+
+- **大部分仓位是由上限决定的。**各标的的止损距离中位数只有入场价的 0.2% 到 0.64%，所以每笔亏 1% 需要大约 1.6 到 5.0 倍账户资金的仓位。不加杠杆时，1% 这一档有 80% 到 100% 的交易触及上限，0.25% 这一档也有 11% 到 71%。
+- **仓位规则救不了这套规则。**只做多且含成本时，20 个组合里账户最终盈利的，风险 0.25% 有 3 个，0.5% 有 2 个，1% 有 2 个，固定金额有 1 个。
+- **在 TSLA 上，按风险定仓比固定金额好。**盈亏比为 5 时，TSLA 累计 +6.5 R。按 0.25% 风险，账户收益是 +1.8%；按固定金额是 −21.5%，因为它亏损的交易止损距离往往比盈利的交易更大。
+- 账户视图允许买零碎股，并按实际成交价计算每笔仓位。
 
 ## 规则
 
@@ -155,7 +190,7 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
 
 ## 代码
 
-- [moomoo 策略代码](/assets/code/fractal-ema-backtest/moomoo_strategy.py)，用于 moomoo 桌面端的量化代码策略编辑器。接口已对照官方手册核对，并用模拟接口做了离线测试，尚未在 moomoo 客户端里运行过。
+- [moomoo 策略代码](/assets/code/fractal-ema-backtest/moomoo_strategy.py)，用于 moomoo 桌面端的量化代码策略编辑器。每笔仓位可以选固定股数、账户的固定比例，或带仓位上限的固定风险，按整股下单。接口已对照官方手册核对，并用模拟接口做了离线测试，尚未在 moomoo 客户端里运行过。
 - [moomoo 图表指标](/assets/code/fractal-ema-backtest/moomoo_indicator.py)，画出分型、三条 EMA 和入场候选。
 - [参考回测引擎](/assets/code/fractal-ema-backtest/strategy_reference.py)和[生成本页结果的脚本](/assets/code/fractal-ema-backtest/run_backtests.py)。只用 Python 标准库，不包含行情数据。
 
