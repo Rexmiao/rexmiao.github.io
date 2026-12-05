@@ -23,6 +23,7 @@ resources:
   .fe-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--global-divider-color); border-radius: 1.1rem; overflow: hidden; }
   .fe-seg button { border: 0; background: var(--global-card-bg-color); color: var(--global-text-color-light); padding: 0.3rem 0.9rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
   .fe-seg button[aria-pressed="true"] { background: var(--global-theme-color); color: var(--global-bg-color); }
+  .fe-seg button span { color: inherit; }
   .fe-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; margin: 0.5rem 0; }
   .fe-legend i, .fe-tip i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
   i.fe-s1 { background: var(--fe-1); } i.fe-s2 { background: var(--fe-2); } i.fe-s3 { background: var(--fe-3); } i.fe-s4 { background: var(--fe-4); }
