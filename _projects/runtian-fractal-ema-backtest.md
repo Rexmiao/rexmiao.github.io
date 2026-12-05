@@ -3,8 +3,8 @@ layout: page
 title: "Three-Bar Fractal and EMA Pullback: A One-Year Backtest"
 title_zh: 三根K线分型加 EMA 回调：一年回测
 permalink: /projects/fractal-ema-backtest/
-description: I tested a three-bar fractal entry with EMA20/50/100 pullbacks on a year of five-minute bars. After costs it lost money in almost every combination.
-description_zh: 我用一年的 5 分钟K线测试了“三根K线分型加 EMA20/50/100 回调”的入场规则。扣除成本后，几乎所有组合都是亏损的。
+description: I tested a three-bar fractal entry with EMA20/50/100 pullbacks on a year of five-minute bars. After costs it lost money on five of six symbols. The exception, MU, more than tripled that year.
+description_zh: 我用一年的 5 分钟K线测试了“三根K线分型加 EMA20/50/100 回调”的入场规则。扣除成本后，六只标的里有五只亏损；唯一的例外 MU 当年涨了两倍多。
 category: Quantitative Research
 importance: 6
 portfolio: runtian
@@ -57,9 +57,9 @@ resources:
 
 <div data-lang-body="en" lang="en" markdown="1">
 
-**After costs, the rule lost money in almost every combination I tested.** Win rates sat at or just below the break-even rate for each reward multiple, so no reward setting showed a stable edge.
+**After costs, the rule lost money on five of the six symbols I tested.** MU was the exception. Long only, it gained at all four reward multiples, in a year when MU itself rose 216%. On the other five symbols, win rates sat at or just below the break-even rate for each reward multiple.
 
-I ran it on AAPL, NVDA, QQQ, SPY, TSLA with five-minute regular-session bars from 2025-12-04 to 2026-12-04, 252 trading days per symbol. This is an offline backtest of a rule. It is not a record of trades in an account.
+I ran it on AAPL, MU, NVDA, QQQ, SPY, TSLA with five-minute regular-session bars from 2025-12-04 to 2026-12-04, 252 trading days per symbol. This is an offline backtest of a rule. It is not a record of trades in an account.
 
 ## Cumulative Result by Reward Multiple
 
@@ -69,9 +69,9 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
 
 <div data-lang-body="zh" lang="zh-CN" markdown="1" hidden>
 
-**扣除成本后，这套规则在我测试的几乎所有组合里都是亏损的。**各盈亏比下的胜率都卡在保本胜率上或略低，没有哪个盈亏比显示出稳定优势。
+**扣除成本后，这套规则在我测试的六只标的里有五只是亏损的。**例外是 MU：只做多时四个盈亏比全部盈利，而 MU 本身这一年涨了 216%。其余五只标的在各盈亏比下的胜率都卡在保本胜率上或略低。
 
-测试标的是 AAPL, NVDA, QQQ, SPY, TSLA，使用 2025-12-04 至 2026-12-04 的 5 分钟盘中K线，每只标的 252 个交易日。这是对一条规则的离线回测，不是账户里的真实交易记录。
+测试标的是 AAPL, MU, NVDA, QQQ, SPY, TSLA，使用 2025-12-04 至 2026-12-04 的 5 分钟盘中K线，每只标的 252 个交易日。这是对一条规则的离线回测，不是账户里的真实交易记录。
 
 ## 不同盈亏比的累计结果
 
@@ -107,9 +107,11 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
 
 ## Reading the Numbers
 
-- **Win rates match break-even.** Before costs, a reward multiple of 1.5 needs 40% winners, 2 needs 33.3%, 3 needs 25%, and 5 needs 16.7%. The measured win rates were close to those levels.
-- **Costs decide the result.** Long only and without costs, 7 of 20 combinations ended above zero in R. With two basis points per fill, 2 did. Many signals put the stop close to the entry, so costs take a large share of each trade's risk.
-- **Adding shorts made it worse.** With costs, 0 of the 20 long-and-short combinations ended above zero.
+- **Win rates match break-even.** Before costs, a reward multiple of 1.5 needs 40% winners, 2 needs 33.3%, 3 needs 25%, and 5 needs 16.7%. The measured win rates were close to those levels on five symbols. On MU they were 3.6 to 5.6 percentage points higher.
+- **MU is one symbol in one strong year.** Long only and with costs, MU added up to +24.6 to +31.3 R, and buying with the full account each time returned +30.3% to +49.9%. Holding MU over the same period returned 216%. Most of the gain came early: +26.1 to +30.3 R in the first half of the period and −5.7 to +5.1 R in the second.
+- **The year's price move matters for a long-only rule.** From the first bar to the last, the symbols themselves moved AAPL +22%, MU +216%, NVDA −23%, QQQ +5%, SPY +7%, TSLA −9%.
+- **Costs decide the result.** Long only and without costs, 11 of 24 combinations ended above zero in R. With two basis points per fill, 6 did. Many signals put the stop close to the entry, so costs take a large share of each trade's risk.
+- **Adding shorts made it worse.** With costs, 3 of the 24 long-and-short combinations ended above zero, all of them on MU.
 - **Total R can mislead.** "Sum of % returns" adds each trade's return on its own position value, without compounding. A positive total in R with a negative sum of returns means a few trades with very small stops carried the R total.
 
 ## Position Size
@@ -121,8 +123,8 @@ R measures each trade against its own stop and says nothing about how much money
 
 What it showed:
 
-- **The limit sets most position sizes.** The median stop was 0.2% to 0.64% of the entry price, depending on the symbol. A 1% risk would therefore need a position of about 1.6 to 5.0 times the account. Without leverage, the 1% setting hit the limit on 80% to 100% of trades, and the 0.25% setting on 11% to 71%.
-- **Position size did not rescue the rule.** Long only and with costs, 3 of 20 combinations ended with a gain at 0.25% risk, 2 at 0.5%, 2 at 1%, and 1 with the full amount.
+- **The limit sets most position sizes.** The median stop was 0.2% to 0.98% of the entry price, depending on the symbol. A 1% risk would therefore need a position of about 1.0 to 5.0 times the account. Without leverage, the 1% setting hit the limit on 47% to 100% of trades, and the 0.25% setting on 8% to 71%.
+- **Position size did not change which symbols made money.** Long only and with costs, 7 of 24 combinations ended with a gain at 0.25% risk, 6 at 0.5%, 6 at 1%, and 5 with the full amount.
 - **Sizing by risk held up better than the full amount on TSLA.** At a reward multiple of 5, TSLA added up to +6.5 R. The account return was +1.8% with 0.25% risk and −21.5% with the full amount, because its losing trades tended to have wider stops than its winners.
 - The account view allows fractional shares and sizes each trade from its actual entry price.
 
@@ -138,7 +140,7 @@ What it showed:
 
 - Stops and targets are assumed to fill at their set prices, and gaps fill at the open. Market-order exits in live trading would do worse.
 - Positions can stay open overnight. Overnight gaps caused some losses larger than 1R.
-- The test covers one year, one bar size, and five symbols, with forward-adjusted prices and no out-of-sample check.
+- The test covers one year, one bar size, and six symbols, with forward-adjusted prices and no out-of-sample check.
 - A position still open at the end of the data is left out.
 
 ## Code
@@ -155,9 +157,11 @@ What it showed:
 
 ## 怎么读这些数字
 
-- **胜率与保本线持平。**不计成本时，盈亏比 1.5 需要 40% 的胜率，2 需要 33.3%，3 需要 25%，5 需要 16.7%。实测胜率都在这些水平附近。
-- **成本决定结果。**只做多且不计成本时，20 个组合里有 7 个累计 R 为正。每次成交扣 2 个基点后，只有 2 个为正。很多信号的止损离入场价很近，成本占每笔风险的比例很高。
-- **加上做空更差。**含成本时，多空都做的 20 个组合里有 0 个累计 R 为正。
+- **胜率与保本线持平。**不计成本时，盈亏比 1.5 需要 40% 的胜率，2 需要 33.3%，3 需要 25%，5 需要 16.7%。五只标的的实测胜率都在这些水平附近，MU 则高出 3.6 到 5.6 个百分点。
+- **MU 只是一只标的、一个强势年份。**只做多且含成本时，MU 累计 +24.6 到 +31.3 R，每笔都用整个账户买入的收益是 +30.3% 到 +49.9%。同期一直持有 MU 的收益是 216%。盈利主要来自前半段：前半段累计 +26.1 到 +30.3 R，后半段只有 −5.7 到 +5.1 R。
+- **只做多的规则受当年涨跌影响很大。**从第一根K线到最后一根，各标的自身的涨跌幅是 AAPL +22%, MU +216%, NVDA −23%, QQQ +5%, SPY +7%, TSLA −9%。
+- **成本决定结果。**只做多且不计成本时，24 个组合里有 11 个累计 R 为正。每次成交扣 2 个基点后，只有 6 个为正。很多信号的止损离入场价很近，成本占每笔风险的比例很高。
+- **加上做空更差。**含成本时，多空都做的 24 个组合里有 3 个累计 R 为正，全部在 MU 上。
 - **累计 R 可能有误导。**“百分比收益合计”把每笔交易相对自身仓位的收益率直接相加，不复利。累计 R 为正而百分比合计为负，说明 R 的总和主要来自少数几笔止损距离很小的交易。
 
 ## 仓位大小
@@ -169,8 +173,8 @@ R 只拿每笔交易和它自己的止损比较，不涉及这笔交易放了多
 
 结果：
 
-- **大部分仓位是由上限决定的。**各标的的止损距离中位数只有入场价的 0.2% 到 0.64%，所以每笔亏 1% 需要大约 1.6 到 5.0 倍账户资金的仓位。不加杠杆时，1% 这一档有 80% 到 100% 的交易触及上限，0.25% 这一档也有 11% 到 71%。
-- **仓位规则救不了这套规则。**只做多且含成本时，20 个组合里账户最终盈利的，风险 0.25% 有 3 个，0.5% 有 2 个，1% 有 2 个，固定金额有 1 个。
+- **大部分仓位是由上限决定的。**各标的的止损距离中位数只有入场价的 0.2% 到 0.98%，所以每笔亏 1% 需要大约 1.0 到 5.0 倍账户资金的仓位。不加杠杆时，1% 这一档有 47% 到 100% 的交易触及上限，0.25% 这一档也有 8% 到 71%。
+- **仓位规则没有改变哪些标的赚钱。**只做多且含成本时，24 个组合里账户最终盈利的，风险 0.25% 有 7 个，0.5% 有 6 个，1% 有 6 个，固定金额有 5 个。
 - **在 TSLA 上，按风险定仓比固定金额好。**盈亏比为 5 时，TSLA 累计 +6.5 R。按 0.25% 风险，账户收益是 +1.8%；按固定金额是 −21.5%，因为它亏损的交易止损距离往往比盈利的交易更大。
 - 账户视图允许买零碎股，并按实际成交价计算每笔仓位。
 
@@ -186,7 +190,7 @@ R 只拿每笔交易和它自己的止损比较，不涉及这笔交易放了多
 
 - 假设止损和止盈按设定价成交，跳空按开盘价成交。实盘用市价单出场只会更差。
 - 持仓可以过夜。隔夜跳空造成了一部分超过 1R 的亏损。
-- 只覆盖一年、一个周期、五只标的，使用前复权价格，没有做样本外检验。
+- 只覆盖一年、一个周期、六只标的，使用前复权价格，没有做样本外检验。
 - 数据结束时仍未平仓的持仓不计入。
 
 ## 代码

@@ -160,7 +160,7 @@ PCR Market Watch 的主要入口是在线看板 <https://option-chain-watcher.le
 
 首页与 Alpha Lab 项目页均链接到 Data Sources & Research Workflow（`/projects/alpha-lab/data-workflow/`）。该页说明数据来源与验证状态、覆盖范围、复权、清洗、时点可用性和样本外对照。标普 500 put 对冲文章可在 Trading Reflections 查看。
 
-研究笔记 `/projects/fractal-ema-backtest/`（`_projects/runtian-fractal-ema-backtest.md`，状态为 “Research note”）报告“三根K线分型加 EMA20/50/100 回调”入场规则的一年期 5 分钟离线回测，标的为 AAPL、NVDA、QQQ、SPY、TSLA，盈亏比为 1.5、2、3、5。页面默认英文，沿用 Trading Reflections 的语言切换和按标签页保存的方式。`assets/js/fractal-ema-backtest.js` 读取 `assets/json/fractal-ema-backtest.json` 绘制累计 R 小图和数据表；该文件只含派生统计，不含行情K线。仓位按钮可把小图和数据表从 R 切换为每只标的各自账户的复利收益：每笔风险 0.25%、0.5% 或 1% 且仓位上限为账户的 100%，或每笔都用整个账户买入；这些仍是回测数字。moomoo 策略、图表指标、参考引擎和运行脚本放在 `assets/code/fractal-ema-backtest/` 供下载。结果须表述为回测，说明 moomoo 策略尚未在客户端运行，不得写成账户业绩。
+研究笔记 `/projects/fractal-ema-backtest/`（`_projects/runtian-fractal-ema-backtest.md`，状态为 “Research note”）报告“三根K线分型加 EMA20/50/100 回调”入场规则的一年期 5 分钟离线回测，标的为 AAPL、MU、NVDA、QQQ、SPY、TSLA，盈亏比为 1.5、2、3、5。页面默认英文，沿用 Trading Reflections 的语言切换和按标签页保存的方式。`assets/js/fractal-ema-backtest.js` 读取 `assets/json/fractal-ema-backtest.json` 绘制累计 R 小图和数据表；该文件只含派生统计，不含行情K线。仓位按钮可把小图和数据表从 R 切换为每只标的各自账户的复利收益：每笔风险 0.25%、0.5% 或 1% 且仓位上限为账户的 100%，或每笔都用整个账户买入；这些仍是回测数字。moomoo 策略、图表指标、参考引擎和运行脚本放在 `assets/code/fractal-ema-backtest/` 供下载。结果须表述为回测，说明 moomoo 策略尚未在客户端运行，不得写成账户业绩。
 
 波动率建模项目新增独立的 [Lévy 波动率实验室](labs/levy-volatility/)，并提供模型源码、数据说明和中英文复现指南。该网页以美联储 H.10 美元兑日元日度汇率为基础开展新的实证实验，与项目页面中的硕士研究是两项工作。五期波动率代理、训练区间、比较基准及模拟假设均见实验室说明。实验室位于 `labs/levy-volatility/`，随现有 GitHub Pages 工作流发布。 波动率项目详情页的 Lévy Volatility Lab 小节提供直达 [Hugging Face 演示](https://volatility.levyquant.ai/) 的链接。
 
