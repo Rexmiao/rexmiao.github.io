@@ -19,11 +19,14 @@ resources:
   .fe-root { --fe-1: #257de0; --fe-2: #f47230; --fe-3: #00b894; --fe-4: #f2a600; --fe-bad: #b3261e; --fe-good: #1a7f37; margin: 1.5rem 0; }
   html[data-theme="dark"] .fe-root { --fe-1: #338ced; --fe-2: #e76624; --fe-3: #00a888; --fe-4: #d28e05; --fe-bad: #eb6263; --fe-good: #0aac23; }
   .fe-meta { display: flex; justify-content: flex-end; margin-bottom: 0.5rem; }
-  .fe-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.75rem 0; }
+  .fe-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0; }
   .fe-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--global-divider-color); border-radius: 1.1rem; overflow: hidden; }
   .fe-seg button { border: 0; background: var(--global-card-bg-color); color: var(--global-text-color-light); padding: 0.3rem 0.9rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
   .fe-seg button[aria-pressed="true"] { background: var(--global-theme-color); color: var(--global-bg-color); }
   .fe-seg button span { color: inherit; }
+  .fe-field { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--global-text-color-light); }
+  .fe-field[hidden] { display: none; }
+  .fe-field input { width: 5.5rem; padding: 0.25rem 0.5rem; font: inherit; color: var(--global-text-color); background: var(--global-card-bg-color); border: 1px solid var(--global-divider-color); border-radius: 8px; }
   .fe-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; margin: 0.5rem 0; }
   .fe-legend i, .fe-tip i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
   i.fe-s1 { background: var(--fe-1); } i.fe-s2 { background: var(--fe-2); } i.fe-s3 { background: var(--fe-3); } i.fe-s4 { background: var(--fe-4); }
@@ -63,7 +66,7 @@ I ran it on AAPL, MU, NVDA, QQQ, SPY, TSLA with five-minute regular-session bars
 
 ## Cumulative Result by Reward Multiple
 
-Each line adds up the result of every closed trade in R, where 1R is the distance from the entry price to the fixed stop. All panels share one vertical scale. The buttons switch between long-only and long-and-short, and between results with and without costs. Costs are one basis point of commission and one basis point of slippage on each fill. The last group of buttons replaces R with the return of an account under a position-size rule, described under Position Size below.
+Each line adds up the result of every closed trade in R, where 1R is the distance from the entry price to the fixed stop. All panels share one vertical scale. The buttons switch between long-only and long-and-short, and between results with and without costs. Costs are one basis point of commission and one basis point of slippage on each fill. The last group of buttons replaces R with the return of an account at a position size you type in, described under Position Size below.
 
 </div>
 
@@ -75,7 +78,7 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
 
 ## 不同盈亏比的累计结果
 
-每条线把每笔已平仓交易的结果按 R 累加，1R 等于入场价到固定止损的距离。所有小图共用同一个纵轴刻度。按钮可以切换只做多与多空都做，以及含成本与不含成本。成本按每次成交 1 个基点佣金加 1 个基点滑点计算。最后一组按钮把 R 换成按某种仓位规则计算的账户收益，说明见下面的“仓位大小”。
+每条线把每笔已平仓交易的结果按 R 累加，1R 等于入场价到固定止损的距离。所有小图共用同一个纵轴刻度。按钮可以切换只做多与多空都做，以及含成本与不含成本。成本按每次成交 1 个基点佣金加 1 个基点滑点计算。最后一组按钮把 R 换成按你输入的仓位计算的账户收益，说明见下面的“仓位大小”。
 
 </div>
 
@@ -91,11 +94,11 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
     </div>
     <div class="fe-seg" data-key="size" role="group">
       <button type="button" data-value="r" aria-pressed="true"><span data-lang-body="en">In R</span><span data-lang-body="zh" hidden>按 R 计</span></button>
-      <button type="button" data-value="risk0.25" aria-pressed="false"><span data-lang-body="en">0.25% risk</span><span data-lang-body="zh" hidden>风险 0.25%</span></button>
-      <button type="button" data-value="risk0.5" aria-pressed="false"><span data-lang-body="en">0.5% risk</span><span data-lang-body="zh" hidden>风险 0.5%</span></button>
-      <button type="button" data-value="risk1" aria-pressed="false"><span data-lang-body="en">1% risk</span><span data-lang-body="zh" hidden>风险 1%</span></button>
-      <button type="button" data-value="fixed" aria-pressed="false"><span data-lang-body="en">Full amount</span><span data-lang-body="zh" hidden>固定金额</span></button>
+      <button type="button" data-value="pos" aria-pressed="false"><span data-lang-body="en">Fixed position</span><span data-lang-body="zh" hidden>固定仓位</span></button>
+      <button type="button" data-value="risk" aria-pressed="false"><span data-lang-body="en">Fixed risk</span><span data-lang-body="zh" hidden>固定风险</span></button>
     </div>
+    <label class="fe-field" data-field="pos" hidden><span class="fe-field-name"></span><input type="number" data-input="pos" min="0" max="400" step="5" value="100" inputmode="decimal" /><span class="fe-field-unit"></span></label>
+    <label class="fe-field" data-field="risk" hidden><span class="fe-field-name"></span><input type="number" data-input="risk" min="0" max="10" step="0.05" value="0.25" inputmode="decimal" /><span class="fe-field-unit"></span></label>
   </div>
   <div class="fe-legend"></div>
   <div class="fe-charts"></div>
@@ -116,17 +119,21 @@ Each line adds up the result of every closed trade in R, where 1R is the distanc
 
 ## Position Size
 
-R measures each trade against its own stop and says nothing about how much money is in the trade. The position-size buttons replay the same trades through one account per symbol, compounding from trade to trade, with no leverage.
+R measures each trade against its own stop and says nothing about how much money is in the trade. The last group of buttons above the charts turns the same trades into an account, one per symbol, compounding from trade to trade.
 
-- **0.25%, 0.5%, or 1% risk.** Each trade is sized so that a stop-out loses that share of the account. The position is limited to 100% of the account.
-- **Full amount.** Every trade buys with the whole account, whatever the stop distance.
+- **Fixed position.** Type the share of the account that goes into every trade. 100% means the whole account each time. Above 100% means borrowing, and the calculator leaves out interest and margin calls.
+- **Fixed risk.** Type the share of the account a stop-out should lose, and the largest position allowed. A closer stop gives a larger position, up to that limit.
+
+The charts and the table then show the result for the size you typed: return, maximum drawdown, volatility, and the Sharpe, Sortino, and Calmar ratios. They come from the account value at each day's close, with open trades valued at that day's last price, annualised with 252 trading days and a risk-free rate of zero. Other platforms may use a different risk-free rate, so their ratios will not match exactly.
 
 What it showed:
 
-- **The limit sets most position sizes.** The median stop was 0.2% to 0.98% of the entry price, depending on the symbol. A 1% risk would therefore need a position of about 1.0 to 5.0 times the account. Without leverage, the 1% setting hit the limit on 47% to 100% of trades, and the 0.25% setting on 8% to 71%.
-- **Position size did not change which symbols made money.** Long only and with costs, 7 of 24 combinations ended with a gain at 0.25% risk, 6 at 0.5%, 6 at 1%, and 5 with the full amount.
-- **Sizing by risk held up better than the full amount on TSLA.** At a reward multiple of 5, TSLA added up to +6.5 R. The account return was +1.8% with 0.25% risk and −21.5% with the full amount, because its losing trades tended to have wider stops than its winners.
-- The account view allows fractional shares and sizes each trade from its actual entry price.
+- **Drawdown and return both scale with the position.** At half the position the drawdown is about half, and so is the return. Sharpe and Sortino barely change, so a ratio cannot tell you how much to put in. The drawdown you can accept does.
+- **The best position was zero in 19 of 24 cases.** The "Best position" column is the fixed position between 0% and 400% that ended with the most money, long only or long and short as selected. A rule that loses on average loses less the less you put in. Long only and with costs, it was above zero only on MU (235% to 325%) and on NVDA at a reward multiple of 5 (85%).
+- **MU's best position was not usable.** At those sizes the account returned +48.6% to +112.1% with a maximum drawdown of 58.0% to 71.7%. That figure is fitted to the same year it is scored on, so it describes the past and should not be used to set a future position. With the whole account in each trade, MU returned +30.3% to +49.9% with a drawdown of 20.7% to 38.0%.
+- **With fixed risk, the limit sets most position sizes.** The median stop was 0.2% to 0.98% of the entry price, depending on the symbol. A 1% risk would need a position of about 1.0 to 5.0 times the account. With a 100% limit, a 1% risk hit the limit on 47% to 100% of trades, and a 0.25% risk on 8% to 71%.
+- **Sizing by risk held up better than a fixed position on TSLA.** At a reward multiple of 5, TSLA added up to +6.5 R. The account return was +1.8% with 0.25% risk and a 100% limit, and −21.5% with a 100% fixed position, because its losing trades tended to have wider stops than its winners.
+- The calculator allows fractional shares and sizes each trade from its actual entry price.
 
 ## The Rule
 
@@ -166,17 +173,21 @@ What it showed:
 
 ## 仓位大小
 
-R 只拿每笔交易和它自己的止损比较，不涉及这笔交易放了多少钱。仓位按钮把同一批交易放进每只标的各自的一个账户里重算，逐笔复利，不加杠杆。
+R 只拿每笔交易和它自己的止损比较，不涉及这笔交易放了多少钱。图表上方最后一组按钮把同一批交易换算成账户，每只标的一个账户，逐笔复利。
 
-- **风险 0.25%、0.5% 或 1%。**每笔的仓位按“打到止损时亏掉账户的这个比例”来定，仓位上限为账户的 100%。
-- **固定金额。**不管止损远近，每笔都用整个账户买入。
+- **固定仓位。**输入每笔交易投入账户资金的百分比。100% 表示每次都用整个账户；超过 100% 表示借钱，计算不含利息和追加保证金。
+- **固定风险。**输入打到止损时愿意亏掉账户的百分比，以及允许的最大仓位。止损越近仓位越大，但不超过这个上限。
+
+图表和数据表随即按你输入的仓位给出：收益、最大回撤、波动率，以及夏普、索提诺、卡玛三个比率。它们用每个交易日收盘时的账户净值计算，未平仓的交易按当日最后价格估值，按 252 个交易日年化，无风险利率取零。其他平台可能使用不同的无风险利率，所以比率不会完全一致。
 
 结果：
 
-- **大部分仓位是由上限决定的。**各标的的止损距离中位数只有入场价的 0.2% 到 0.98%，所以每笔亏 1% 需要大约 1.0 到 5.0 倍账户资金的仓位。不加杠杆时，1% 这一档有 47% 到 100% 的交易触及上限，0.25% 这一档也有 8% 到 71%。
-- **仓位规则没有改变哪些标的赚钱。**只做多且含成本时，24 个组合里账户最终盈利的，风险 0.25% 有 7 个，0.5% 有 6 个，1% 有 6 个，固定金额有 5 个。
-- **在 TSLA 上，按风险定仓比固定金额好。**盈亏比为 5 时，TSLA 累计 +6.5 R。按 0.25% 风险，账户收益是 +1.8%；按固定金额是 −21.5%，因为它亏损的交易止损距离往往比盈利的交易更大。
-- 账户视图允许买零碎股，并按实际成交价计算每笔仓位。
+- **回撤和收益都随仓位等比例变化。**仓位减半，回撤大约减半，收益也大约减半。夏普和索提诺几乎不变，所以比率不能告诉你该放多少仓位，能接受多大回撤才是决定因素。
+- **24 个组合里有 19 个的最佳仓位是零。**“最佳仓位”一列是在 0% 到 400% 之间期末资金最多的那个固定仓位，随上方所选的只做多或多空都做而变。平均下来亏钱的规则，放得越少亏得越少。只做多且含成本时，只有 MU（235% 到 325%）和盈亏比为 5 的 NVDA（85%）大于零。
+- **MU 的最佳仓位并不可用。**按这些仓位，账户收益是 +48.6% 到 +112.1%，最大回撤是 58.0% 到 71.7%。这个数字是用同一年的数据拟合再打分的，只能描述过去，不应该用来定以后的仓位。每笔都用整个账户时，MU 的收益是 +30.3% 到 +49.9%，回撤是 20.7% 到 38.0%。
+- **固定风险时，大部分仓位是由上限决定的。**各标的的止损距离中位数只有入场价的 0.2% 到 0.98%，所以每笔亏 1% 需要大约 1.0 到 5.0 倍账户资金的仓位。上限为 100% 时，1% 风险有 47% 到 100% 的交易触及上限，0.25% 风险也有 8% 到 71%。
+- **在 TSLA 上，按风险定仓比固定仓位好。**盈亏比为 5 时，TSLA 累计 +6.5 R。按 0.25% 风险、上限 100%，账户收益是 +1.8%；按 100% 固定仓位是 −21.5%，因为它亏损的交易止损距离往往比盈利的交易更大。
+- 计算允许买零碎股，并按实际成交价计算每笔仓位。
 
 ## 规则
 

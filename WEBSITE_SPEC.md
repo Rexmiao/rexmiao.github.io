@@ -662,9 +662,12 @@ EMA20/50/100 pullbacks on AAPL, MU, NVDA, QQQ, SPY, and TSLA at reward multiples
 and the same per-tab storage. `assets/js/fractal-ema-backtest.js` draws the
 cumulative-R panels and the table from `assets/json/fractal-ema-backtest.json`,
 which holds derived statistics only and no market bars. A position-size control
-switches the panels and table from R to a compounded account return per symbol
-under 0.25%, 0.5%, or 1% risk per trade with a 100% position limit, or with the
-full account in every trade; these are still backtest figures. The moomoo strategy,
+switches the panels and table from R to a compounded account per symbol. The
+reader types a fixed position per trade, or a risk per trade with a position
+limit, and the script computes return, maximum drawdown, volatility, Sharpe,
+Sortino, and Calmar from daily account values (252 days, zero risk-free rate),
+plus the fixed position between 0% and 400% with the highest final value. These
+are still backtest figures, and the best position is fitted to the same data. The moomoo strategy,
 chart indicator, reference engine, and run script are downloads under
 `assets/code/fractal-ema-backtest/`. Describe the results as a backtest, state
 that the moomoo strategy has not been run in the client, and do not present them

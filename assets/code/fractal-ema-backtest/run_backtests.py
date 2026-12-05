@@ -105,6 +105,78 @@ def account(trades, risk_pct, cap_pct=POSITION_CAP):
                 cap=100.0 * capped / count if count else 0.0, curve=curve)
 
 
+def daily_marks(bars, trades):
+    """For each trade: [stop distance %, day, return %, day, return %, ...].
+
+    One (day index, return on the position's entry value) pair per trading day
+    the trade was open: the gross return at that day's last bar while it is still
+    open, and the net return after costs on the day it closed.
+    """
+    index = {bar.timestamp: i for i, bar in enumerate(bars)}
+    day_of, day = [], 0
+    for bar in bars:
+        day_of.append(day)
+        day += bar.session_end
+    rows = []
+    for trade in trades:
+        sign = 1.0 if trade.side == "long" else -1.0
+        first, last = index[trade.entry_timestamp], index[trade.exit_timestamp]
+        row = [100.0 * trade.initial_risk_per_unit / trade.entry_price]
+        for i in range(first, last):
+            if bars[i].session_end:
+                row += [day_of[i], 100.0 * sign * (bars[i].close / trade.entry_price - 1.0)]
+        row += [day_of[last], 100.0 * trade.net_pnl / (trade.entry_price * trade.quantity)]
+        rows.append(row)
+    return rows
+
+
+def account_daily(marks, days, position_pct, risk_pct=None):
+    """Daily account value (start = 1) for a chosen position size, and its statistics.
+
+    position_pct is the share of the account put into each trade.  With risk_pct
+    it becomes the upper limit, and the position is sized so a stop-out loses
+    risk_pct of the account.  Above 100 means borrowing; interest and margin
+    calls are not modelled.  Annualised with 252 days and a zero risk-free rate.
+    """
+    values, equity = [None] * days, 1.0
+    for row in marks:
+        weight = position_pct / 100.0
+        if risk_pct is not None:
+            weight = min(weight, risk_pct / row[0])
+        base = equity
+        for k in range(1, len(row), 2):
+            equity = max(0.0, base * (1.0 + weight * row[k + 1] / 100.0))
+            values[row[k]] = equity
+    previous = 1.0
+    for day in range(days):
+        previous = values[day] = previous if values[day] is None else values[day]
+    returns = [values[0] - 1.0] + [values[d] / values[d - 1] - 1.0 if values[d - 1] else 0.0
+                                   for d in range(1, days)]
+    peak = worst = 0.0
+    for value in [1.0] + values:
+        peak = max(peak, value)
+        worst = max(worst, 1.0 - value / peak)
+    mean = sum(returns) / days
+    volatility = (252 * sum((r - mean) ** 2 for r in returns) / (days - 1)) ** 0.5
+    downside = (252 * sum(min(r, 0.0) ** 2 for r in returns) / days) ** 0.5
+    annual = values[-1] ** (252.0 / days) - 1.0
+    ratio = lambda bottom: annual / bottom if bottom > 0 else None
+    return dict(values=values, ret=100.0 * (values[-1] - 1.0), dd=100.0 * worst,
+                vol=100.0 * volatility, sharpe=ratio(volatility), sortino=ratio(downside),
+                calmar=ratio(worst))
+
+
+def best_position(marks, days, limit=400):
+    """The fixed position size (whole percent, 0..limit) with the highest final
+    account value.  It is fitted to the same trades it is scored on."""
+    def final(position):
+        equity = 1.0
+        for row in marks:
+            equity = max(0.0, equity * (1.0 + position / 100.0 * row[-1] / 100.0))
+        return equity
+    return max(range(limit + 1), key=final)
+
+
 def main(data_dir):
     records = []
     for path in sorted(Path(data_dir).glob("*_5m.csv")):
