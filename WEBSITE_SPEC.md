@@ -2,7 +2,7 @@
 
 [简体中文](WEBSITE_SPEC.zh-CN.md) | **English**
 
-Updated: 2026-11-30.
+Updated: 2026-12-05.
 
 ## Website and deployment
 
@@ -355,14 +355,33 @@ Category crumbs link to the existing section anchors. Jekyll resource pages set
 from their collection. The standalone Lévy lab and methodology show the same
 hierarchy in their own bilingual navigation.
 
-| Project                                        | Detail page                      | Category              |
-| ---------------------------------------------- | -------------------------------- | --------------------- |
-| PCR Market Watch                               | `/projects/pcr-market-watch/`    | Quantitative Research |
-| Alpha Lab                                      | `/projects/alpha-lab/`           | Quantitative Research |
-| Volatility Modeling with Lévy and OU Processes | `/projects/volatility-modeling/` | Quantitative Research |
-| Trading Reflections                            | `/projects/trading-reflections/` | Trading               |
-| Quick Annotator                                | `/projects/quick-annotator/`     | Research Software     |
-| HistoQC                                        | `/projects/histoqc/`             | Research Software     |
+AI Education is a separate category for independent personal projects. Its first
+entry, Little Chinese Adventurers, is a family Mandarin-learning game at
+`/projects/little-chinese-adventurers/`, with public source at
+`Rexmiao/little-chinese-adventurers`, a Windows EXE under GitHub Releases,
+and links to `SPEC.md`, `DESKTOP.md`, and `BUILD.md`. It combines 24 authored
+story-based missions, hands-on interactions, three selectable offline narration
+voices, and tracing practice for seven simple Chinese characters. AI supports
+development and pre-generated narration; the game does not claim adaptive AI,
+pronunciation assessment, or handwriting recognition.
+
+The Projects navigation includes `AI Education` and labels that section
+"Independent personal projects for family learning and education." The project
+page sets `independent_project: true`. For that page only,
+`_includes/footer.liquid` omits the "Part of Lévy Quant" affiliation text while
+retaining the personal copyright and hosting credits. The existing header's
+ordinary link to the hub remains navigation. Other pages, categories, primary
+navigation, domain, and deployment behavior retain their existing settings.
+
+| Project                                        | Detail page                             | Category              |
+| ---------------------------------------------- | --------------------------------------- | --------------------- |
+| PCR Market Watch                               | `/projects/pcr-market-watch/`           | Quantitative Research |
+| Alpha Lab                                      | `/projects/alpha-lab/`                  | Quantitative Research |
+| Volatility Modeling with Lévy and OU Processes | `/projects/volatility-modeling/`        | Quantitative Research |
+| Trading Reflections                            | `/projects/trading-reflections/`        | Trading               |
+| Quick Annotator                                | `/projects/quick-annotator/`            | Research Software     |
+| HistoQC                                        | `/projects/histoqc/`                    | Research Software     |
+| Little Chinese Adventurers                     | `/projects/little-chinese-adventurers/` | AI Education          |
 
 Trading Reflections is the user's personal trading journal. The archive lists
 published, dated entries newest first and links back to `/projects/#trading`.

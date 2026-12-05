@@ -2,10 +2,10 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: Quantitative Research, Trading Reflections, and Scientific Software
+description: Quantitative Research, Trading Reflections, Scientific Software, and AI Education
 nav: true
 nav_order: 3
-display_categories: [Quantitative Research, Trading, Research Software]
+display_categories: [Quantitative Research, Trading, Research Software, AI Education]
 ---
 
 {% assign portfolio_projects = site.projects | where: "portfolio", "runtian" %}
@@ -29,6 +29,9 @@ display_categories: [Quantitative Research, Trading, Research Software]
   {% assign category_id = category | slugify %}
   <section class="project-section" aria-labelledby="{{ category_id }}">
     <h2 class="project-category" id="{{ category_id }}">{{ category }}</h2>
+    {% if category == "AI Education" %}
+      <p>Independent personal projects for family learning and education.</p>
+    {% endif %}
     {% assign category_projects = portfolio_projects | where: "category", category | sort: "importance" %}
     <div class="project-grid">
       {% for project in category_projects %}

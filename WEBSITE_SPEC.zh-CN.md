@@ -2,7 +2,7 @@
 
 **简体中文** | [English](WEBSITE_SPEC.md)
 
-更新日期：2026-11-30。
+更新日期：2026-12-05。
 
 ## 网站与部署
 
@@ -84,14 +84,19 @@ ISFTD 2024 条目记录在阿姆斯特丹参会，并注明会议议程将用户
 
 项目卡片链接至项目概览，并按 `resources` 设置显示常用资料的直达入口。面包屑依次显示 Projects、分类、项目和当前资料或文章，分类沿用已有锚点。Jekyll 子页用 `project_parent` 指定父项目，交易复盘文章从集合设置继承。独立的 Lévy 实验室和数据方法页提供同样层级的双语导航。
 
-| 项目                                           | 详情页                           | 分类                  |
-| ---------------------------------------------- | -------------------------------- | --------------------- |
-| PCR Market Watch                               | `/projects/pcr-market-watch/`    | Quantitative Research |
-| Alpha Lab                                      | `/projects/alpha-lab/`           | Quantitative Research |
-| Volatility Modeling with Lévy and OU Processes | `/projects/volatility-modeling/` | Quantitative Research |
-| Trading Reflections                            | `/projects/trading-reflections/` | Trading               |
-| Quick Annotator                                | `/projects/quick-annotator/`     | Research Software     |
-| HistoQC                                        | `/projects/histoqc/`             | Research Software     |
+AI Education 是独立个人项目分类。首个项目 Little Chinese Adventurers（小小中文探险家）位于 `/projects/little-chinese-adventurers/`，公开源码仓库为 `Rexmiao/little-chinese-adventurers`，Windows EXE 放在 GitHub Releases，项目页同时链接 `SPEC.md`、`DESKTOP.md` 和 `BUILD.md`。游戏包含 24 个固定文稿的故事任务、拖放互动、三种可选离线配音，以及七个简单汉字的描写练习。AI 用于辅助开发和预先生成配音；不把游戏描述成自适应 AI，也不声称提供自动发音评分或笔迹识别。
+
+Projects 分类导航增加 `AI Education`，该分类说明为 "Independent personal projects for family learning and education."。新项目页设置 `independent_project: true`；`_includes/footer.liquid` 只在带此标记的页面省略 "Part of Lévy Quant" 归属文字，保留个人版权和托管信息。页眉原有的主站链接仍是普通导航入口。其他页面、项目分类、五个主导航、域名和部署流程保持原有规则。
+
+| 项目                                           | 详情页                                  | 分类                  |
+| ---------------------------------------------- | --------------------------------------- | --------------------- |
+| PCR Market Watch                               | `/projects/pcr-market-watch/`           | Quantitative Research |
+| Alpha Lab                                      | `/projects/alpha-lab/`                  | Quantitative Research |
+| Volatility Modeling with Lévy and OU Processes | `/projects/volatility-modeling/`        | Quantitative Research |
+| Trading Reflections                            | `/projects/trading-reflections/`        | Trading               |
+| Quick Annotator                                | `/projects/quick-annotator/`            | Research Software     |
+| HistoQC                                        | `/projects/histoqc/`                    | Research Software     |
+| Little Chinese Adventurers                     | `/projects/little-chinese-adventurers/` | AI Education          |
 
 Trading Reflections 是用户的个人交易复盘栏目。归档按日期倒序列出已发布的复盘，可点击标题看全文。文章页提供返回归档的链接，归档提供返回 `/projects/#trading` 的链接。用 `TRADING_REFLECTION_TEMPLATE.md` 写作，未确认草稿在仓库外的 `../.work/trading-reflections/` 内按 `YYYY-MM-DD-short-title.md` 保存。用户确认具体版本后，才在 `_trading_reflections/` 内准备 `published: true` 的文章文件。原始笔记与未确认稿不进入公开仓库；`published: false` 只能阻止网页展示，不能隐藏 GitHub 原文。站点构建排除模板、草稿和未来日期的条目。
 

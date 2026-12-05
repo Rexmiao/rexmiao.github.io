@@ -1,10 +1,15 @@
+{% assign display_footer_text = site.footer_text %}
+{% if page.independent_project %}
+  {% assign display_footer_text = display_footer_text | remove: 'Part of <a href="https://levyquant.ai/">Lévy Quant</a>.' %}
+{% endif %}
+
 {% if site.footer_fixed %}
   <footer class="fixed-bottom" role="contentinfo">
     <div class="container mt-0">
       &copy; Copyright {{ site.time | date: '%Y' }}
       {{ site.first_name }}
       {{ site.middle_name }}
-      {{ site.last_name }}. {{ site.footer_text }}
+      {{ site.last_name }}. {{ display_footer_text }}
       {% if site.impressum_path %}
         <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
       {% endif %}
@@ -19,7 +24,7 @@
       &copy; Copyright {{ site.time | date: '%Y' }}
       {{ site.first_name }}
       {{ site.middle_name }}
-      {{ site.last_name }}. {{ site.footer_text }}
+      {{ site.last_name }}. {{ display_footer_text }}
       {% if site.impressum_path %}
         <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
       {% endif %}
