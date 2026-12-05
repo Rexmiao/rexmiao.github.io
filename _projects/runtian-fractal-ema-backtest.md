@@ -1,0 +1,164 @@
+---
+layout: page
+title: "Three-Bar Fractal and EMA Pullback: A One-Year Backtest"
+title_zh: 三根K线分型加 EMA 回调：一年回测
+permalink: /projects/fractal-ema-backtest/
+description: I tested a three-bar fractal entry with EMA20/50/100 pullbacks on a year of five-minute bars. After costs it lost money in almost every combination.
+description_zh: 我用一年的 5 分钟K线测试了“三根K线分型加 EMA20/50/100 回调”的入场规则。扣除成本后，几乎所有组合都是亏损的。
+category: Quantitative Research
+importance: 6
+portfolio: runtian
+status: Research note
+resources:
+  - title: moomoo strategy code
+    kind: code
+    url: /assets/code/fractal-ema-backtest/moomoo_strategy.py
+---
+
+<style>
+  .fe-root { --fe-1: #257de0; --fe-2: #f47230; --fe-3: #00b894; --fe-4: #f2a600; --fe-bad: #b3261e; --fe-good: #1a7f37; margin: 1.5rem 0; }
+  html[data-theme="dark"] .fe-root { --fe-1: #338ced; --fe-2: #e76624; --fe-3: #00a888; --fe-4: #d28e05; --fe-bad: #eb6263; --fe-good: #0aac23; }
+  .fe-meta { display: flex; justify-content: flex-end; margin-bottom: 0.5rem; }
+  .fe-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.75rem 0; }
+  .fe-seg { display: inline-flex; border: 1px solid var(--global-divider-color); border-radius: 999px; overflow: hidden; }
+  .fe-seg button { border: 0; background: var(--global-card-bg-color); color: var(--global-text-color-light); padding: 0.3rem 0.9rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+  .fe-seg button[aria-pressed="true"] { background: var(--global-theme-color); color: var(--global-bg-color); }
+  .fe-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; margin: 0.5rem 0; }
+  .fe-legend i, .fe-tip i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  i.fe-s1 { background: var(--fe-1); } i.fe-s2 { background: var(--fe-2); } i.fe-s3 { background: var(--fe-3); } i.fe-s4 { background: var(--fe-4); }
+  .fe-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.9rem; }
+  .fe-card { position: relative; background: var(--global-card-bg-color); border: 1px solid var(--global-divider-color); border-radius: 10px; padding: 0.7rem 0.7rem 0.3rem; }
+  .fe-card h3 { margin: 0 0 0.2rem; font-size: 0.95rem; }
+  .fe-card svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .fe-card svg text { fill: var(--global-text-color-light); font-size: 11px; }
+  .fe-card svg text.fe-end { fill: var(--global-text-color); }
+  .fe-grid { stroke: var(--global-divider-color); stroke-width: 1; opacity: 0.6; }
+  .fe-zero, .fe-cross { stroke: var(--global-text-color-light); stroke-width: 1; }
+  .fe-line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+  path.fe-s1 { stroke: var(--fe-1); } path.fe-s2 { stroke: var(--fe-2); } path.fe-s3 { stroke: var(--fe-3); } path.fe-s4 { stroke: var(--fe-4); }
+  circle.fe-s1 { fill: var(--fe-1); } circle.fe-s2 { fill: var(--fe-2); } circle.fe-s3 { fill: var(--fe-3); } circle.fe-s4 { fill: var(--fe-4); }
+  .fe-tip { position: absolute; display: none; pointer-events: none; z-index: 2; white-space: nowrap; font-size: 0.78rem; padding: 0.35rem 0.55rem; background: var(--global-card-bg-color); color: var(--global-text-color); border: 1px solid var(--global-divider-color); border-radius: 8px; }
+  .fe-tip i { width: 8px; height: 8px; border-radius: 50%; }
+  .fe-scroll { overflow-x: auto; margin-top: 1rem; }
+  .fe-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .fe-table th, .fe-table td { padding: 0.4rem 0.6rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--global-divider-color); }
+  .fe-table th:nth-child(-n + 2), .fe-table td:nth-child(-n + 2) { text-align: left; }
+  .fe-table th { color: var(--global-text-color-light); font-weight: 600; }
+  .fe-neg { color: var(--fe-bad); } .fe-pos { color: var(--fe-good); }
+</style>
+
+<div class="fe-meta">
+  <div class="lang-switch" role="group" aria-label="Page language / 页面语言" data-title-en="{{ page.title | escape }}" data-title-zh="{{ page.title_zh | escape }}" data-description-en="{{ page.description | escape }}" data-description-zh="{{ page.description_zh | escape }}" data-lang="en" hidden>
+    <button type="button" data-set-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+    <button type="button" data-set-lang="zh" aria-pressed="false" lang="zh-CN" aria-label="中文">中</button>
+  </div>
+</div>
+
+<div data-lang-body="en" lang="en" markdown="1">
+
+**After costs, the rule lost money in almost every combination I tested.** Win rates sat at or just below the break-even rate for each reward multiple, so no reward setting showed a stable edge.
+
+I ran it on AAPL, NVDA, QQQ, SPY, TSLA with five-minute regular-session bars from 2025-12-04 to 2026-12-04, 252 trading days per symbol. This is an offline backtest of a rule. It is not a record of trades in an account.
+
+## Cumulative Result by Reward Multiple
+
+Each line adds up the result of every closed trade in R, where 1R is the distance from the entry price to the fixed stop. All panels share one vertical scale. The buttons switch between long-only and long-and-short, and between results with and without costs. Costs are one basis point of commission and one basis point of slippage on each fill.
+
+</div>
+
+<div data-lang-body="zh" lang="zh-CN" markdown="1" hidden>
+
+**扣除成本后，这套规则在我测试的几乎所有组合里都是亏损的。**各盈亏比下的胜率都卡在保本胜率上或略低，没有哪个盈亏比显示出稳定优势。
+
+测试标的是 AAPL, NVDA, QQQ, SPY, TSLA，使用 2025-12-04 至 2026-12-04 的 5 分钟盘中K线，每只标的 252 个交易日。这是对一条规则的离线回测，不是账户里的真实交易记录。
+
+## 不同盈亏比的累计结果
+
+每条线把每笔已平仓交易的结果按 R 累加，1R 等于入场价到固定止损的距离。所有小图共用同一个纵轴刻度。按钮可以切换只做多与多空都做，以及含成本与不含成本。成本按每次成交 1 个基点佣金加 1 个基点滑点计算。
+
+</div>
+
+<div class="fe-root" data-src="{{ '/assets/json/fractal-ema-backtest.json' | relative_url }}">
+  <div class="fe-controls">
+    <div class="fe-seg" data-key="side" role="group">
+      <button type="button" data-value="long" aria-pressed="true"><span data-lang-body="en">Long only</span><span data-lang-body="zh" hidden>只做多</span></button>
+      <button type="button" data-value="both" aria-pressed="false"><span data-lang-body="en">Long and short</span><span data-lang-body="zh" hidden>多空都做</span></button>
+    </div>
+    <div class="fe-seg" data-key="cost" role="group">
+      <button type="button" data-value="cost" aria-pressed="true"><span data-lang-body="en">With costs</span><span data-lang-body="zh" hidden>含成本</span></button>
+      <button type="button" data-value="free" aria-pressed="false"><span data-lang-body="en">No costs</span><span data-lang-body="zh" hidden>不含成本</span></button>
+    </div>
+  </div>
+  <div class="fe-legend"></div>
+  <div class="fe-charts"></div>
+  <div class="fe-scroll"><table class="fe-table"></table></div>
+</div>
+<script src="{{ '/assets/js/fractal-ema-backtest.js' | relative_url }}" defer></script>
+
+<div data-lang-body="en" lang="en" markdown="1">
+
+## Reading the Numbers
+
+- **Win rates match break-even.** Before costs, a reward multiple of 1.5 needs 40% winners, 2 needs 33.3%, 3 needs 25%, and 5 needs 16.7%. The measured win rates were close to those levels.
+- **Costs decide the result.** Long only and without costs, 7 of 20 combinations ended above zero in R. With two basis points per fill, 2 did. Many signals put the stop close to the entry, so costs take a large share of each trade's risk.
+- **Adding shorts made it worse.** With costs, 0 of the 20 long-and-short combinations ended above zero.
+- **Total R can mislead.** "Sum of % returns" adds each trade's return on its own position value, without compounding. A positive total in R with a negative sum of returns means a few trades with very small stops carried the R total.
+
+## The Rule
+
+1. **Trend.** For longs, EMA20 is above EMA50, EMA50 is above EMA100, and the close is above EMA100. Shorts mirror this.
+2. **Pullback.** Price touches EMA20 after a full bar away from it. The first three-bar fractal that forms afterwards is the signal. A three-bar fractal is a bar whose low is below the lows on both sides, or whose high is above the highs on both sides.
+3. **Entry.** The open of the bar after the fractal is confirmed.
+4. **Stop.** EMA50 at the signal bar, or EMA100 if the pullback went through EMA50. It stays fixed.
+5. **Target.** The actual entry price plus the reward multiple times the distance to the stop.
+
+## Limits of This Test
+
+- Stops and targets are assumed to fill at their set prices, and gaps fill at the open. Market-order exits in live trading would do worse.
+- Positions can stay open overnight. Overnight gaps caused some losses larger than 1R.
+- The test covers one year, one bar size, and five symbols, with forward-adjusted prices and no out-of-sample check.
+- A position still open at the end of the data is left out.
+
+## Code
+
+- [moomoo strategy](/assets/code/fractal-ema-backtest/moomoo_strategy.py) for the moomoo desktop Algo code editor. I checked its interface against the official manual and tested it offline against a mock. It has not been run in the moomoo client.
+- [moomoo chart indicator](/assets/code/fractal-ema-backtest/moomoo_indicator.py) draws the fractals, the three EMAs, and the entry candidates.
+- [Reference backtest engine](/assets/code/fractal-ema-backtest/strategy_reference.py) and [the script that produced these results](/assets/code/fractal-ema-backtest/run_backtests.py). They use only the Python standard library. Market data is not included.
+
+[All projects]({{ '/projects/' | relative_url }})
+
+</div>
+
+<div data-lang-body="zh" lang="zh-CN" markdown="1" hidden>
+
+## 怎么读这些数字
+
+- **胜率与保本线持平。**不计成本时，盈亏比 1.5 需要 40% 的胜率，2 需要 33.3%，3 需要 25%，5 需要 16.7%。实测胜率都在这些水平附近。
+- **成本决定结果。**只做多且不计成本时，20 个组合里有 7 个累计 R 为正。每次成交扣 2 个基点后，只有 2 个为正。很多信号的止损离入场价很近，成本占每笔风险的比例很高。
+- **加上做空更差。**含成本时，多空都做的 20 个组合里有 0 个累计 R 为正。
+- **累计 R 可能有误导。**“百分比收益合计”把每笔交易相对自身仓位的收益率直接相加，不复利。累计 R 为正而百分比合计为负，说明 R 的总和主要来自少数几笔止损距离很小的交易。
+
+## 规则
+
+1. **趋势。**做多要求 EMA20 高于 EMA50、EMA50 高于 EMA100，且收盘高于 EMA100。做空对称。
+2. **回调。**整根K线离开 EMA20 之后再次触及。此后形成的第一个三根K线分型就是信号。三根K线分型指中间一根的低点低于左右两根的低点，或高点高于左右两根的高点。
+3. **入场。**分型确认后下一根K线的开盘。
+4. **止损。**信号K线上的 EMA50；回调穿过 EMA50 时改用 EMA100。此后固定不动。
+5. **止盈。**实际成交价加上盈亏比乘以到止损的距离。
+
+## 这次测试的边界
+
+- 假设止损和止盈按设定价成交，跳空按开盘价成交。实盘用市价单出场只会更差。
+- 持仓可以过夜。隔夜跳空造成了一部分超过 1R 的亏损。
+- 只覆盖一年、一个周期、五只标的，使用前复权价格，没有做样本外检验。
+- 数据结束时仍未平仓的持仓不计入。
+
+## 代码
+
+- [moomoo 策略代码](/assets/code/fractal-ema-backtest/moomoo_strategy.py)，用于 moomoo 桌面端的量化代码策略编辑器。接口已对照官方手册核对，并用模拟接口做了离线测试，尚未在 moomoo 客户端里运行过。
+- [moomoo 图表指标](/assets/code/fractal-ema-backtest/moomoo_indicator.py)，画出分型、三条 EMA 和入场候选。
+- [参考回测引擎](/assets/code/fractal-ema-backtest/strategy_reference.py)和[生成本页结果的脚本](/assets/code/fractal-ema-backtest/run_backtests.py)。只用 Python 标准库，不包含行情数据。
+
+[全部项目]({{ '/projects/' | relative_url }})
+
+</div>

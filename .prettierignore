@@ -8,3 +8,5 @@ _posts/2015-10-20-math.md
 labs/levy-volatility/data/results.json
 labs/levy-volatility/data/equity-results.json
 labs/levy-volatility/data/equity-cleaning.json
+# Generated backtest results.
+assets/json/fractal-ema-backtest.json

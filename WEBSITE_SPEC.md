@@ -654,6 +654,19 @@ at `/projects/alpha-lab/data-workflow/`. It documents source status, coverage,
 adjustments, cleaning, point-in-time availability, and held-out comparisons.
 The published S&P 500 put article is available in Trading Reflections.
 
+The research note at `/projects/fractal-ema-backtest/`
+(`_projects/runtian-fractal-ema-backtest.md`, status "Research note") reports a
+one-year, five-minute offline backtest of a three-bar fractal entry with
+EMA20/50/100 pullbacks on AAPL, NVDA, QQQ, SPY, and TSLA at reward multiples 1.5,
+2, 3, and 5. It opens in English with the Trading Reflections language switch
+and the same per-tab storage. `assets/js/fractal-ema-backtest.js` draws the
+cumulative-R panels and the table from `assets/json/fractal-ema-backtest.json`,
+which holds derived statistics only and no market bars. The moomoo strategy,
+chart indicator, reference engine, and run script are downloads under
+`assets/code/fractal-ema-backtest/`. Describe the results as a backtest, state
+that the moomoo strategy has not been run in the client, and do not present them
+as account performance.
+
 The volatility modeling project links its advisor, Prof. Wojbor A. Woyczynski,
 to his [Polish Wikipedia biography](https://pl.wikipedia.org/wiki/Wojbor_A._Woyczy%C5%84ski).
 It also links to the standalone [Lévy Volatility Lab](labs/levy-volatility/)
