@@ -3,6 +3,8 @@
 Research arithmetic only: stops and targets are assumed to fill at their set
 prices (gaps fill at the open), prices are forward-adjusted, positions may be
 held overnight, and a position still open at the end of the data is dropped.
+Position sizing is applied afterwards by account(): one account per symbol,
+compounded trade by trade, fractional shares allowed, no leverage.
 Usage: python -B run_backtests.py [data_dir]
 """
 
@@ -15,6 +17,10 @@ from strategy_reference import Bar, StrategyConfig, _Engine
 
 REWARDS = (1.5, 2.0, 3.0, 5.0)
 COSTS = ((1.0, 1.0), (0.0, 0.0))  # (commission_bps, slippage_bps) per fill
+# Position sizing: (key, percent of the account risked per trade).  None means
+# every trade buys POSITION_CAP percent of the account, whatever the stop distance.
+SIZINGS = (("risk0.25", 0.25), ("risk0.5", 0.5), ("risk1", 1.0), ("fixed", None))
+POSITION_CAP = 100.0  # largest position, percent of the account (100 = no leverage)
 
 
 class LongOnlyEngine(_Engine):
@@ -69,6 +75,36 @@ def summarize(trades):
         stops=sum(t.exit_reason == "stop" for t in trades))
 
 
+def account(trades, risk_pct, cap_pct=POSITION_CAP):
+    """Compound one account through the trades in order.
+
+    With risk_pct, position value = account * risk_pct / stop distance (as a
+    share of the entry price), limited to cap_pct of the account.  Returns the
+    account return, the largest peak-to-trough fall, the average position size,
+    the share of trades limited by the cap, and the return after each trade.
+    """
+    equity = peak = 1.0
+    worst = weights = 0.0
+    capped, curve = 0, []
+    for trade in trades:
+        weight = cap_pct / 100.0
+        if risk_pct is not None:
+            wanted = risk_pct / 100.0 / (trade.initial_risk_per_unit / trade.entry_price)
+            if wanted < weight:
+                weight = wanted
+            else:
+                capped += 1
+        equity *= 1.0 + weight * trade.net_pnl / (trade.entry_price * trade.quantity)
+        peak = max(peak, equity)
+        worst = max(worst, 1.0 - equity / peak)
+        weights += weight
+        curve.append(100.0 * (equity - 1.0))
+    count = len(trades)
+    return dict(ret=100.0 * (equity - 1.0), dd=100.0 * worst,
+                pos=100.0 * weights / count if count else 0.0,
+                cap=100.0 * capped / count if count else 0.0, curve=curve)
+
+
 def main(data_dir):
     records = []
     for path in sorted(Path(data_dir).glob("*_5m.csv")):
@@ -78,7 +114,13 @@ def main(data_dir):
         for commission, slippage in COSTS:
             for long_only in (True, False):
                 for reward in REWARDS:
-                    stats = summarize(run(bars, reward, long_only, commission, slippage))
+                    trades = run(bars, reward, long_only, commission, slippage)
+                    stats = summarize(trades)
+                    for key, risk_pct in SIZINGS:
+                        sized = account(trades, risk_pct)
+                        stats.update({f"{key}_return_pct": sized["ret"], f"{key}_max_dd_pct": sized["dd"],
+                                      f"{key}_avg_position_pct": sized["pos"],
+                                      f"{key}_capped_pct": sized["cap"]})
                     record = dict(symbol=symbol, side="long" if long_only else "long+short",
                                   cost_bps_per_fill=commission + slippage, reward=reward, **stats)
                     records.append(record)
@@ -86,6 +128,11 @@ def main(data_dir):
                           "win={win_rate:5.1f}% avgR={avg_r:+.3f} totalR={total_r:+7.2f} "
                           "maxDD={max_dd_r:5.2f}R  sum%={total_pct:+7.2f} DD%={max_dd_pct:5.2f} "
                           "T/S={targets}/{stops}".format(**record))
+                    print("      account %: " + "  ".join(
+                        "{}={:+.1f} dd={:.1f} pos={:.0f} cap={:.0f}".format(
+                            key, record[key + "_return_pct"], record[key + "_max_dd_pct"],
+                            record[key + "_avg_position_pct"], record[key + "_capped_pct"])
+                        for key, _ in SIZINGS))
     if records:
         out = Path(data_dir).parent / "backtest_results.csv"
         with open(out, "w", newline="", encoding="utf-8-sig") as handle:

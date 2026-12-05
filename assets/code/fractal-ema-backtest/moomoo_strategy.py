@@ -22,10 +22,13 @@ class Strategy(StrategyBase):
         self.运行标的1 = declare_trig_symbol()
 
     def global_variables(self):
-        # 以下 8 项显示在运行设置里，可直接修改；代码其他位置不得再给它们赋值。
+        # 以下 11 项显示在运行设置里，可直接修改；代码其他位置不得再给它们赋值。
         self.盈亏比 = show_variable(5.0, GlobalType.FLOAT)        # 2 表示 1:2，支持 2.5；非正值按 5
         self.止损缓冲 = show_variable(0.0, GlobalType.FLOAT)      # 绝对价格单位，不是百分比
-        self.每笔数量 = show_variable(1, GlobalType.INT)          # 股数
+        self.仓位模式 = show_variable(0, GlobalType.INT)          # 0 固定股数；1 固定金额；2 固定风险
+        self.每笔数量 = show_variable(1, GlobalType.INT)          # 模式 0 的股数
+        self.每笔风险比例 = show_variable(0.25, GlobalType.FLOAT)  # 模式 2：打到止损时亏账户资产净值的百分之几
+        self.单笔仓位上限 = show_variable(100.0, GlobalType.FLOAT)  # 模式 1、2：单笔买入金额占资产净值的百分比上限
         self.K线周期分钟 = show_variable(5, GlobalType.INT)       # 1/3/5/10/15/30/60
         self.仅盘中时段 = show_variable(True, GlobalType.BOOL)    # 美股K线与均线只用盘中数据
         self.允许做空 = show_variable(False, GlobalType.BOOL)
@@ -220,6 +223,43 @@ if __name__ == "__main__":
             select=self.closed_sel, session_type=self._session())
         return self._num(value)
 
+    def _quantity(self, direction, stop, price):
+        # 模式 0：固定股数。模式 1：买入金额 = 资产净值 × 单笔仓位上限%。
+        # 模式 2：股数 = 资产净值 × 每笔风险比例% ÷ 每股风险（当前价到止损的距离），
+        # 且买入金额不超过模式 1 的金额。止损很近时算出的股数会很大，所以必须有上限。
+        # 股数按下单前的当前价估算，实际成交价不同会让实际风险略有出入。
+        mode = int(self.仓位模式)
+        if mode != 1 and mode != 2:
+            return int(self.每笔数量)
+        if not self._positive(price):
+            self._log("取不到当前价，无法计算仓位，跳过")
+            return 0
+        # 美股按美元资产净值计算，其他市场按港元。
+        currency = Currency.USD if self._us() else Currency.HKD
+        equity = self._num(net_asset(currency=currency))
+        if not self._positive(equity):
+            self._log("取不到账户资产净值，无法计算仓位，跳过")
+            return 0
+        limit_pct = self._num(self.单笔仓位上限)
+        if not self._positive(limit_pct):
+            self._log("单笔仓位上限必须为正，跳过")
+            return 0
+        qty = int(equity * limit_pct / 100.0 / price)
+        capped = True
+        if mode == 2:
+            risk_pct = self._num(self.每笔风险比例)
+            per_share = direction * (price - stop)
+            if not (self._positive(risk_pct) and self._positive(per_share)):
+                self._log("每笔风险比例或每股风险无效，跳过")
+                return 0
+            by_risk = int(equity * risk_pct / 100.0 / per_share)
+            if by_risk < qty:
+                qty = by_risk
+                capped = False
+        self._log("仓位计算：资产净值 " + str(equity) + "，当前价 " + str(price) + "，止损 " + str(stop)
+                  + "，数量 " + str(qty) + ("（受单笔仓位上限限制）" if capped and mode == 2 else ""))
+        return qty
+
     def _price(self):
         return self._num(current_price(symbol=self.运行标的1, price_type=self._session()))
 
@@ -306,10 +346,6 @@ if __name__ == "__main__":
         if self._held() > 0:
             self._log(side_text + "信号出现，但账户已有该标的持仓，跳过")
             return
-        qty = int(self.每笔数量)
-        if qty <= 0:
-            self._log("每笔数量必须为正，跳过")
-            return
         if self._us():
             try:
                 in_session = USmarket_status(symbol=self.运行标的1) == USMktStatus.RTH
@@ -326,6 +362,10 @@ if __name__ == "__main__":
         if self._positive(price) and direction * (price - stop) <= 0:
             # 下一根开盘已越过固定止损：不挪止损，放弃本次信号。
             self._log(side_text + "信号作废：当前价 " + str(price) + " 已越过止损 " + str(stop))
+            return
+        qty = self._quantity(direction, stop, price)
+        if qty <= 0:
+            self._log(side_text + "信号：计算出的数量不足 1 股，跳过")
             return
         side = OrderSide.BUY if direction == 1 else OrderSide.SELL_SHORT
         orderid = place_market(symbol=self.运行标的1, qty=qty, side=side,
