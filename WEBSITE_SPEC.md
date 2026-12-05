@@ -365,6 +365,16 @@ voices, and tracing practice for seven simple Chinese characters. AI supports
 development and pre-generated narration; the game does not claim adaptive AI,
 pronunciation assessment, or handwriting recognition.
 
+The project page's primary action is `Play in Browser`, pointing to the public
+browser trial at `https://little-chinese-adventurers-play.totalbluebell3.chatgpt.site`. Its Projects card lists `Play Online` first
+as a demo resource and retains Windows Download, Source Code, Product Specification,
+and Build the EXE. The browser trial has the same authored missions, three voice
+packs, hands-on activities, and handwriting playground without an EXE install.
+Game and audio loading require an internet connection; this does not add a PWA
+offline cache. Progress is local to each browser and device. Browser and desktop
+saves do not sync automatically; parent JSON export/import transfers backups.
+The existing Windows release and build instructions remain available.
+
 The Projects navigation includes `AI Education` and labels that section
 "Independent personal projects for family learning and education." The project
 page sets `independent_project: true`. For that page only,

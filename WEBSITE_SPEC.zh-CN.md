@@ -86,6 +86,8 @@ ISFTD 2024 条目记录在阿姆斯特丹参会，并注明会议议程将用户
 
 AI Education 是独立个人项目分类。首个项目 Little Chinese Adventurers（小小中文探险家）位于 `/projects/little-chinese-adventurers/`，公开源码仓库为 `Rexmiao/little-chinese-adventurers`，Windows EXE 放在 GitHub Releases，项目页同时链接 `SPEC.md`、`DESKTOP.md` 和 `BUILD.md`。游戏包含 24 个固定文稿的故事任务、拖放互动、三种可选离线配音，以及七个简单汉字的描写练习。AI 用于辅助开发和预先生成配音；不把游戏描述成自适应 AI，也不声称提供自动发音评分或笔迹识别。
 
+项目页主按钮为 `Play in Browser`，链接到公开浏览器试玩 `https://little-chinese-adventurers-play.totalbluebell3.chatgpt.site`；Projects 卡片将 `Play Online`（demo）资源排在第一位，同时保留 Windows Download、Source Code、Product Specification 和 Build the EXE。浏览器试玩包含同一套固定故事任务、三种配音、拖放互动和写字小乐园，无需安装 EXE；加载游戏和语音时需要联网，本次不新增 PWA 离线缓存。进度保存在当前设备的当前浏览器中，与桌面版不自动同步；可用家长页面的 JSON 导出／导入转移备份。原有 Windows 成品及构建说明继续保留。
+
 Projects 分类导航增加 `AI Education`，该分类说明为 "Independent personal projects for family learning and education."。新项目页设置 `independent_project: true`；`_includes/footer.liquid` 只在带此标记的页面省略 "Part of Lévy Quant" 归属文字，保留个人版权和托管信息。页眉原有的主站链接仍是普通导航入口。其他页面、项目分类、五个主导航、域名和部署流程保持原有规则。
 
 | 项目                                           | 详情页                                  | 分类                  |
