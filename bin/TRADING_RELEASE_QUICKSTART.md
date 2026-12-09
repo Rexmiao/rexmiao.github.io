@@ -136,3 +136,9 @@ State saving retries an atomic replacement only for a few transient Windows acce
 After the website state is `verified`, run only the approved X image-packet `publish` command with the saved review hash and that state. It reuses Windows Credential Manager and refreshes the existing grant. Do not regenerate or inspect an unchanged packet, repeat website checks for the social step, or start OAuth unless the stored grant fails. A confirmed send is complete: return its saved URL without POSTing again. Known IDs with pending read-back retry read-back; uncertain POSTs require reconciliation. Synchronizing scripts or documentation never authorizes sending a post.
 
 Keep drafts, screenshots, account records, authorization grants, callback data and detailed release/send receipts private. Commit only the relevant reusable code, focused tests and workflow/specification changes; preserve other working-tree and staged changes. These maintenance steps do not republish a Reflection or resend any existing X packet.
+
+## Reuse the complete trade-record component
+
+Use `assets/js/trade-record.js` and `bin/render_trade_record.mjs` to turn a reviewed private closed-trade ledger into the EN/中 component preview and matching full-record PNGs. The [component guide](TRADE_RECORD_COMPONENT.md) specifies the data fields, local rendering command and offline checks. The renderer strips account/source/audit fields, preserves fill-price precision, refuses to overwrite prior previews and runs its browser offline. It does not perform website QA or any X operation.
+
+After approval, continue the existing release and reviewed-packet commands above. The website's completed `verified` state is reused for the X step; do not run website checks again, reauthorize, regenerate an unchanged packet or repost a confirmed send. Tool synchronization is separate from publication. Keep all historical article images and private send receipts unchanged.
