@@ -23,6 +23,7 @@ const report = {
   started: new Date().toISOString(),
   success: false,
   states: [],
+  news_states: [],
   navigation: [],
   errors: [],
   resource_failures: [],
@@ -87,8 +88,17 @@ function validateSpecification(value) {
   }
   canonicalRoute(value.archive_route, "archive_route");
   canonicalRoute(value.projects_route, "projects_route");
+  const newsRoutes = value.news_routes ?? [];
+  if (!Array.isArray(newsRoutes)) throw new ConfigurationError("news_routes must be an array");
+  for (const [index, route] of newsRoutes.entries()) {
+    canonicalRoute(route, `news_routes[${index}]`);
+    if (!/^\/projects\/trading-reflections\/\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(route))
+      throw new ConfigurationError("news_routes must contain canonical Reflection article paths");
+    if (new URL(route, site).origin !== site.origin) throw new ConfigurationError("News routes must use the same origin");
+  }
+  if (new Set(newsRoutes).size !== newsRoutes.length) throw new ConfigurationError("Duplicate News route");
   if (value.screenshots != null && typeof value.screenshots !== "boolean") throw new ConfigurationError("screenshots must be true or false");
-  return { ...value, site_url: site.href, origin: site.origin };
+  return { ...value, news_routes: newsRoutes, site_url: site.href, origin: site.origin };
 }
 
 async function exists(filename) {
@@ -609,6 +619,81 @@ async function inspectArticles() {
   });
 }
 
+async function inspectAnnouncements() {
+  if (!spec.news_routes.length) return;
+  for (const [device, viewport] of [
+    ["desktop", { width: 1280, height: 960 }],
+    ["mobile", { width: 390, height: 844 }],
+  ]) {
+    const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
+    try {
+      for (const route of ["/", "/news/"]) {
+        const label = `${device}-news-${route === "/" ? "home" : "archive"}`;
+        const page = await context.newPage();
+        activePage = page;
+        observe(page, label);
+        try {
+          const response = await page.goto(articleURL(route), { waitUntil: "load", timeout: 60000 });
+          ensure(response?.status() === 200, "News page did not return HTTP 200", { route, status: response?.status() });
+          await page.locator(".news tr").first().waitFor({ state: "attached", timeout: 30000 });
+          await page.evaluate(() => document.fonts.ready);
+          const state = await page.evaluate((routes) => {
+            const rows = [...document.querySelectorAll(".news tr")];
+            const visible = (element) => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden";
+            return {
+              url: location.href,
+              width: innerWidth,
+              pageOverflow: document.documentElement.scrollWidth > innerWidth + 1,
+              announcements: routes.map((expected) => {
+                const matches = rows.filter((row) =>
+                  [...row.querySelectorAll("a[href]")].some((a) => a.href === new URL(expected, location.origin).href)
+                );
+                const anchors = matches.flatMap((row) =>
+                  [...row.querySelectorAll("a[href]")].filter((a) => a.href === new URL(expected, location.origin).href)
+                );
+                return {
+                  route: expected,
+                  rows: matches.length,
+                  links: anchors.length,
+                  visible: matches.every(visible) && anchors.every(visible),
+                  hrefs: anchors.map((a) => a.getAttribute("href")),
+                  text: matches.map((row) => row.innerText).join(" "),
+                };
+              }),
+            };
+          }, spec.news_routes);
+          ensure(!state.pageOverflow, "News page has horizontal overflow", state);
+          for (const item of state.announcements)
+            ensure(
+              item.rows === 1 &&
+                item.links === 1 &&
+                item.visible &&
+                item.hrefs[0] === item.route &&
+                item.text.trim() &&
+                !/\p{Script=Han}/u.test(item.text),
+              "Selected News announcement must appear once in English with a root-relative link",
+              { device, page: route, ...item }
+            );
+          report.news_states.push({ device, route, ...state });
+          if (spec.screenshots) await screenshot(page, `${label}.png`);
+        } catch (error) {
+          if (spec.screenshots && !page.isClosed()) await screenshot(page, `failure-${label}.png`).catch(() => {});
+          throw error;
+        } finally {
+          await page.close();
+          activePage = undefined;
+        }
+      }
+    } finally {
+      await context.close();
+    }
+  }
+  ensure(report.errors.length === 0 && report.resource_failures.length === 0, "News browser errors or failed resources occurred", {
+    errors: report.errors,
+    resources: report.resource_failures,
+  });
+}
+
 try {
   const args = parseArguments(process.argv.slice(2));
   if (args.help) {
@@ -636,6 +721,7 @@ try {
   const executablePath = await resolveBrowser(args["--browser"], chromium);
   browser = await chromium.launch({ executablePath, headless: true, args: ["--disable-gpu", "--no-first-run"] });
   await inspectArticles();
+  await inspectAnnouncements();
   report.success = true;
 } catch (error) {
   exitCode = error instanceof ConfigurationError ? 2 : 1;
@@ -658,6 +744,7 @@ console.log(
   JSON.stringify({
     success: report.success,
     states: report.states.length,
+    news_states: report.news_states.length,
     navigation_checks: report.navigation.length,
     expected_assets: spec?.assets.length,
     screenshots: report.screenshots.length,

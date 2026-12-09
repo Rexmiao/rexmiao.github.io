@@ -24,7 +24,7 @@ import urllib.error
 import urllib.request
 
 from trading_release_remote import GitHubRemote
-from news_preflight import check_news_links
+from news_preflight import check_news_links, link_targets
 
 REPO = Path(__file__).resolve().parent.parent
 REPOSITORY = "Rexmiao/rexmiao.github.io"
@@ -95,7 +95,17 @@ def save_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(path.name + f".{os.getpid()}.tmp")
     temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-    temp.replace(path)
+    for delay in [0.1, 0.25, 0.5, 1.0, None]:
+        try:
+            temp.replace(path)
+            return
+        except PermissionError as error:
+            # Dropbox/Windows readers can briefly prevent an atomic replacement.
+            # Keep both the previous valid receipt and complete new temp on a
+            # persistent failure; never truncate the receipt with an in-place write.
+            if getattr(error, "winerror", None) not in {5, 32, 33} or delay is None:
+                raise
+            time.sleep(delay)
 
 
 def formatter(repo=REPO):
@@ -397,6 +407,23 @@ def verify_http(plan, output_dir):
     return report
 
 
+def selected_news_routes(plan, repo=REPO):
+    routes = set()
+    for item in plan.get("support_files", []):
+        if not item["target"].startswith("_news/"):
+            continue
+        snapshot = target_path(item["target"], repo).read_bytes()
+        if hashlib.sha256(snapshot).hexdigest() != item["sha256"]:
+            raise RuntimeError("Selected News changed after release approval")
+        for route in link_targets(snapshot.decode("utf-8")):
+            if not route.startswith("/projects/trading-reflections/"):
+                continue
+            if not re.fullmatch(r"/projects/trading-reflections/\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*/", route):
+                raise ValueError("Selected News has a noncanonical Reflection route")
+            routes.add(route)
+    return sorted(routes)
+
+
 def verify_browser(plan, output_dir, repo=REPO, screenshots=False):
     require_current_site(plan)
     for attempt in range(6):
@@ -408,7 +435,8 @@ def verify_browser(plan, output_dir, repo=REPO, screenshots=False):
             raise RuntimeError("CPU remains above the user's preference; resume browser verification when load falls")
         time.sleep(20)
     spec = {"schema_version": 1, "site_url": plan["site_url"], "articles": plan["articles"], "assets": plan["assets"],
-            "archive_route": "/projects/trading-reflections/", "projects_route": "/projects/", "screenshots": screenshots}
+            "archive_route": "/projects/trading-reflections/", "projects_route": "/projects/", "screenshots": screenshots,
+            "news_routes": selected_news_routes(plan, repo)}
     spec_path = Path(output_dir) / "browser-spec.json"
     save_json(spec_path, spec)
     emit("browser_verification_started", articles=len(plan["articles"]))

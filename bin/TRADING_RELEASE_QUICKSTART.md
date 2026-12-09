@@ -44,7 +44,7 @@ Wait for the same source commit's required checks and Pages deployment, then ver
 
 ## Review and publish an X image packet
 
-Put `review-manifest.json` and its one to four PNG images in a private packet directory. Each image must be at most 5 MiB. New graphic branding is **`levyquant.ai` only**, without personal names; article links remain on `rexy.levyquant.ai`. Preserve historical approved packets unchanged. A short community line such as “Lévy Quant 量化社区｜交流研究与复盘。” is included only as part of the reviewed copy.
+Put `review-manifest.json` and its one to four PNG images in a private packet directory. Each image must be at most 5 MiB. Display branding uses **LÉVY QUANT**, uppercase with accented **É** (U+00C9); graphic footers also retain the ASCII domain `levyquant.ai`, without personal names. Article links remain on `rexy.levyquant.ai`. Apply this November 29 preference to the current Kelly preview and future work only; preserve older previews/posts unchanged. A short community line such as “LÉVY QUANT 量化社区｜交流研究与复盘。” is included only as part of the reviewed copy.
 
 Minimal manifest before preview preparation:
 
@@ -122,3 +122,17 @@ node --check bin/trading_x_preview.mjs
 ```
 
 The reusable website implementation is `trading_release.py`, `trading_release_remote.py` and `trading_release_browser.mjs`; image delivery is `trading_x_preview.mjs`, `trading_x_images.py` and `trading_x_client.py`, with `trading_x_auth.py` for exceptional reconnection. Read `TRADING_REFLECTIONS.md` for editorial and formula conventions.
+
+## Repeat the reviewed website-and-X release
+
+After the user approves the complete article and X packet, reuse those exact files and their saved hashes. Publish the bilingual article and matching images with an explicitly selected English-only `_news` support file and `plan --no-x`. The same inline News item appears on the homepage; its article link must be root-relative. The article retains the trading date; News uses the publication date and may set an explicit English `date_label`.
+
+The existing release worker now derives News expectations only from the selected, hash-checked `_news` files. Its normal browser check verifies those article links once on both the homepage and `/news/`, at desktop and phone widths. Each expected announcement must appear once, use its root-relative link, contain English-only text and fit the viewport. These results are saved as `news_states` in the same private browser report. A release with no selected News keeps the existing article-only checks. Separate per-article News browser scripts are no longer needed.
+
+Use the native GitHub connector for the selected personal repository when required by the workspace. Keep the release worker's approved-plan validation, preparation, selected-file hashes and state format; the connector changes only the Git transport. Start from the verified current `master`, create text as UTF-8/LF and images as binary blobs, and move the branch with an expected-head lease. Record the actual source SHA in the same private release state, then use `resume` for the exact source checks, matching Pages deployment and live verification. Do not copy a previous release's hashes, hard-coded paths or source SHA into a new plan. If a trusted local Git fetch encounters an existing Windows pack-index write conflict, a repository-scoped `-c fetch.unpackLimit=1000000 -c maintenance.auto=false -c gc.auto=0 fetch --no-tags origin master` can use loose objects; verify the remote head and preserve all unrelated work before syncing. Never change global Git settings or access controls to work around it.
+
+State saving retries an atomic replacement only for a few transient Windows access/sharing errors. The previous valid state and complete temporary file remain available if retries are exhausted. Inspect the saved phase before resuming; never infer that a later-named temporary file represents a successful deployment or send, and never truncate the original state to bypass an error. Preserve already successful steps rather than rebuilding the release.
+
+After the website state is `verified`, run only the approved X image-packet `publish` command with the saved review hash and that state. It reuses Windows Credential Manager and refreshes the existing grant. Do not regenerate or inspect an unchanged packet, repeat website checks for the social step, or start OAuth unless the stored grant fails. A confirmed send is complete: return its saved URL without POSTing again. Known IDs with pending read-back retry read-back; uncertain POSTs require reconciliation. Synchronizing scripts or documentation never authorizes sending a post.
+
+Keep drafts, screenshots, account records, authorization grants, callback data and detailed release/send receipts private. Commit only the relevant reusable code, focused tests and workflow/specification changes; preserve other working-tree and staged changes. These maintenance steps do not republish a Reflection or resend any existing X packet.
