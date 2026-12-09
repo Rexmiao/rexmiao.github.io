@@ -256,3 +256,7 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 ## 12 月 4 日 QQQ 逐笔交易复盘
 
 获批双语复盘 `/projects/trading-reflections/2026-12-04-qqq-profit-taking-and-adding/` 汇总 15 组交易及 38 条订单，逐组列出下单时间、合约张数、记录成交价和已实现毛盈亏。中英文各有 Fibonacci、QQQ 支撑、GOOGL 支撑、MACD 和账本五幅图。账本分别展示配对成本与回款及全记录现金流。英文 inline News `_news/qqq-profit-taking-and-adding-2026-12-04.md` 使用站内根相对路径，出现在首页和 News 页。
+
+## 12 月 9 日发布：12 月 7 日 QQQ 0DTE 复盘
+
+获批双语文章 `/projects/trading-reflections/2026-12-07-qqq-fomo-and-position-size/` 保留十组全部平仓的 QQQ 交易（买卖各1,200张）、ET汇总表时间，每语言四组公式及直观解释。交易日与到期日均为2026年12月7日。六张LÉVY QUANT PNG展示毛亏损$7,750、完整账本、峰值持仓买入成本$28,200及累计买入权利金$205,920，对应−27.48%及−3.76%，均非账户收益率。第二轮641 Put亏损$9,400；FOMO及市价买入评价来自作者反思，不推算滑点。仅英文 inline News `_news/qqq-fomo-and-position-size-2026-12-09.md` 以站内根相对路径链接文章，同步News和首页。沿用默认英文EN/中滑块及中文仅当前标签页有效的规则。另获确认的中文长帖含三张有序配图、社区介绍和文章正式链接，网站核验后复用授权只发送一次。
