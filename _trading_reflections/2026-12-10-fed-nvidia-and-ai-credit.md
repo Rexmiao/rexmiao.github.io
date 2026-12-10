@@ -13,7 +13,13 @@ published: true
 
 The Fed unanimously raised its target range by 25 basis points to 4.00%–4.25%. The bigger change for my framework was the 2027 path: the year-end policy-rate median rose from 4.1% to 4.6%, and the 2027 core PCE median rose from 2.5% to 2.7%. At the same time, Treasury’s 10-year benchmark yield fell from 5.01% to 4.92%, and the S&P 500 recovered from a 1.4% intraday decline to finish nearly flat. I read that as a reason to track the policy outlook and the market’s reaction separately. [Fed decision](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) · [Projections](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm) · [Treasury yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?data=yield&page=0) · [AP market recap](https://apnews.com/article/462bbf048c25bf89daa57e629a7ef3ca)
 
+[![Federal Reserve dot plots from September 16 and December 9, 2026. The 2027 year-end median rose from 4.125% to 4.625%.](/assets/img/trading-reflections/2026-12-10/06-fed-official-dot-plot.webp)](/assets/img/trading-reflections/2026-12-10/06-fed-official-dot-plot.webp)
+
+[![December 9 stock and bond reaction. The S&P 500 recovered a roughly 1.4% intraday decline, while the 2-year and 10-year Treasury yields fell 5 and 9 basis points.](/assets/img/trading-reflections/2026-12-10/07-fomc-stock-bond-reaction.webp)](/assets/img/trading-reflections/2026-12-10/07-fomc-stock-bond-reaction.webp)
+
 NVIDIA filed its 10-Q within the extended deadline. The main reported earnings figures matched its November release, while the filing detailed material weaknesses in internal control, regulatory scrutiny and financing difficulties at some neocloud customers. For the Taiwan delivery review, NVIDIA described a loss as reasonably possible and potentially material, with no estimate available. I would watch for evidence that customers have secured financing and can bring projects online before treating a rebound as a durable improvement. [NVIDIA 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm) · [Notice of delay](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm)
+
+[![Chinese-language infographic tracing the Fed rate path through AI infrastructure funding, project delays and the post-CPI checks.](/assets/img/trading-reflections/2026-12-10/05-fed-rates-ai-financing-long.webp)](/assets/img/trading-reflections/2026-12-10/05-fed-rates-ai-financing-long.webp)
 
 For the November CPI release scheduled at 8:30 a.m. ET on December 10, my first checks are the two-year yield and whether QQQ holds its first move. I’ll then compare funding-sensitive names with the index. This is a market reflection and a record of what I planned to watch, with no buy or sell recommendations. [BLS calendar](https://www.bls.gov/schedule/news_release/cpi.htm)
 
@@ -27,7 +33,15 @@ For the November CPI release scheduled at 8:30 a.m. ET on December 10, my first 
 
 美联储以 **12 比 0** 将联邦基金利率目标区间上调至 **4.00%–4.25%**。12 月点阵图把 **2027 年底利率中值从 4.1% 抬到 4.6%**，核心 PCE 预测中值也从 **2.5% 上调至 2.7%**。按每次 25 个基点换算，18 个点里有 9 个相当于明年净加息两次，8 个相当于三次，另有 1 个相当于净降息两次。这些是年底利率预测，具体落在哪次会议仍取决于数据。沃什也提到明年可能调整沟通方式，具体做法尚待确定。 [FOMC 决议](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) · [经济预测与点阵图](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm) · [沃什开场讲话](https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf)
 
+[![美联储 9 月与 12 月点阵图，2027 年底利率预测中值从 4.125% 升至 4.625%。](/assets/img/trading-reflections/2026-12-10/06-fed-official-dot-plot.webp)](/assets/img/trading-reflections/2026-12-10/06-fed-official-dot-plot.webp)
+
+_按美联储图 2 的逐档分布重绘。2027 年底预测中值从 4.125% 升至 4.625%，上移 50 个基点。_
+
 对我来说，**未来一季融资条件仍偏紧**是一个待检验的基准情景。当天美国 10 年期国债收益率从 **5.01% 降到 4.92%**，标普 500 一度跌约 **1.4%**，最后回到 **7,258.07 点**、接近平收。政策路径上移和长端收益率当天回落可以同时发生。这种盘面与部分加息预期已经被定价相容，单凭收盘走势还判断不了市场定价了多少。 [美国财政部收益率](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?data=yield&page=0) · [AP 盘面回顾](https://apnews.com/article/462bbf048c25bf89daa57e629a7ef3ca)
+
+[![12 月 9 日股债反应，标普收复约 1.4% 盘中跌幅，两年期与十年期美债收益率分别下降 5 和 9 个基点。](/assets/img/trading-reflections/2026-12-10/07-fomc-stock-bond-reaction.webp)](/assets/img/trading-reflections/2026-12-10/07-fomc-stock-bond-reaction.webp)
+
+_股指变动以此前收盘为基准，美债为美国财政部日度基准。_
 
 ## 英伟达的财务数字没改，融资和合规仍要跟踪
 
@@ -46,6 +60,10 @@ For the November CPI release scheduled at 8:30 a.m. ET on December 10, my first 
 | 半导体板块   | 远期资本开支预期走弱带来的估值压缩，是一个解释股价下跌的假设。                                                                                                                    | 分开记录 FY2027 盈利预期和 FY2028 客户资本开支预期，等后续指引和盈利修正来检验。                                   |
 
 [欧委会公告](https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act) · [Culpium 报道](https://www.culpium.com/p/us-examining-aws-microsoft-role-in) · MarketWatch 12 月 9 日微软盘面报道 · [博通财报](https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm) · 路透 12 月 9 日博通财报报道
+
+[![美联储政策利率路径、市场定价、新云融资和 AI 项目交付的传导关系。](/assets/img/trading-reflections/2026-12-10/05-fed-rates-ai-financing-long.webp)](/assets/img/trading-reflections/2026-12-10/05-fed-rates-ai-financing-long.webp)
+
+_竖版长图连起政策利率、市场定价、项目融资与 CPI 后的观察项。_
 
 ## CPI 公布后，我会用什么来检验这套判断？
 
