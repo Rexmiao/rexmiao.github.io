@@ -272,3 +272,7 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 ## 可复用交易记录组件与私有导图脚本
 
 `assets/js/trade-record.js` 提供数据驱动的已平仓期权交易记录组件，支持分组／时间顺序视图、中英文session切换、账目校验和手机排版。`bin/render_trade_record.mjs` 将私有账本投影为独立预览及中英文PNG，使用已安装浏览器离线运行，保留成交价精度并拒绝覆盖旧文件；账号标识、原图路径和私有审计事件不嵌入页面。组件说明和发布quickstart记录具体版本确认、只提交相关文件的网站发布，以及既有X授权／verified状态／confirmed回执复用。维护不修改旧文章、图片、News或帖子，不重复检查线上网站，也不发送X。
+
+## 12月9日五组交易复盘
+
+发布已确认双语文章 `/projects/trading-reflections/2026-12-09-five-trades-loss-structure/`、对应中英文完整记录图，保留五组11条成交及每语三组公式和紧随的直观解释。成交精度和时间不改；AVGO买入时间未知，SPXW卖出约15:15ET。组合净报价口径毛亏损暂计2531.60美元、未扣费，累计买入成本54283.60不是账户本金或峰值成本；不推断账户盈亏、回撤、入场动机或未记录止损。本次不新增News。网站核验后仅发送另外获批的中文长帖／单图包，附LÉVY QUANT社区介绍及本篇canonical链接，复用已有授权及去重回执。
