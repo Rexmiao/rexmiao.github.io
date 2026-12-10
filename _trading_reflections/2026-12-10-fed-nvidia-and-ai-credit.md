@@ -23,6 +23,18 @@ NVIDIA filed its 10-Q within the extended deadline. The main reported earnings f
 
 For the November CPI release scheduled at 8:30 a.m. ET on December 10, my first checks are the two-year yield and whether QQQ holds its first move. I’ll then compare funding-sensitive names with the index. This is a market reflection and a record of what I planned to watch, with no buy or sell recommendations. [BLS calendar](https://www.bls.gov/schedule/news_release/cpi.htm)
 
+## Pre-CPI follow-up: did markets reject the Fed’s path?
+
+The September projections put the median at 4.125% at both year-ends, implying no net change in 2027. December kept the 2026 midpoint at 4.125% and shifted the 2027 median to 4.625%, equivalent to two net quarter-point hikes. In a post-meeting snapshot cited by Reuters on December 9 ET, CME futures implied a 74.6% chance of a 25 bp hike in January. That snapshot tells me the next hike received substantial weight. Judging the full-year path requires looking at December 2027 pricing or the path across meetings. [September projections](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm) · [December projections](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm) · [CME FedWatch](https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool)
+
+Warsh described substantial tightening for some borrowers while stopping short of calling aggregate conditions tight. Treasury’s two-year yield fell from 4.83% to 4.78%, and its ten-year yield fell from 5.01% to 4.92%. The 2s10s spread narrowed from 18 bp to 14 bp. Expectations for future short rates and the term premium both matter for the ten-year yield. A plausible reading is that investors expect tighter policy to restrain demand and inflation further out. The one-day move does not identify the cause. [Warsh’s press conference](https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf) · [Treasury yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?data=yield&page=0)
+
+[![Fed year-end rate projection, January futures pricing, and the December 9 Treasury curve reaction.](/assets/img/trading-reflections/2026-12-10/08-fed-policy-market-pricing.webp)](/assets/img/trading-reflections/2026-12-10/08-fed-policy-market-pricing.webp)
+
+The Reuters poll centered on **+0.2% core CPI and −0.1% headline CPI month over month**. For my pre-release notes, a reported core print of **+0.1% or less** was cooler, **+0.2%** was roughly in line, and **+0.3% or more** was hotter. Those cutoffs are for this release and the rounded figures. I would verify the move in the two-year yield and January pricing, then look for the index to hold a retest before logging a potential near-term base. A seasonal rally remains a scenario. [BLS calendar](https://www.bls.gov/schedule/news_release/cpi.htm)
+
+[![November CPI preview with a Reuters consensus of 0.2% core month over month and a checklist for cooler, in-line, and hotter readings.](/assets/img/trading-reflections/2026-12-10/09-cpi-scenario-checklist.webp)](/assets/img/trading-reflections/2026-12-10/09-cpi-scenario-checklist.webp)
+
 </div>
 
 <div class="reflection-body" data-lang="zh" lang="zh-CN" markdown="1">
@@ -68,6 +80,32 @@ _竖版长图连起政策利率、市场定价、项目融资与 CPI 后的观�
 ## CPI 公布后，我会用什么来检验这套判断？
 
 美国劳工统计局安排在 **12 月 10 日 08:30 ET** 发布 11 月 CPI。这是议息后的第一个通胀数据观察点。我的顺序是先看**核心 CPI 相对预期的差值**，再看**两年期美债收益率能否守住第一波变动**，最后看 **QQQ 和依赖融资的股票**是否同步。若指数修复、融资敏感股却继续落后，我会把两种走势分开记录。若后者也走强，再回头找信用条件、融资进度或盈利预期有无实质变化。 [BLS 发布日历](https://www.bls.gov/schedule/news_release/cpi.htm)
+
+## CPI 公布前补记｜市场究竟信不信这次鹰派加息？
+
+我看了另一种解读。它认为加息本身在预期内，市场不太接受 2027 年还要加两次，理由是沃什提到融资收紧，美债收益率又没有上行。它把 11 月 CPI 当作下一次检验，并认为温和数据或许能让震荡转成阶段性筑底。对我而言，先要分清**点阵图、下一次会议定价和十年期收益率**各在回答什么。
+
+**一、点阵图确实更鹰，但市场已经给 1 月加息定了不低的概率。** 9 月点阵图的 2026 年底和 2027 年底利率预测中值都约为 **4.1%**，按精确档位都是 **4.125%**。按两个年末中值计算，9 月预测对应 2027 年全年净加息零次。12 月的 2027 年底中值升到 **4.625%**，对应年内净加 **50 个基点**。路透在 12 月 9 日美东晚间引述的会后快照显示，CME 期货隐含 **1 月再加 25 个基点的概率为 74.6%**，维持不变为 **25.4%**。市场对 1 月继续加息已有相当定价。至于市场接受多少全年加息，得另看 2027 年底附近的合约。视频提到的机构「政策失误」判断缺少可核实的原始出处，我把它留在复盘之外。 [9 月 SEP](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm) · [12 月 SEP](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm) · [CME FedWatch](https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool) · 路透 12 月 9 日美东晚间全球市场综述
+
+**二、沃什的描述和点阵图可以同时成立。** 他谈到融资环境较此前收紧，信用较弱的部分企业或行业感受更强，但仍很难把整体金融条件称为紧。我的读法是，部分企业已经承压，而联储仍会根据整体就业与通胀决定是否继续收紧。沃什也说明自己没有提交个人点位。 [记者会官方文字稿](https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf)
+
+**三、长端下行是真实的盘面证据，背后的解释仍要验证。** 美国财政部日度基准显示，**两年期 4.83% → 4.78%（−5bp），十年期 5.01% → 4.92%（−9bp）**。十年减两年利差从 **18bp** 收窄至 **14bp**。视频里的 **4.963%** 是画面上的报价，和财政部的日度数据口径不同。我更倾向于把长端下行理解为市场可能在计入更紧政策对远期增长和通胀的压制。期限溢价变化也能产生类似的盘面，仅凭这一天无法确认主因。 [美国财政部数据](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?data=yield&page=0)
+
+[![美联储年底利率预测、1 月加息的期货隐含概率，以及 12 月 9 日美国国债曲线的变化。](/assets/img/trading-reflections/2026-12-10/08-fed-policy-market-pricing.webp)](/assets/img/trading-reflections/2026-12-10/08-fed-policy-market-pricing.webp)
+
+当日道指收 **50,735.17（−0.01%）**，标普收 **7,258.07（+0.01%）**，纳指收 **24,063.38（+0.16%）**。加拿大央行也在同一天加息 **25 个基点至 2.75%**。指数能收回跌幅可以记下来，后续是否筑底还需要别的证据。 [AP 收盘回顾](https://apnews.com/article/462bbf048c25bf89daa57e629a7ef3ca) · [加拿大央行决议](https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/)
+
+### 把「看 CPI」写成能复盘的判断
+
+路透调查预计，11 月 **整体 CPI 季调环比 −0.1%**，核心 CPI **环比 +0.2%**。汽油价格回落已经在整体预测里，所以我先看核心读数与 +0.2% 的差值，再看住房和服务分项。下列区间按公布到一位小数的环比读数划分，属于我对这次数据的盘前观察规则。 [BLS 发布日历](https://www.bls.gov/schedule/news_release/cpi.htm) · 路透 12 月 10 日 CPI 盘前调查
+
+- **核心环比 +0.1% 或更低**。若两年期回落、1 月加息概率下降，股指回踩又能守住，阶段性筑底的判断才多一条证据。
+- **核心环比 +0.2%**。大致和共识一致，继续看分项与第一波股债反应能否延续。
+- **核心环比 +0.3% 或更高**。先区分舍入造成的小幅超预期和分项普遍走热，再看两年期与 1 月加息定价有没有一起上行。若股指的反弹随后也被压回，市场重估鹰派路径的证据更完整。
+
+[![核心 CPI 环比共识为 +0.2%，以及低于、符合、高于预期时对应的利率和股指观察项。](/assets/img/trading-reflections/2026-12-10/09-cpi-scenario-checklist.webp)](/assets/img/trading-reflections/2026-12-10/09-cpi-scenario-checklist.webp)
+
+我会把温和的圣诞反弹和阶段性筑底作为两个待验证的情景。即使 CPI 温和，指数也得在第一波反应后经受回踩，才有依据提高对筑底的信心。以上是 CPI 公布前写下的观察框架，无个股、指数点位的买卖建议。
 
 盘后报道对照：[Axios](https://www.axios.com/2026/12/09/nvidia-10q-earnings-filing-delayed) · [ZeroHedge](https://www.zerohedge.com/markets/nvidia-files-10-q-49-minutes-spare-no-restatement-material-weaknesses-persist-export-fines)
 
