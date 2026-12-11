@@ -280,3 +280,7 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 ## 12月10日：政策与AI融资两篇独立复盘
 
 获批双语文章 `/projects/trading-reflections/2026-12-10-fed-policy-cashflow-and-nvidia/`、`/projects/trading-reflections/2026-12-10-ai-demand-financing-and-delivery/` 分别保留政策、融资两条论点，顺序为先政策后融资。每篇每语五节、两张对应配图，共八图，品牌LÉVY QUANT/levyquant.ai。预测不写成政策承诺；英伟达区域云系统所有权框架不直接决定全部合同会计处理；担保上限、附条件算力承诺、残值担保、工程预算与资产退出不当作实际损失。Nscale已开始分阶段缩减施工，拟暂停与融资/复工时间仍属预期；融资篇最终私有版本为article-2-v2。两条仅英文inline News使用站内根相对文章链接，同步首页及News。其他已发布文章及源码改动保留。网站统一核验一次后，按政策、融资顺序发送获批中文长帖／各两图包，复用现有授权与精确hash，不重发旧帖。
+
+## 12月11日：保留五组SPY/QQQ交易复盘
+
+获批双语文章 `/projects/trading-reflections/2026-12-11-selected-spy-qqq-five-trades/` 保留每语五节、完整节选配对表、两式及直观解释，并原样复用确认的中文汇总图；英文正文与完整英文表格对应原图。范围为保留的五组130张买卖，累计买入26200美元、回款29240美元、毛盈利3040美元（未扣费），不代表全天或账户业绩；SPY700P第3轮仅含20张配对。SPY12/11到期、QQQ12/14到期，均于12/11ET交易。图示峰值持仓买入成本9160美元，33.19%/11.60%均为本图资金口径，不是账户收益、Sharpe或回撤。一条仅英文inline News用站内根相对文章链接，同步News和首页。仅发布已确认正文与原图并核验一次，随后展示独立中文长帖/单图/社区/本篇canonical链接预览；X仍待完整图文另行确认，本轮不得发送、重新授权或重发旧帖。
