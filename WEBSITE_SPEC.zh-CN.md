@@ -276,3 +276,7 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 ## 12月9日五组交易复盘
 
 发布已确认双语文章 `/projects/trading-reflections/2026-12-09-five-trades-loss-structure/`、对应中英文完整记录图，保留五组11条成交及每语三组公式和紧随的直观解释。成交精度和时间不改；AVGO买入时间未知，SPXW卖出约15:15ET。组合净报价口径毛亏损暂计2531.60美元、未扣费，累计买入成本54283.60不是账户本金或峰值成本；不推断账户盈亏、回撤、入场动机或未记录止损。本次不新增News。网站核验后仅发送另外获批的中文长帖／单图包，附LÉVY QUANT社区介绍及本篇canonical链接，复用已有授权及去重回执。
+
+## 12月10日：政策与AI融资两篇独立复盘
+
+获批双语文章 `/projects/trading-reflections/2026-12-10-fed-policy-cashflow-and-nvidia/`、`/projects/trading-reflections/2026-12-10-ai-demand-financing-and-delivery/` 分别保留政策、融资两条论点，顺序为先政策后融资。每篇每语五节、两张对应配图，共八图，品牌LÉVY QUANT/levyquant.ai。预测不写成政策承诺；英伟达区域云系统所有权框架不直接决定全部合同会计处理；担保上限、附条件算力承诺、残值担保、工程预算与资产退出不当作实际损失。Nscale已开始分阶段缩减施工，拟暂停与融资/复工时间仍属预期；融资篇最终私有版本为article-2-v2。两条仅英文inline News使用站内根相对文章链接，同步首页及News。其他已发布文章及源码改动保留。网站统一核验一次后，按政策、融资顺序发送获批中文长帖／各两图包，复用现有授权与精确hash，不重发旧帖。
