@@ -36,7 +36,8 @@ layout: page
       var title = document.querySelector('.post-header .post-title');
       var description = document.querySelector('.post-header .post-description');
       var buttons = group.querySelectorAll('[data-set-lang]');
-      var siteSuffix = document.title.indexOf(' | ') >= 0 ? document.title.slice(document.title.indexOf(' | ')) : '';
+      var siteSeparator = document.title.lastIndexOf(' | ');
+      var siteSuffix = siteSeparator >= 0 ? document.title.slice(siteSeparator) : '';
       var key = 'reflection-lang';
 
       function apply(lang) {
