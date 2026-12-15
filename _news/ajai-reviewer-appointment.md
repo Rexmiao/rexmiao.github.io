@@ -6,4 +6,4 @@ inline: true
 related_posts: false
 ---
 
-Appointed as a reviewer for the [American Journal of Artificial Intelligence](https://www.sciencepublishinggroup.com/journal/542/reviewers) for a three-year term from November 24, 2026 through November 24, 2029.
+Appointed as a reviewer for the [American Journal of Artificial Intelligence](https://www.sciencepg.com/journal/542/reviewers) for a three-year term from November 24, 2026 through November 24, 2029.

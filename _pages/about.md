@@ -87,7 +87,7 @@ I have completed **36 peer reviews**, including revision rounds, and contributed
 - **[IEEE Journal of Biomedical and Health Informatics](https://www.embs.org/jbhi/)** · JIF 7.7 · **31 reviews**
 - **[Smart Health](https://shop.elsevier.com/journals/smart-health/2352-6483)** (Elsevier) · JIF 3.4 · **4 reviews**
 - **[ACM Transactions on Computing for Healthcare](https://www.acm.org/binaries/content/assets/press-releases/2020/march/health-launches.pdf "ACM journal introduction (PDF)")** · JIF 4.0 · **1 review**
-- **[American Journal of Artificial Intelligence](https://www.sciencepublishinggroup.com/journal/542/home)** · **Peer reviewer**
+- **[American Journal of Artificial Intelligence](https://www.sciencepg.com/journal/542/home)** · **Peer reviewer**
 - **[NeuroImage](https://shop.elsevier.com/journals/neuroimage/1053-8119)** · JIF 5.3 · **1 collaborative review**
 - **[The Journal of Pathology: Clinical Research](https://www.pathsoc.org/news/43/journal_of_pathology_clinical_research/)** · JIF 4.1 · **Reviewer pool member**
 
