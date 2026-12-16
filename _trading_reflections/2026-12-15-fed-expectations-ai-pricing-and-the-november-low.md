@@ -70,9 +70,11 @@ For December 14 through January 14, the New York Fed scheduled about $10 billion
 
 ### Sources and definitions
 
-[S&P 500 closes](https://fred.stlouisfed.org/series/SP500) · [Wilson on December 14](https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/fed-rate-hike-2027-shift-equities-mike-wilson) · [FOMC statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) · [Waller interview](https://www.atlanticcouncil.org/news/transcripts/the-federal-reserves-christopher-waller-on-where-interest-rates-are-headed-in-2027/) · [New York Fed schedule](https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details)
+[December 15 close, Associated Press](https://apnews.com/article/37b550b57015b933455a6c8c7a94d4cc) · [Wilson on December 14](https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/fed-rate-hike-2027-shift-equities-mike-wilson) · [FOMC statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) · [Waller interview](https://www.atlanticcouncil.org/news/transcripts/the-federal-reserves-christopher-waller-on-where-interest-rates-are-headed-in-2027/) · [New York Fed schedule](https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details)
 
-[Treasury 10Y minus 2Y](https://fred.stlouisfed.org/series/T10Y2Y) · [Investment grade](https://fred.stlouisfed.org/series/BAMLC0A0CM) · [BBB](https://fred.stlouisfed.org/series/BAMLC0A4CBBB) · [High yield](https://fred.stlouisfed.org/series/BAMLH0A0HYM2) · [CCC and below](https://fred.stlouisfed.org/series/BAMLH0A3HYC)
+[Federal Reserve H.15 yields](https://www.federalreserve.gov/releases/h15/) · [ICE fixed income indices](https://www.ice.com/fixed-income-data-services/index-solutions/fixed-income-indices)
+
+FRED series for replication (December 2026). S&P 500 closes (SP500), 10Y minus 2Y (T10Y2Y), ICE BofA OAS for investment grade (BAMLC0A0CM), BBB (BAMLC0A4CBBB), high yield (BAMLH0A0HYM2) and CCC or below (BAMLH0A3HYC). I multiplied the OAS percentage points by 100 to report basis points.
 
 [OpenAI benchmark and product notes](https://openai.com/index/introducing-gpt-6-3-astra/) · [06.ai’s underwriter sample](https://06.ai/wire/w454/) · [Anthropic prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · Morningstar, Malik Ahmed Khan, November 19 first-day valuation
 
@@ -141,9 +143,11 @@ Oracle 在另一端已经交付了一批算力。[我在另一篇复盘里算过
 
 ### 资料与口径
 
-[标普 500 收盘点位](https://fred.stlouisfed.org/series/SP500) · [Wilson 12 月 14 日原文](https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/fed-rate-hike-2027-shift-equities-mike-wilson) · [FOMC 声明](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) · [沃勒访谈](https://www.atlanticcouncil.org/news/transcripts/the-federal-reserves-christopher-waller-on-where-interest-rates-are-headed-in-2027/) · [纽约联储操作计划](https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details)
+[美联社 12 月 15 日收盘报道](https://apnews.com/article/37b550b57015b933455a6c8c7a94d4cc) · [Wilson 12 月 14 日原文](https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/fed-rate-hike-2027-shift-equities-mike-wilson) · [FOMC 声明](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) · [沃勒访谈](https://www.atlanticcouncil.org/news/transcripts/the-federal-reserves-christopher-waller-on-where-interest-rates-are-headed-in-2027/) · [纽约联储操作计划](https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details)
 
-[十年期减两年期](https://fred.stlouisfed.org/series/T10Y2Y) · [投资级](https://fred.stlouisfed.org/series/BAMLC0A0CM) · [BBB](https://fred.stlouisfed.org/series/BAMLC0A4CBBB) · [高收益债](https://fred.stlouisfed.org/series/BAMLH0A0HYM2) · [CCC 及以下](https://fred.stlouisfed.org/series/BAMLH0A3HYC)
+[美联储 H.15 利率日表](https://www.federalreserve.gov/releases/h15/) · [ICE 固定收益指数](https://www.ice.com/fixed-income-data-services/index-solutions/fixed-income-indices)
+
+复核时可在 FRED 按序列编号查询 2026 年 12 月数据。标普收盘用 SP500，十年减两年利差用 T10Y2Y。ICE BofA 整体投资级、BBB、高收益债、CCC 及以下利差依次为 BAMLC0A0CM、BAMLC0A4CBBB、BAMLH0A0HYM2、BAMLH0A3HYC。表中将百分点乘以 100 换算成基点。
 
 [OpenAI 测试及产品说明](https://openai.com/index/introducing-gpt-6-3-astra/) · [06.ai 承销行样本](https://06.ai/wire/w454/) · [Anthropic 招股书](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) · 晨星 11 月 19 日首日交易估值（Malik Ahmed Khan）
 
