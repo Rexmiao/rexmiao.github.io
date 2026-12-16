@@ -300,3 +300,7 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 ## 12 月 15 日 Oracle 与市场复盘
 
 [Oracle 复盘](/projects/trading-reflections/2026-12-15-oracle-backlog-and-the-cash-gap/) 将新增合同、转为收入和推算差额分开，并对照预付款与资本开支。[市场复盘](/projects/trading-reflections/2026-12-15-fed-expectations-ai-pricing-and-the-november-low/) 对比标普收盘低点、信用利差、OpenAI 定价和 Anthropic 估值。每篇各有中英文正文及每种语言两张图。首页和 News 共用一条含两篇站内直达链接的英文公告。
+
+## 12 月 15 日纳指 100 和英伟达复盘
+
+[死亡交叉与仓位复盘](/projects/trading-reflections/2026-12-15-nasdaq-death-cross-and-nvidia/) 单独发布，涵盖 25 次完整历史交叉、回撤门槛变化与英伟达的内控披露。中英文正文各配两张图。News 和首页共用一条英文公告，直接链接本篇。
