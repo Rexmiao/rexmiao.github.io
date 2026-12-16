@@ -296,3 +296,7 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 ## 期权账本和发布核验
 
 后续期权复盘沿用 [Trading Reflections 发布指南](bin/TRADING_RELEASE_QUICKSTART.md)。原始账本和离线预览留在私有目录。逐笔核对分批卖出，区分卖出平仓与到期估算，并将线上中英文表格与已确认的账本逐项比对。图片随确认版本固定。核对 GitHub 提交的文件范围和校验值后，继续部署核验，包括中英文浏览器标签页的完整标题。发 X 时使用已确认的图文包和已有的网站核验结果。`receipt` 命令可离线读取已确认的链接。同步工具时不发送帖子。
+
+## 12 月 15 日 Oracle 与市场复盘
+
+[Oracle 复盘](/projects/trading-reflections/2026-12-15-oracle-backlog-and-the-cash-gap/) 将新增合同、转为收入和推算差额分开，并对照预付款与资本开支。[市场复盘](/projects/trading-reflections/2026-12-15-fed-expectations-ai-pricing-and-the-november-low/) 对比标普收盘低点、信用利差、OpenAI 定价和 Anthropic 估值。每篇各有中英文正文及每种语言两张图。首页和 News 共用一条含两篇站内直达链接的英文公告。

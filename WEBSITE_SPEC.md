@@ -892,3 +892,7 @@ The bilingual December 15 Reflection at `/projects/trading-reflections/2026-12-1
 ## Options ledger and release checks
 
 For future options reviews, follow [the Trading Reflections quickstart](bin/TRADING_RELEASE_QUICKSTART.md). Keep source ledgers and portable previews private. Check partial exits, distinguish sales from estimated expirations and match both published tables to the reviewed ledger. Bind images to the reviewed version. Verify the selected GitHub paths and file hashes before resuming deployment checks, including the exact browser title in each language. X delivery requires the approved image packet and saved website verification. The `receipt` command reads confirmed links offline. Tooling updates never trigger a new post.
+
+## December 15 reflections on Oracle and the market
+
+[The Oracle review](/projects/trading-reflections/2026-12-15-oracle-backlog-and-the-cash-gap/) reconciles orders and revenue with a clearly labeled residual and examines prepayments and capital spending. [The market review](/projects/trading-reflections/2026-12-15-fed-expectations-ai-pricing-and-the-november-low/) compares the S&P 500 closing low, credit spreads, OpenAI pricing and Anthropic valuations. Each article has two charts in each language. One English inline News item links to both from News and the homepage.
