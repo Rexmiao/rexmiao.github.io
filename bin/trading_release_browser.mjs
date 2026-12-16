@@ -440,6 +440,7 @@ async function screenshot(page, filename) {
 
 async function inspectArticles() {
   const references = new Set();
+  let siteName;
   for (const [device, viewport] of [
     ["desktop", { width: 1280, height: 960 }],
     ["mobile", { width: 390, height: 844 }],
@@ -455,13 +456,16 @@ async function inspectArticles() {
         ensure(response?.status() === 200, "Article HTTP status is not 200", { route: article.route, status: response?.status() });
         await ready(page, article, "en");
         const initial = await inspect(page);
+        // An English headline can itself contain " | ". Only the final segment names the site.
+        siteName ??= initial.tabTitle.split(" | ").at(-1).trim();
         ensure(
           initial.language === "en" &&
             initial.visibleBodies === 1 &&
             initial.hiddenBodiesReallyHidden &&
             initial.title === article.title.trim() &&
             initial.description === article.description.trim() &&
-            initial.tabTitle.startsWith(article.title.trim()),
+            siteName &&
+            initial.tabTitle === `${article.title.trim()} | ${siteName}`,
           "Fresh article does not default to the approved English version",
           { route: article.route, ...initial }
         );
@@ -477,7 +481,7 @@ async function inspectArticles() {
             const title = article[language === "en" ? "title" : "title_zh"].trim();
             const description = article[language === "en" ? "description" : "description_zh"].trim();
             ensure(
-              state.title === title && state.description === description && state.tabTitle.startsWith(title),
+              state.title === title && state.description === description && state.tabTitle === `${title} | ${siteName}`,
               "Localized heading, description, or tab title differs from the approved article",
               state
             );

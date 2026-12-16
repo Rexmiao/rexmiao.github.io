@@ -146,24 +146,40 @@ def language_metrics(body):
 
 def manifest_from_drafts(paths, repo=REPO):
     manifest = {"drafts": [], "assets": []}
-    selected = set()
+    selected = {}
     for value in paths:
         path = private_path(value, repo)
         manifest["drafts"].append({"path": str(path), "sha256": sha(path)})
         text = path.read_text(encoding="utf-8")
-        for route in re.findall(r"/assets/img/trading-reflections/[^\s)\"<>]+", text):
-            if route in selected:
-                continue
+        for route in dict.fromkeys(re.findall(r"/assets/img/trading-reflections/[^\s)\"<>]+", text)):
             if not ASSET_ROUTE.fullmatch(route):
                 raise ValueError("Invalid public image reference")
-            selected.add(route)
             date, name = route.split("/")[-2:]
-            asset = private_path(repo.parent / ".work/trading-reflections" / f"{date}-materials" / "assets" / name, repo)
-            manifest["assets"].append({"local_path": str(asset), "sha256": sha(asset), "public_path_after_approval": route})
+            relative = Path(f"{date}-materials") / "assets" / name
+            # Prefer the reviewed article's own version over a shared historical folder.
+            local = path.parent / relative
+            asset = private_path(local if local.exists() else repo.parent / ".work/trading-reflections" / relative, repo)
+            digest = sha(asset)
+            if route in selected:
+                if digest != selected[route]:
+                    raise ValueError("Conflicting private images for the same public route")
+                continue
+            selected[route] = digest
+            manifest["assets"].append({"local_path": str(asset), "sha256": digest, "public_path_after_approval": route})
     return manifest
 
 
-def create_plan(manifest_path, support_files=(), repo=REPO, x_debrief=None, x_language=None, x_account="Rexy69492164"):
+def checked_ledger(spec, repo, html=None):
+    from decimal import Decimal
+    from trading_ledger import check_ledger
+    snapshot = private_path(spec["path"], repo).read_bytes()
+    if hashlib.sha256(snapshot).hexdigest() != spec["sha256"]:
+        raise ValueError("The reviewed private ledger changed")
+    return check_ledger(json.loads(snapshot.decode("utf-8-sig"), parse_float=Decimal), spec["date"], html)
+
+
+def create_plan(manifest_path, support_files=(), repo=REPO, x_debrief=None, x_language=None, x_account="Rexy69492164",
+                ledger=None):
     if isinstance(manifest_path, dict):
         manifest = manifest_path
     else:
@@ -198,6 +214,14 @@ def create_plan(manifest_path, support_files=(), repo=REPO, x_debrief=None, x_la
                                  "intuition_blocks": {key: value["intuition"] for key, value in metrics.items()}})
     if not plan["articles"]:
         raise ValueError("Manifest has no drafts")
+    if ledger is not None:
+        if len(plan["articles"]) != 1:
+            raise ValueError("Use --ledger with one dated Reflection at a time")
+        article = plan["articles"][0]
+        source = private_path(ledger, repo)
+        plan["ledger"] = {"path": str(source), "date": Path(article["target"]).name[:10],
+                          "sha256": sha(source), "route": article["route"]}
+        checked_ledger(plan["ledger"], repo)
     for item in manifest.get("assets", []):
         path = private_path(item["local_path"], repo)
         route = item["public_path_after_approval"]
@@ -279,6 +303,8 @@ def x_preferences(repo=None):
 
 def prepare(plan, repo=REPO):
     require_current_site(plan)
+    if "ledger" in plan:
+        checked_ledger(plan["ledger"], repo)
     # Complete all validation and formatting before writing any public files.
     writes = []
     fmt = formatter(repo)
@@ -377,7 +403,7 @@ def require_deployment_success(report, source_sha):
         raise RuntimeError("A complete, exact-commit successful deployment report is required")
 
 
-def verify_http(plan, output_dir):
+def verify_http(plan, output_dir, repo=REPO):
     require_current_site(plan)
     targets = [{"path": item["public_path"], "sha256": item["sha256"]} for item in plan["assets"]]
     targets += [{"path": item["route"]} for item in plan["articles"]]
@@ -393,7 +419,10 @@ def verify_http(plan, output_dir):
                         raise RuntimeError("Empty or unsuccessful public resource: " + item["path"])
                     if "sha256" in item and hashlib.sha256(data).hexdigest() != item["sha256"]:
                         raise RuntimeError("Published image does not match its approved bytes: " + item["path"])
-                    return {"path": item["path"], "status": response.status, "bytes": len(data), "hash_matches": "sha256" in item}
+                    result = {"path": item["path"], "status": response.status, "bytes": len(data), "hash_matches": "sha256" in item}
+                    if "ledger" in plan and item["path"] == plan["ledger"]["route"]:
+                        result["ledger"] = checked_ledger(plan["ledger"], repo, data.decode("utf-8"))
+                    return result
             except (OSError, urllib.error.URLError):
                 if attempt == 2:
                     raise
@@ -402,6 +431,8 @@ def verify_http(plan, output_dir):
     workers = 1 if load is not None and load >= 70 else 2 if load is not None and load >= 40 else 3
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         results = list(pool.map(fetch, targets))
+    if "ledger" in plan and sum("ledger" in entry for entry in results) != 1:
+        raise RuntimeError("Missing bilingual ledger verification")
     report = {"success": True, "urls_checked": len(results), "approved_image_hashes_matched": len(plan["assets"]), "resources": results}
     save_json(Path(output_dir) / "http-checks.json", report)
     return report
@@ -473,6 +504,8 @@ def continue_release(state, state_path, repo=REPO, remote=None, timeout=1200, po
             or plan.get("branch") != "master" or payload_hash(plan) != state["approved_sha256"]):
         raise ValueError("State does not identify the approved plan")
     previous_receipt = state["phase"] == "verified"
+    if state.get("transport") == "native_github_connector" and state["phase"] not in {"pushed", "deployed", "verified"}:
+        raise ValueError("Use trading_release_connector.py record after the approved connector commit, then resume")
     remote = remote or GitHubRemote(repo)
     if state["phase"] == "approved":
         if git(["branch", "--show-current"], repo).strip() != "master":
@@ -537,7 +570,7 @@ def continue_release(state, state_path, repo=REPO, remote=None, timeout=1200, po
         save_json(state_path, state)
     if state["phase"] == "deployed":
         if not state.get("http", {}).get("success"):
-            state["http"] = verify_http(plan, state_path.parent)
+            state["http"] = verify_http(plan, state_path.parent, repo)
             save_json(state_path, state)
         if state["http"].get("success") is not True:
             raise RuntimeError("HTTP verification did not succeed")
@@ -580,6 +613,7 @@ def main(argv=None):
     inputs.add_argument("--manifest", help="Existing reviewed asset manifest")
     inputs.add_argument("--draft", action="append", help="Repeat for each draft; images are discovered from its canonical links")
     plan_cmd.add_argument("--out")
+    plan_cmd.add_argument("--ledger", help="Private options ledger for a single dated article. Verify both live tables.")
     plan_cmd.add_argument("--support-file", action="append", default=[])
     x_options = plan_cmd.add_mutually_exclusive_group()
     x_options.add_argument("--x-debrief", help="Private JSON with the reviewed X account and exact posts")
@@ -608,7 +642,7 @@ def main(argv=None):
             preferences = {} if args.no_x else x_preferences()
             language = None if args.x_debrief else args.x_language or preferences.get("language")
             plan = create_plan(source, args.support_file, x_debrief=social, x_language=language,
-                               x_account=args.x_account or preferences.get("account", "Rexy69492164"))
+                               x_account=args.x_account or preferences.get("account", "Rexy69492164"), ledger=args.ledger)
             folder = (Path(args.manifest).parent if args.manifest else
                       REPO.parent / ".work/trading-reflections" / (Path(args.draft[0]).name[:10] + "-materials"))
             output = private_path(args.out or folder / "release-plan.json", exists=False)

@@ -292,3 +292,7 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 ## 12 月 15 日 SPXW 入场时机与对冲复盘
 
 12 月 15 日双语复盘 `/projects/trading-reflections/2026-12-15-spxw-entry-timing-and-the-hedge/` 保留确认过的中文记录图及中英文逐笔表。13 组交易中有 11 组卖出平仓，另 2 组按到期价值估算。正文区分作者回忆的盘中回撤、实际成交和假设持有 6925 Put 至到期的结果。News 页和首页共用同一条英文站内链接。
+
+## 期权账本和发布核验
+
+后续期权复盘沿用 [Trading Reflections 发布指南](bin/TRADING_RELEASE_QUICKSTART.md)。原始账本和离线预览留在私有目录。逐笔核对分批卖出，区分卖出平仓与到期估算，并将线上中英文表格与已确认的账本逐项比对。图片随确认版本固定。核对 GitHub 提交的文件范围和校验值后，继续部署核验，包括中英文浏览器标签页的完整标题。发 X 时使用已确认的图文包和已有的网站核验结果。`receipt` 命令可离线读取已确认的链接。同步工具时不发送帖子。

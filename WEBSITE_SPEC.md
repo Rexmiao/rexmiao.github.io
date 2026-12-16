@@ -888,3 +888,7 @@ The approved bilingual Reflection `/projects/trading-reflections/2026-12-14-qqq-
 ## December 15 SPXW entry timing and hedging
 
 The bilingual December 15 Reflection at `/projects/trading-reflections/2026-12-15-spxw-entry-timing-and-the-hedge/` keeps the approved Chinese record graphic and both ledgers. The 13 groups include 11 closed by sale and two with estimated expiration values. The review distinguishes the author's recalled intraday drawdown from fills and the hypothetical result of holding the 6925 put to expiration. One English inline News item links to the article on both the News page and the homepage.
+
+## Options ledger and release checks
+
+For future options reviews, follow [the Trading Reflections quickstart](bin/TRADING_RELEASE_QUICKSTART.md). Keep source ledgers and portable previews private. Check partial exits, distinguish sales from estimated expirations and match both published tables to the reviewed ledger. Bind images to the reviewed version. Verify the selected GitHub paths and file hashes before resuming deployment checks, including the exact browser title in each language. X delivery requires the approved image packet and saved website verification. The `receipt` command reads confirmed links offline. Tooling updates never trigger a new post.

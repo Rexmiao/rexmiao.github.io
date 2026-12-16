@@ -21,6 +21,7 @@ sys.dont_write_bytecode = True
 BIN = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BIN))
 import trading_release as release
+import trading_release_connector as connector
 
 
 REAL_VERIFY_HTTP = release.verify_http
@@ -172,6 +173,114 @@ class ReleaseBoundaryTests(unittest.TestCase):
     def continue_state(self, state, remote=None):
         return release.continue_release(state, self.state_path, repo=self.repo,
                                         remote=remote or OfflineRemote(self), timeout=1, poll=1)
+
+    def connector_handoff(self):
+        plan = self.plan()
+        path = self.private / "release.json"
+        release.save_json(path, plan)
+        result = connector.prepare(path, plan["sha256"], self.base, self.repo)
+        self.assertEqual(Path(result["state"]), self.state_path)
+        self.assertNotIn("WEBSITE_SPEC.md", {e["path"] for e in result["entries"]})
+        self.assertEqual(self.local_git("diff", "--cached", "--name-only"), "")
+        return result
+
+    def simulate_connector(self, handoff, extra=False, change=False):
+        # Build a synthetic fetched commit entirely inside a disposable repo.
+        paths = [entry["path"] for entry in handoff["entries"]]
+        if extra:
+            (self.repo / "unexpected.md").write_text("not selected", encoding="utf-8")
+            paths.append("unexpected.md")
+        target = self.repo / paths[0]
+        original = target.read_bytes()
+        if change:
+            target.write_bytes(b"different published content\n")
+        self.local_git("add", "--", *paths)
+        tree = self.local_git("write-tree").strip()
+        commit = self.local_git("commit-tree", tree, "-p", self.base, "-m", "Simulated connector").strip()
+        self.local_git("update-ref", "refs/remotes/origin/master", commit)
+        self.local_git("restore", "--staged", "--", *paths)
+        if change:
+            target.write_bytes(original)
+        return commit
+
+    def test_connector_verifies_binary_and_text_then_only_resumes_qa(self):
+        unrelated = self.repo / "other.txt"
+        unrelated.write_bytes(b"keep this")
+        handoff = self.connector_handoff()
+        state = json.loads(self.state_path.read_text(encoding="utf-8"))
+        with self.assertRaisesRegex(ValueError, "connector"):
+            self.continue_state(state)
+        commit = self.simulate_connector(handoff)
+        connector.record(self.state_path, commit, self.repo)
+        self.assertEqual(unrelated.read_bytes(), b"keep this")
+        self.assertEqual(self.local_git("rev-parse", "HEAD").strip(), commit)
+        self.assertEqual(self.local_git("diff", "--cached", "--name-only"), "")
+        remote = OfflineRemote(self)
+        remote.remote_sha = commit
+        saved = json.loads(self.state_path.read_text(encoding="utf-8"))
+        self.assertEqual(self.continue_state(saved, remote)["status"], "published_and_verified")
+        self.assertEqual(remote.pushes, [])
+        self.assertEqual(remote.waits, [commit])
+
+    def test_connector_rejects_unexpected_path_or_blob_and_preserves_staging(self):
+        handoff = self.connector_handoff()
+        for flag in ["extra", "change"]:
+            commit = self.simulate_connector(handoff, **{flag: True})
+            with self.assertRaisesRegex(ValueError, "wrong paths|blob bytes"):
+                connector.record(self.state_path, commit, self.repo)
+        commit = self.simulate_connector(handoff)
+        self.local_git("add", "unexpected.md")
+        with self.assertRaisesRegex(ValueError, "staged"):
+            connector.record(self.state_path, commit, self.repo)
+        self.assertEqual(self.local_git("diff", "--cached", "--name-only").strip(), "unexpected.md")
+        self.assertEqual(self.local_git("rev-parse", "HEAD").strip(), self.base)
+
+    def test_private_ledger_is_frozen_and_verified_on_existing_http_response(self):
+        path = self.private / "ledger.json"
+        ledger = dict(contractMultiplier=100, groups=[dict(
+            contract="DEMO 10 Put", buy="10:12:44", p="1.24", q=1, date="11/27", expiry="11/27",
+            exits=[dict(time=None, q=1, price="0.50", profit=-74)])])
+        path.write_text(json.dumps(ledger), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "one dated"):
+            release.create_plan(self.manifest, repo=self.repo, ledger=path)
+        self.manifest["drafts"] = self.drafts[:1]
+        plan = release.create_plan(self.manifest, repo=self.repo, ledger=path)
+        self.assertNotIn("DEMO", json.dumps(plan))
+        self.assertEqual(plan["ledger"]["sha256"], release.sha(path))
+        responses = {asset["public_path"]: Path(asset["local_path"]).read_bytes() for asset in plan["assets"]}
+        def respond(request, timeout=None):
+            result = mock.MagicMock(status=200)
+            result.__enter__.return_value = result
+            route = request.full_url.removeprefix(release.SITE)
+            result.read.return_value = responses.get(route, b"<html>page</html>")
+            return result
+        with mock.patch.object(release.urllib.request, "urlopen", side_effect=respond), \
+                mock.patch("trading_ledger.check_ledger", return_value={"trade_rows": 1}) as check:
+            report = REAL_VERIFY_HTTP(plan, self.private / "http", repo=self.repo)
+            check.assert_called_once_with(ledger, "2026-11-27", "<html>page</html>")
+            self.assertEqual(sum("ledger" in item for item in report["resources"]), 1)
+        with mock.patch.object(release.urllib.request, "urlopen", side_effect=respond), self.assertRaises(ValueError):
+            REAL_VERIFY_HTTP(plan, self.private / "invalid", repo=self.repo)
+        self.assertFalse((self.private / "invalid/http-checks.json").exists())
+        path.write_text("{}", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "private ledger changed"):
+            release.prepare(plan, self.repo)
+        self.assertFalse((self.repo / "_trading_reflections").exists())
+
+    def test_version_local_asset_precedes_older_shared_chart(self):
+        path = self.private / "version" / "2026-11-27-test.md"
+        path.parent.mkdir()
+        path.write_text("![chart](" + self.asset_routes[0] + ")", encoding="utf-8")
+        for folder, content in [(self.private, b"old"), (path.parent, b"reviewed")]:
+            asset = folder / "2026-11-27-materials/assets/chart-0.png"
+            asset.parent.mkdir(parents=True)
+            asset.write_bytes(content)
+        manifest = release.manifest_from_drafts([path], self.repo)
+        self.assertEqual(Path(manifest["assets"][0]["local_path"]), asset)
+        other = self.private / "2026-11-27-other.md"
+        other.write_bytes(path.read_bytes())
+        with self.assertRaisesRegex(ValueError, "Conflicting private images"):
+            release.manifest_from_drafts([path, other], self.repo)
 
     def test_plan_binds_both_drafts_every_selected_asset_and_support(self):
         baseline = self.plan()["sha256"]

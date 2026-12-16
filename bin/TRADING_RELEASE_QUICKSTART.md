@@ -4,6 +4,8 @@ Keep drafts, X packets and detailed receipts in `../.work/trading-reflections/`,
 
 ## Normal release
 
+For a trade ledger with partial exits, carry-ins or estimated expirations, follow the [December 15 workflow](#december-15-workflow-for-options-with-partial-exits-and-estimated-expirations). It includes the personal site's GitHub connector handoff and offline receipt lookup.
+
 1. Draft the bilingual article and selected website images with the existing helpers. Update both website specifications briefly. Create the private X packet described below: default one English summary, images and a canonical `https://rexy.levyquant.ai/` article link for `@Rexy69492164`, unless the user requests another language.
 2. Show the article and complete X preview: exact formatted text, every selected image in sending order and the link. One explicit confirmation can cover both. Changed text, image bytes or image order need review of that version.
 3. Publish and verify the website once with `trading_release.py`. Use `plan --no-x` so the legacy text-only hook does not attempt a social delivery. Check the existing personal GitHub installation **180370859** includes **Rexmiao/rexmiao.github.io**; reuse an access check established in the same chat. Account-level `permissions.push` alone is insufficient.
@@ -142,3 +144,79 @@ Keep drafts, screenshots, account records, authorization grants, callback data a
 Use `assets/js/trade-record.js` and `bin/render_trade_record.mjs` to turn a reviewed private closed-trade ledger into the EN/中 component preview and matching full-record PNGs. The [component guide](TRADE_RECORD_COMPONENT.md) specifies the data fields, local rendering command and offline checks. The renderer strips account/source/audit fields, preserves fill-price precision, refuses to overwrite prior previews and runs its browser offline. It does not perform website QA or any X operation.
 
 After approval, continue the existing release and reviewed-packet commands above. The website's completed `verified` state is reused for the X step; do not run website checks again, reauthorize, regenerate an unchanged packet or repost a confirmed send. Tool synchronization is separate from publication. Keep all historical article images and private send receipts unchanged.
+
+## December 15 workflow for options with partial exits and estimated expirations
+
+Use this workflow for future matching records. Keep a separate private directory under `../.work/trading-reflections/` for each revision. Reuse the approved LÉVY QUANT image, including its original bytes. Keep raw orders, source screenshots, account metadata, ledgers, rendered HTML, approvals and receipts out of Git. The existing [closed-trade component](TRADE_RECORD_COMPONENT.md) has a separate schema for fully sold positions.
+
+### Reconcile both tables offline
+
+`trading_ledger.py` takes one long-option entry per group and any number of matched sale batches. Here is a synthetic example.
+
+```json
+{
+  "contractMultiplier": 100,
+  "quantityBasis": "display",
+  "quantityScale": 1,
+  "groups": [
+    {
+      "contract": "DEMO 25 Put",
+      "date": "2032-01-05",
+      "expiry": "2032-01-06",
+      "buy": "15:42:15",
+      "q": 2,
+      "p": "1.40",
+      "exits": [
+        { "time": "10:18:10", "q": 1, "price": "1.75", "profit": 35 },
+        { "time": null, "q": 1, "price": "0.00", "profit": -140 }
+      ]
+    }
+  ]
+}
+```
+
+- Keep fill prices as decimal strings and order times in ET. Give the actual entry date for carry-ins. Use full dates across year boundaries. All exits belong to the review day. Reserve a null time for an explicitly valued expiration on that date. Never invent a sale time or silently value an unmatched position at zero.
+- In `display` mode quantities are final. In `raw` mode the tool applies `quantityScale` once to entries and exits. Check the scale with the author and disclose adjustments. Each `profit` is the signed gross dollar result for that exit using the displayed quantity. Verify the settlement reference independently. The checker validates arithmetic, not market prices.
+- Distinguish execution P&L from estimated expirations, carry-in P&L from the change since the previous close, and recalled drawdowns from measured prices. Label any held-to-expiry comparison as hypothetical. State the scope and exclusions of each capital denominator. A maximum single entry cost cannot measure simultaneous exposure.
+
+From the checkout, set `$private` to the new revision directory, `$draft` to its bilingual Markdown, `$date` to the ISO review day, and `$packet` to the optional pending X manifest already prepared by the preview tool above.
+
+```powershell
+python -X utf8 -B bin/trading_ledger.py --ledger "$private/ledger.json" --date $date --markdown both
+# Insert the two tables into the corresponding language sections.
+python -X utf8 -B bin/trading_portable_preview.py --draft $draft --out "$private/review" --x-manifest $packet
+python -X utf8 -B bin/trading_ledger.py --ledger "$private/ledger.json" --date $date --html "$private/review/preview-en.html"
+```
+
+Place images beside the draft under `YYYY-MM-DD-materials/assets/`. Use their final root-relative paths in the Markdown. Omit `--x-manifest` for an article-only preview. The new folder contains standalone `preview-en.html`, `preview-zh.html`, a reviewed website manifest and, when requested, `x-preview.html`. Confirm the full preview in both languages, the complete image and the exact X text, media order and canonical URL with the user. Preserve previously approved files. Reuse one explicit approval covering the complete unchanged packet.
+
+### Transfer the approved files through the GitHub connector
+
+For this personal site use the connector path below in place of the direct Git publish command. Prepare a single English inline News entry with a root-relative link for News and the homepage when requested. Set `$news` to its repository-relative filename. Only include the approved support files. The optional `--ledger` flag binds one private ledger to one dated article and checks both rendered tables during the regular HTTP fetch. Only the public article, image and selected support files enter Git.
+
+```powershell
+python -X utf8 -B bin/trading_release.py plan --no-x --manifest "$private/review/reviewed-website-manifest.json" --ledger "$private/ledger.json" --support-file $news --support-file WEBSITE_SPEC.md --support-file WEBSITE_SPEC.zh-CN.md --out "$private/release/plan.json"
+python -X utf8 -B bin/trading_release_connector.py prepare --plan "$private/release/plan.json" --approved-sha256 $planHash --expected-head $head
+```
+
+1. Use the printed plan digest as `$planHash` and verify `$head` against the current full GitHub master SHA. Preparation checks the plan and files and records `awaiting_connector` locally. It never commits, pushes or sends X. If interrupted, read the saved `connector` entries before continuing.
+2. Upload only those entries through the selected GitHub App. Compare each returned blob SHA, build on `base_tree`, verify the changed paths and create a single-parent commit. Update master with `expected_sha=$head` and force disabled. On a conflict or uncertain outcome inspect the actual branch before taking further action. Never replay an uncertain write.
+3. After GitHub confirms the branch, use the actual commit as `$source`. Fetch it, record the matching tree, then resume the same state. The record step checks paths, blobs, file modes and the parent before synchronizing local Git metadata. It stops on conflicting staged work. The website worker verifies all five checks, original image bytes, both languages, exact tab titles, desktop and mobile layouts, and the selected News and homepage links.
+
+```powershell
+git fetch --no-tags origin master
+python -X utf8 -B bin/trading_release_connector.py record --state "$private/release/plan.state.json" --source-sha $source
+python -X utf8 -B bin/trading_release.py resume --state "$private/release/plan.state.json" --screenshots
+```
+
+For transient external failures, inspect the failing URLs and retry only failed jobs. If a correction requires new file bytes, preserve the previous plan and evidence, confirm the scope, create a new immutable plan and verify the final commit. Keep reviewed article and image hashes unchanged when only repairing a link elsewhere.
+
+### Keep social delivery separate
+
+After website verification and explicit approval of the exact X packet, use the image publish command above once with the saved review hash and verified state. Reuse existing credentials and the completed website checks. For a previously confirmed packet, or when only syncing tools, use the offline receipt command below if the existing URLs are needed. It reads local records without modifying them, signing in, sending a request or repeating website checks.
+
+```powershell
+python -X utf8 -B bin/trading_x_images.py receipt --manifest $packet
+```
+
+A missing or inconclusive receipt calls for inspecting the saved state and following the recovery steps above. Never use a tooling update as authorization to repost.

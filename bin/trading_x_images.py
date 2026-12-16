@@ -228,6 +228,18 @@ def result(state, packet, reused=False):
             "verification": state.get("verification", "pending"), "reused_receipt": reused}
 
 
+def confirmed_receipt(manifest, state_path=None):
+    """Read local evidence only. Never refresh, upload, send or update a packet."""
+    path, packet, _, digest = load_packet(manifest)
+    saved, _ = receipt_path(path, digest, state_path)
+    state = read_json(saved)
+    validate_state(state, packet, digest)
+    if (state["status"] != "posted" or state.get("verification") != "confirmed"
+            or state.get("route") != packet["route"]):
+        raise ValueError("No confirmed receipt for this article. Check the saved send state before any retry.")
+    return dict(result(state, packet, reused=True), article_url=social.SITE + packet["route"])
+
+
 def publish(manifest, approved_sha256, evidence, state_path=None, *, client=None, now=None, emit=None):
     if not isinstance(approved_sha256, str) or not HASH.fullmatch(approved_sha256):
         raise ValueError("Supply the exact approval hash explicitly after full text/image review")
@@ -340,12 +352,13 @@ def reconcile(manifest, approved_sha256, evidence, post_id, state_path=None, *, 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ["inspect", "publish", "reconcile"]:
+    for name in ["inspect", "receipt", "publish", "reconcile"]:
         sub = commands.add_parser(name)
         sub.add_argument("--manifest", required=True)
-        if name != "inspect":
+        if name in {"publish", "reconcile"}:
             sub.add_argument("--approved-sha256", required=True)
             sub.add_argument("--verified-release", required=True)
+        if name != "inspect":
             sub.add_argument("--state")
         if name == "reconcile":
             sub.add_argument("--post-id", required=True)
@@ -356,6 +369,8 @@ def main(argv=None):
             output = {"status": "review_packet_valid", "account": value["account"], "text": value["text"],
                       "images": value["images"], "weighted_length": social.weight(value["text"]),
                       "post_format": value.get("post_format", "standard"), "review_sha256": digest}
+        elif args.command == "receipt":
+            output = confirmed_receipt(args.manifest, args.state)
         elif args.command == "publish":
             output = publish(args.manifest, args.approved_sha256, args.verified_release, args.state)
         else:

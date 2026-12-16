@@ -240,6 +240,21 @@ class ImagePublicationTests(unittest.TestCase):
         self.assertEqual(result["images"], 3)
         self.assertEqual(self.client.posts[0]["media_ids"], ["1001", "1002", "1003"])
 
+    def test_offline_receipt_is_read_only_and_requires_confirmed_media(self):
+        self.publish()  # Synthetic client, local fixtures only.
+        before = {p: p.read_bytes() for p in self.base.rglob("*") if p.is_file()}
+        with mock.patch.object(x, "XClient", side_effect=AssertionError), \
+                mock.patch.object(x, "verified_release", side_effect=AssertionError), \
+                mock.patch.object(x, "save", side_effect=AssertionError):
+            result = x.confirmed_receipt(self.manifest)
+            self.assertEqual(result["url"], self.state()["url"])
+            self.assertEqual(result["article_url"], x.social.SITE + self.packet["route"])
+            self.assertEqual(before, {p: p.read_bytes() for p in self.base.rglob("*") if p.is_file()})
+            for change in [dict(verification="pending"), dict(route="/different/"), dict(verified_media_keys=[])]:
+                self.write(self.receipt, dict(json.loads(before[self.receipt]), **change))
+                with self.assertRaises(ValueError):
+                    x.confirmed_receipt(self.manifest)
+
     def test_posted_confirmed_receipt_is_reused_without_network_or_website_checks(self):
         self.publish()
         with mock.patch.object(x, "XClient", side_effect=AssertionError("No network client expected")), \
