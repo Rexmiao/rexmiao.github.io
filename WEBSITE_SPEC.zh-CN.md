@@ -304,3 +304,7 @@ Projects 页卡片标出 Lévy Volatility Lab。首页的 Selected Quantitative 
 ## 12 月 15 日纳指 100 和英伟达复盘
 
 [死亡交叉与仓位复盘](/projects/trading-reflections/2026-12-15-nasdaq-death-cross-and-nvidia/) 单独发布，涵盖 25 次完整历史交叉、回撤门槛变化与英伟达的内控披露。中英文正文各配两张图。News 和首页共用一条英文公告，直接链接本篇。
+
+## 12 月 17 日 SPY 和 SPX 复盘
+
+[SPY 和 SPX 交易复盘](/projects/trading-reflections/2026-12-17-spy-spx-exits-and-expiration/) 保留确认过的完整记录图。中英文正文和逐笔表说明数量口径，区分七组平仓与一组 SPXW 到期估算，同时列出峰值与累计买入成本。News 和首页共用一条英文公告。

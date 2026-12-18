@@ -900,3 +900,7 @@ For future options reviews, follow [the Trading Reflections quickstart](bin/TRAD
 ## December 15 reflection on the Nasdaq-100 and NVIDIA
 
 [The death cross and position sizing review](/projects/trading-reflections/2026-12-15-nasdaq-death-cross-and-nvidia/) examines 25 completed signals, the drawdown cutoff and NVIDIA’s control disclosures. This separate reflection has two charts per language and one English inline update for News and the homepage.
+
+## December 17 reflection on SPY and SPX exits
+
+[The SPY and SPX trade review](/projects/trading-reflections/2026-12-17-spy-spx-exits-and-expiration/) includes the original approved chart and matched English and Chinese tables. Both versions disclose the quantity scale, distinguish seven closed groups from one estimated SPXW settlement and show peak and cumulative premium costs. An English News entry also appears on the homepage.
